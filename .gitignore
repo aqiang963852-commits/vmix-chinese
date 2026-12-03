@@ -1,0 +1,19 @@
+# 构建产物
+dist/
+out/
+*.pdb
+
+# vMix 原厂二进制（GT 汉化靠整文件替换，改自 vMix 自带文件，版权归 StudioCoast，禁止入库）
+pack/gt/GT/*.exe
+pack/gt/GT/*.dll
+pack/gt/GT/*.bak*
+
+# 备份与锚点文件永不入库（zh.txt.orig-* / *.obsolete-* / *.bak-*）
+*.orig-*
+*.obsolete-*
+*.bak-*
+
+# 本地杂项
+*.log
+.DS_Store
+Thumbs.db

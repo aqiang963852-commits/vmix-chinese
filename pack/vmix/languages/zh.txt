@@ -1,0 +1,1257 @@
+﻿frmAudioEngine.frmAudioEngine	Audio Engine	音频引擎
+frmAudioEngine.lblBitRate	Bit Rate:	比特率：
+frmAudioEngine.lblSampleRate	Sample Rate:	采样率：
+frmAudioEngine.lblLastError	Last Error:	上次错误：
+frmAudioEngine.lblMixingErrors	Mixing Errors:	混音错误：
+frmAudioEngine.lblStatus	Status:	状态：
+frmmain.cmdRestartM	Restart	重启
+frmmain.cmdFTB	FTB	黑场切换（FTB）
+frmmain.cmdQuickPlay	Quick Play	快速播放
+frmmain.cmdCut	Cut	硬切
+frmmain.cmdFade	Fade	淡入淡出
+frmmain.cmdEffect	Zoom	缩放
+frmmain.cmdFade2	Wipe	划像
+frmmain.cmdFade4	Slide	滑动
+frmmain.cmdRestart	Restart	重启
+frmmain.lblNotification	Notification	通知
+frmmain.lblNotificationSource	Notification	通知
+frmmain.cmdConfirmYes	YES	是
+frmmain.lblConfirm	Close input?	确认关闭输入吗？
+frmmain.cmdList	List	播放列表
+frmmain.cmdReplay	Instant Replay	即时回放
+frmmain.cmdAudioMixer	Audio Mixer	调音台
+frmmain.cmdPlaylist	PlayList	播放列表
+frmmain.cmdMultiCorderStartStop	MultiCorder	多通道录制
+frmmain.cmdStreaming	Stream	直播推流
+frmmain.cmdDeckLinkRender	External	外部输出
+frmmain.cmdRecStartStop	Record	录制
+frmmain.cmdAddInput	Add Input	添加输入
+frmmain.cmdOverlaySettings	Overlay	叠加设置
+frmmain.cmdSaveExisting	Save	保存项目
+frmmain.lblPreset	Preset	项目预设
+frmmain.cmdOpen	Open	打开项目
+frmmain.cmdSave	Save As	另存项目
+frmmain.cmdClose	New	新建项目
+frmmain.cmdLastPreset	Last	上一个项目
+frmmain.cmdScreen	Fullscreen	全屏输出
+frmmain.pctSRT	SRT	SRT
+frmmain.pctRec	REC	REC
+frmmain.pctExt	EXT	EXT
+frmmain.pctStream	STREAM 1	推流1
+frmmain.pctSolo	SOLO	独奏（SOLO）
+frmmain.cmdSettings	Settings	设置
+frmmain.cmdPause	Pause Inputs	全部暂停
+frmmain.cmdAdvanced	Advanced	高级模式
+frmAudioSettings.frmAudioSettings	Audio Settings	音频设置
+frmAudioSettings.cmdMatrixDelete	Delete	删除
+frmAudioSettings.cmdMatrixAdd	Add	添加
+frmAudioSettings.lblMatrixPreset	Preset	预设值
+frmAudioSettings.mtxLabel	UiMatrixLabel1	UiMatrixLabel1
+frmAudioSettings.lblMasterR	Master R	主输出右声道
+frmAudioSettings.mtxChannelMatrix	UiMatrix1	UiMatrix1
+frmAudioSettings.lblHR	Headphones R	耳机右声道
+frmAudioSettings.lblMasterL	Master L	主输出左声道
+frmAudioSettings.lblHL	Headphones L	耳机L
+frmAudioSettings.lblMilliseconds	milliseconds	毫秒
+frmAudioSettings.lblDelay	Delay	延迟
+frmAudioSettings.cmdReset	Reset	重置
+frmAudioSettings.cmdResetGain2	Reset	重置
+frmAudioSettings.lblGain2	 Gain 2	增益2
+frmAudioSettings.chkAGC	Automatic Gain Control	自动增益控制
+frmAudioSettings.lblGain	Gain	增益
+frmAudioSettings.cmdResetGain	Reset	重置
+frmAudioSettings.lblHardwareVolume	Device Volume	设备音量
+frmAudioSettings.chkAudioPad	-20 dB Pad	-20 dB 衰减
+frmAudioSettings.lblAudioChannel	Channel	通道
+frmAudioSettings.lblAudioFormat	Format	格式
+frmAudioSettings.lblName	Name	名称
+frmAudioSettings.cmdShowEditor	Show Editor	显示编辑器
+frmAudioSettings.cmdResetEQ	Reset	重置
+frmAudioSettings.chkEnableEQ	Enable EQ	启用均衡器
+frmAudioSettings.chkEnableGate	Enable Noise Gate	启用噪声门
+frmAudioSettings.lblGateThreshold	Threshold	阈值
+frmAudioSettings.cmdGateReset	Reset	重置
+frmAudioSettings.lblDB	dBFS	dBFS
+frmAudioSettings.lblPost	Post	处理后（Post）
+frmAudioSettings.UiMeterLabel1	UiMeterLabel1	仪表指示1
+frmAudioSettings.lblRightPeak	-Inf	-Inf
+frmAudioSettings.lblLeftPeak	-Inf	-Inf
+frmAudioSettings.vRight	VuMeterVertical1	垂直1
+frmAudioSettings.vLeft	VuMeterVertical1	垂直1
+frmAudioSettings.lblPre	Pre	处理前（Pre）
+frmAudioSettings.lblPreRightPeak	-Inf	-Inf
+frmAudioSettings.lblPreLeftPeak	-Inf	-Inf
+frmAudioSettings.vRightPre	VuMeterVertical1	竖条指示1
+frmAudioSettings.vLeftPre	VuMeterVertical1	竖条指示1
+frmAudioSettings.chkEnableCompressor	Enable Compressor	启用音频压缩器
+frmAudioSettings.cmdResetCompressorRatio	Reset	重置
+frmAudioSettings.lblCompressor	Ratio	压缩比
+frmAudioSettings.lblCompressorThreshold	Threshold	阈值
+frmAudioSettings.cmdResetThreshold	Reset	重置
+frmAudioSettings.chkPFMeter	Meters Pre-Fader	推子前电平表
+frmAudioSettings.chkSoloPFL	Solo PFL	独奏PFL
+frmAudioSettings.chkVisible	Visible in Mixer	在vMix调音台中显示
+frmAudioSettings.cmdClose	Close	关闭
+frmAudioSettings.tMenu.General	General	常规设置
+frmAudioSettings.tMenu.Plugins	Plugins	效果插件
+frmAudioSettings.tMenu.Compressor	Compressor	音频压缩
+frmAudioSettings.tMenu.Noise Gate	Noise Gate	噪声门
+frmAudioSettings.tMenu.Channel Mixer	Channel Mixer	声道混合
+frmAudioSettings.tMenu.Channel Matrix	Channel Matrix	音频矩阵
+frmAudioSettings.tMenu.Bus Mixer	Bus Mixer	总线调音台
+frmAudioSettings.cmdResetDynamics	Reset	重置
+frmAudioSettings.lblDynAttack	Attack milliseconds	启动时间（毫秒）
+frmAudioSettings.lblDynLowThreshold	Low Threshold	低阈值
+frmAudioSettings.lblDynLow	Low	低
+frmAudioSettings.lblDynHigh	High	高
+frmAudioSettings.chkEnableDynamics	Enable Dynamics	启用动态
+frmBlockedFilterList.frmBlockedFilterList	DirectShow Blocked Filter List	DirectShow的阻止筛选器列表
+frmBlockedFilterList.cmdCancel	Cancel	取消
+frmBlockedFilterList.lblInfo	Any filters checked in the list below will not be used by vMix.	不会使用下面的列表中选中的任何过滤器
+frmColourSelect.frmColourSelect	Colour Select	颜色选择
+frmColourSelect.lblInfo	Click on a neutral colour from the image below. A neutral colour should reflect all light evenly (a grey sheet of cardboard, for example)	点击下图中的中性色。中性色应能均匀反射所有光线（例如灰色纸板）。
+frmError.frmError	vMix Error	vMix错误
+frmError.lblMessage	Error Message	错误信息
+frmError.cmdSendErrorReport	Send Error Report	发送错误报告
+frmError.cmdClose	Close	关闭
+frmfull.frmfull	Fullscreen	全屏
+frmInput.frmInput	Input Select	输入选择
+frmInput.chkRTMPInstanceURL	URL includes App Instance	URL包括应用实例
+frmInput.chkInterlaced	Video is Interlaced	视频为隔行扫描
+frmInput.chkImageSequence	Image Sequence	图像序列
+frmInput.chkAlpha	Video contains Alpha Channel	视频包含 Alpha 通道
+frmInput.lblRTMPMilliseconds	milliseconds	毫秒
+frmInput.lblRTMPBuffer	RTMP Buffer:	RTMP 缓冲区：
+frmInput.lblFlashResolution	Resolution:	分辨率：
+frmInput.cmdClear	Clear	清除
+frmInput.cmdBrowse	Browse	浏览
+frmInput.tAudio	Aud	AUD
+frmInput.tImage	Img	图片
+frmInput.tPhotos	Phot	多图
+frmInput.tPowerpoint	PPT	PPT
+frmInput.tDVD	DVD	DVD
+frmInput.tCapture	Cap	采集
+frmInput.chkCameraAudioEnabled	Audio Enabled	启用音频
+frmInput.chkCaptureInterlaced	Interlaced	隔行扫描
+frmInput.lblAudioInput	Audio Input:	音频输入：
+frmInput.lblVideoFormat	Video Format:	视频格式：
+frmInput.lblAudioFormat	Audio Format:	音频格式：
+frmInput.lblAudioDevice	Audio Device:	音频设备：
+frmInput.chkVMR	Use VMR	使用VMR
+frmInput.lblCapture	Camera:	摄像头：
+frmInput.lblSystem	Frame Rate:	帧速率：
+frmInput.lblInput	Input:	输入：
+frmInput.lblResolution	Resolution:	分辨率：
+frmInput.tNetwork	Desk	桌面
+frmInput.lblDesktopCaptureWindowType	Window Capture Method	窗口采集方式
+frmInput.cmdLocalDesktopTab	Local Desktop Capture	本地桌面采集
+frmInput.cmdNDITab	NDI	NDI
+frmInput.chkFEIM	FEIM	FEIM（编码器隔离）
+frmInput.chkNDIBuffer	Increase Buffer Size	增加缓冲区大小
+frmInput.chkNDIPSF	PsF	PsF
+frmInput.chkAudioOnly	Audio Only	仅音频
+frmInput.lnkNDI	https://ndi.video	https://ndi.video
+frmInput.chkNDILowBandwidth	Low Bandwidth Mode	低带宽模式
+frmInput.tAudioInput	AuI	AUI
+frmInput.lblAudioApplication	Application:	应用：
+frmInput.chkMuteHeadphones	Mute in Headphones	在耳机中静音
+frmInput.lblAudioChannels	Audio Channels:	音频通道：
+frmInput.lblAudioAudioFormat	Audio Format:	音频格式：
+frmInput.lblAudioAudioDevice	Audio Device:	音频设备：
+frmInput.tFlash	Fsh	FSH
+frmInput.tVideoDelay	Del	延迟
+frmInput.lblSaveCodec	Save Codec:	保存编解码器：
+frmInput.lblSource	Source:	信号源：
+frmInput.lblSeconds	Seconds:	秒：
+frmInput.lblVideoDelayResolution	Resolution:	分辨率：
+frmInput.tTitle	Ttl	TTL
+frmInput.tColour	Col	COL
+frmInput.rTransparent	Transparent	透明
+frmInput.rColourBars	Colour Bars	彩条
+frmInput.rColour	Colour	颜色
+frmInput.tVideoList	Lst	LST
+frmInput.chkListInterlaced	Selected video is interlaced	所选视频为隔行扫描
+frmInput.cmdClearVideoList	Clear	清除
+frmInput.cmdRemove	Remove	删除
+frmInput.cmdRandomise	Shuffle	随机排列
+frmInput.cmdAdd	Add	添加
+frmInput.tVirtualSet	Virt	虚拟
+frmInput.tRTSP	Strm	流
+frmInput.lblSRTAudioTrack	Audio Track	音轨
+frmInput.lblSRTStreamID	Stream ID	流ID
+frmInput.lblSRTKeyLength	Key Length	密钥长度
+frmInput.lblSRTDecoderDelay	Decoder Delay (ms)	解码器延迟（毫秒）
+frmInput.chkSRTHWDecoder	Use Hardware Decoder	使用硬件解码器
+frmInput.lblSRTPassPhrase	Passphrase	密码
+frmInput.lblSRTLatencyMs	Latency (ms)	延迟（ms）
+frmInput.chkStreamLowLatency	Low Latency Mode	低延迟模式
+frmInput.lblStreamMilliseconds	milliseconds	毫秒
+frmInput.lblStreamBuffer	Buffer	缓冲区
+frmInput.lblStreamType	Stream Type	拉流类型
+frmInput.lblStreamURL	URL	流地址
+frmInput.lblStreamPort	Port	端口
+frmInput.cmdClearStream	Clear	清除
+frmInput.lblWBCSS	CSS	CSS
+frmInput.chkGPUDisabled	Disable GPU Acceleration	禁用GPU加速
+frmInput.lblBrowserVersion	Browser Version	浏览器版本
+frmInput.cmdWBClear	Clear	清除
+frmInput.lblWBHeight	Height	高度
+frmInput.lblWBWidth	Width	宽度
+frmInput.lblWBURL	URL	网址
+frmInput.lnkVCDirect	More Information	更多信息
+frmInput.chkVideoCallAdvanced	Show Advanced Options	显示高级选项
+frmInput.chkVideoCallSTUN	Allow only direct peer to peer connections	仅允许直接对等连接
+frmInput.lnkVCLowLatency	More Information	更多信息
+frmInput.chkVideoCallDebugLog	Enable Debug Logging	启用调试日志记录
+frmInput.chkVideoCallLowLatency	Low Latency Mode	低延迟模式
+frmInput.cmdVideoCallCopyLink	Copy Link	复制链接
+frmInput.lblVideoCallName	Name	名称
+frmInput.lblReturnVideoSource	Video Source	视频源
+frmInput.cmdVideoCallCopy	Copy	复制
+frmInput.lblReturnAudio	Audio Source	音源
+frmInput.cmdVideoCallConnect	Connect to Call	加入视频连线
+frmInput.cmdVideoCallHost	Host a Call	创建视频连线
+frmInput.cmdVideoCallGenerateKey	Reset Password	重设密码
+frmInput.lblReturnBandwidth	Video Bandwidth{newline}	视频带宽{newline}
+frmInput.lblReturnVideo	Return Feed (To Guest)	回传画面（给嘉宾）
+frmInput.lblKey	Password	密码
+frmInput.lblZoomExistingMeeting	 Click OK to add a Zoom input.	单击确定添加 Zoom 输入。
+frmInput.lblZoomSDKError	Zoom Plugin for vMix is not installed. Click here to download.	未安装适用于 vMix 的 Zoom 插件。点击这里下载。
+frmInput.lblTelestratorWarning	Please enable Telestrator under Settings - Web Controller first	请先在「设置 → 网络控制器」中启用画面标注
+frmInput.lblTelestratorInfo	 Click OK to add a Telestrator input.	单击“确定”添加 Telestrator 输入。
+frmInput.lblInputNumber	Number	编号
+frmInput.cmdCancel	Cancel	取消
+frmInput.cmdStressTest	Stress Test	压力测试
+frmInput.cmdSignalGenerator	Signal Generator	信号发生器
+frmInput.tMenu.Video	Video	视频文件
+frmInput.tMenu.DVD	DVD	DVD文件
+frmInput.tMenu.List	List	播放列表
+frmInput.tMenu.Camera	Camera	视频采集
+frmInput.tMenu.NDI / Desktop Capture	NDI / Desktop Capture	NDI / 桌面采集
+frmInput.tMenu.Stream / SRT	Stream / SRT	拉流 / SRT
+frmInput.tMenu.Instant Replay	Instant Replay	即时回放
+frmInput.tMenu.Image Sequence / Stinger	Image Sequence / Stinger	图像序列 / 转场动画
+frmInput.tMenu.Video Delay	Video Delay	视频延迟
+frmInput.tMenu.Image	Image	图片文件
+frmInput.tMenu.Photos	Photos	多图轮播
+frmInput.tMenu.PowerPoint	PowerPoint	PPT 文档
+frmInput.tMenu.Colour	Colour	颜色图层
+frmInput.tMenu.Audio	Audio	音频文件
+frmInput.tMenu.Audio Input	Audio Input	音频设备
+frmInput.tMenu.Title	Title	动态字幕
+frmInput.tMenu.Virtual Set	Virtual Set	虚拟场景
+frmInput.tMenu.Web Browser	Web Browser	网页浏览器
+frmInput.tMenu.Video Call	Video Call	视频通话
+frmInput.tMenu.Zoom	Zoom	Zoom 会议
+frmInput.tMenu.Telestrator	Telestrator	画面标注（Telestrator）
+frmInputSettings.frmInputSettings	Input Settings	输入设置
+frmInputSettings.lblTriggerMix	Mix	转场
+frmInputSettings.cmdDeleteTrigger	Delete	删除
+frmInputSettings.cmdEditTrigger	Edit	编辑
+frmInputSettings.cmdAddTrigger	Add	添加
+frmInputSettings.chkFlatten	Flatten Layers	展平图层
+frmInputSettings.lblInfoDeinterlacing	Deinterlacing	去隔行
+frmInputSettings.lblClickAction	Mouse Click Action	鼠标单击操作
+frmInputSettings.cmdChange	Change	替换
+frmInputSettings.lblSource	Blank	空白
+frmInputSettings.lblCategory	Category	类别
+frmInputSettings.cmdAudioSettings	Audio Settings	音频设置
+frmInputSettings.cmdCreateVirtualInput	Create Virtual Input	创建虚拟输入
+frmInputSettings.chkMirror	Mirror	镜像
+frmInputSettings.lblName	Name	名称
+frmInputSettings.chkPlayActive	Automatically Play with Transition	自动播放（进入输出窗口时自动开始播放）
+frmInputSettings.lblAspectRatio	Aspect Ratio	长宽比
+frmInputSettings.chkPausePreview	Automatically Pause after Transition	自动暂停（离开输出窗口时自动暂停）
+frmInputSettings.chkRestart	Automatically Restart with Transition	从头播放（自动从头开始播放）
+frmInputSettings.chkDeinterlace	Deinterlace Blend	混合式去隔行
+frmInputSettings.chkAutoMixAudio	Automatically mix audio	自动混音（声音跟随画面切换而播放）
+frmInputSettings.chkSharpen	Sharpen	锐化
+frmInputSettings.lblInfoResolution	Resolution	分辨率
+frmInputSettings.lblInfoSourceAspectRatio	Source Aspect Ratio	原始长宽比
+frmInputSettings.lblInfoFrameRate	Frame Rate	帧速率
+frmInputSettings.chkBorder	On/Off	开关
+frmInputSettings.cmdReset	Reset	重置
+frmInputSettings.cmdResetCrop	Reset	重置
+frmInputSettings.cmdAdjustBorder	Border	边框
+frmInputSettings.cmdAdjustCrop	Crop	裁剪
+frmInputSettings.cmdAdjustDimensions	Move	移动
+frmInputSettings.cmdExportMultiView	Export	导出
+frmInputSettings.cmdImportMultiView	Import	导入
+frmInputSettings.cmdRemoveMultiView	Remove	删除
+frmInputSettings.cmdAddMultiView	Add	添加
+frmInputSettings.chkUseSourceRenderEffects	Use Source Settings	使用源设置
+frmInputSettings.tabEffectProperties	Properties	属性
+frmInputSettings.tabEffectCrop	Crop	裁剪
+frmInputSettings.lblCropX1	Crop X1:	左边裁剪：
+frmInputSettings.lblCropY1	Crop Y1:	上边裁剪：
+frmInputSettings.lblCropX2	Crop X2:	右边裁剪：
+frmInputSettings.lblCropY2	Crop Y2:	下边裁剪：
+frmInputSettings.cmdEffectFilename	Browse	浏览
+frmInputSettings.effectProperty1	Strength	强度
+frmInputSettings.cmdPositionPaste	Paste	粘贴
+frmInputSettings.cmdPositionCopy	Copy	复制
+frmInputSettings.lblRadius	Radius:	半径：
+frmInputSettings.lblThickness	Thickness:	厚度：
+frmInputSettings.lblColour	Colour:	颜色：
+frmInputSettings.chkEnableBorder	Border	边框
+frmInputSettings.cmdResetRotate	Reset	重置
+frmInputSettings.cmdResetZoomY	Reset	重置
+frmInputSettings.cmdResetZoomX	Reset	重置
+frmInputSettings.lblZoomY	Zoom Y:	Y轴缩放：
+frmInputSettings.lblRotateZ	Rotate:	旋转：
+frmInputSettings.lblZoomX	Zoom X:	X轴缩放：
+frmInputSettings.cmdResetPanY	Reset	重置
+frmInputSettings.cmdResetPanX	Reset	重置
+frmInputSettings.cmdResetZoom	Reset	重置
+frmInputSettings.lblPanY	Pan Y:	Y轴移动：
+frmInputSettings.lblPanX	Pan X:	X轴移动：
+frmInputSettings.lblZoom	Zoom:	缩放：
+frmInputSettings.chkEnableCrop	Cropping	裁剪
+frmInputSettings.lblCropX1	Crop X1:	左边裁剪：
+frmInputSettings.lblCropY1	Crop Y1:	上边裁剪：
+frmInputSettings.lblCropX2	Crop X2:	右边裁剪：
+frmInputSettings.lblCropY2	Crop Y2:	下边裁剪：
+frmInputSettings.cmdResetPosition	Reset All	全部重置
+frmInputSettings.cbSat	Sat	饱和度
+frmInputSettings.cbHue	Hue	色相
+frmInputSettings.cmdCCAuto	Basic Auto Correct	自动校色
+frmInputSettings.cmdCCPresets	Presets	预设效果
+frmInputSettings.cwGain	Gain	增益
+frmInputSettings.cmdColorWheelsDisplay	Display: Colour Wheels	显示：调色轮
+frmInputSettings.cwLift	Lift	阴影
+frmInputSettings.cwGamma	Gamma	中间调
+frmInputSettings.lblPTZProvider	Device Type	设备类型
+frmInputSettings.chkPTZInputThumbnail	Always show thumbnail in input preview	始终在输入预览中显示缩略图
+frmInputSettings.lblConnectionName	URL	网址
+frmInputSettings.cmdPTZConnect	Connect	连接
+frmInputSettings.chkTally	Tally	Tally
+frmInputSettings.chkFocus	Focus	焦点
+frmInputSettings.lblZoom	Zoom	缩放
+frmInputSettings.lblPositionSpeed	Position Speed	位置速度
+frmInputSettings.lblPTSpeed	Speed	速度
+frmInputSettings.lblPTZSupport	PTZ (Pan Tilt Zoom) camera control is available in the 4K and Pro editions of vMix. Visit www.vmix.com for more information,	PTZ（云台变焦）摄像头控制仅在 vMix 4K 版和专业版中提供。详情请访问 www.vmix.com。
+frmInputSettings.chkRec601Fix	Rec. 601 to 709	Rec. 601 → 709
+frmInputSettings.lblBlue	Blue	蓝色
+frmInputSettings.chkPremultipliedAlpha	Premultiplied Alpha	预乘Alpha
+frmInputSettings.lblGreen	Green	绿色
+frmInputSettings.lblSaturation	Saturation	饱和度
+frmInputSettings.lblRed	Red	红色
+frmInputSettings.lblAlpha	Alpha	透明
+frmInputSettings.cmdAuto	Auto	自动
+frmInputSettings.cmdAutoWhiteBalance	Auto White Balance	自动白平衡
+frmInputSettings.cmdReset	Reset	重置
+frmInputSettings.lblWhiteStretch	White Stretch	白电平拉伸
+frmInputSettings.lblBlackStretch	Black Stretch	黑电平拉伸
+frmInputSettings.chkColorCorrectionSource	Use Source Settings	使用源设置
+frmInputSettings.cmdClose	Close	关闭
+frmInputSettings.cmdApply	Apply	应用
+frmInputSettings.lblFilters	Filters	音频滤镜
+frmInputSettings.lblDelayFrames	frames	帧
+frmInputSettings.lblDelay	Delay	延迟
+frmInputSettings.cmdProperties	Properties	属性
+frmInputSettings.lblOtherTallyInfo	For information on other Tally Light options, see the Tally Lights tab in Settings	有关其他 Tally 灯选项的信息，请参阅设置中的 Tally 灯选项卡
+frmInputSettings.lblOtherTally	Other Tally Lights	其他 Tally 灯
+frmInputSettings.lblArduino	Arduino Tally Lights	Arduino Tally 灯
+frmInputSettings.lblTallyStatusLabel	Status	状态
+frmInputSettings.lblComPort	COM Port	COM 端口
+frmInputSettings.lblTallyNumber	Tally Number	Tally 号
+frmInputSettings.chkColorKey	Colour Key	色度键
+frmInputSettings.Label1	Auto Chroma Key Presets	一键抠图预设
+frmInputSettings.chkAntiAliasing	Anti Aliasing	消除锯齿
+frmInputSettings.chkGreenFilter	Chroma Key Filter	色度键过滤器
+frmInputSettings.cmdResetTolerance	Reset	重置
+frmInputSettings.lblChromaKey	Chroma Key	色度键
+frmInputSettings.lblRedKey	Red	红色
+frmInputSettings.lblBlueKey	Blue	蓝色
+frmInputSettings.lblGreenKey	Green	绿色
+frmInputSettings.lblLumaKey	Luma Key	亮度键
+frmInputSettings.lblKeyFill	Key/Fill Input	键/填充输入
+frmInputSettings.cmdCopy	Copy From...	从…复制
+frmInputSettings.tMenu.General	General	常规设置
+frmInputSettings.tMenu.Colour Adjust	Colour Adjust	画面调整
+frmInputSettings.tMenu.Colour Key	Colour Key	色度键
+frmInputSettings.tMenu.Colour Correction	Colour Correction	色轮调色
+frmInputSettings.tMenu.Effects	Effects	高级效果
+frmInputSettings.tMenu.Position	Position	位置调整
+frmInputSettings.tMenu.Layers	Layers	图层设置
+frmInputSettings.tMenu.Triggers	Triggers	触发器
+frmInputSettings.tMenu.Tally Lights	Tally Lights	Tally 灯
+frmInputSettings.tMenu.PTZ	PTZ	PTZ云台
+frmInputSettings.tMenu.Advanced	Advanced	高级设置
+frmOverlay.frmOverlay	Overlay Settings	叠加设置
+frmOverlay.chkDisplayUnderneath	Display underneath Overlays	显示在叠加层下方
+frmOverlay.rFrames	Frames	帧
+frmOverlay.rMilliseconds	Milliseconds	毫秒
+frmOverlay.rFrames	Frames	帧
+frmOverlay.rMilliseconds	Milliseconds	毫秒
+frmOverlay.lblStingerInput	Stinger Input:	转场动画输入：
+frmOverlay.lblStingerMilliseconds	(0 to disable)	（0代表停用）
+frmOverlay.lblStingerCut	Stinger Cut Point:	Stinger 切入点：
+frmOverlay.lblAlpha	Alpha:	透明度：
+frmOverlay.cmdCancel	Cancel	取消
+frmOverlay.lblMilliseconds2	(0 to disable)	（0代表停用）
+frmOverlay.lblOverlayDuration	Duration:	画面停留时间：
+frmOverlay.lblMilliseconds	Milliseconds	毫秒
+frmOverlay.lblDuration	Effect Duration:	效果持续时间：
+frmOverlay.lblOverlayEffect	Effect:	转场效果：
+frmOverlay.lblOverlayNumber	Number:	编号：
+frmOverlay.lblDragTip	To adjust position, drag the red box or hold down shift to resize	拖动红框移动位置，按住 Shift 缩放
+frmOverlay.lblRadius	Radius:	半径：
+frmOverlay.lblThickness	Thickness:	厚度：
+frmOverlay.lblColour	Colour:	颜色：
+frmOverlay.lblBorder	Border	边框
+frmOverlay.cmdResetRotate	Reset	重置
+frmOverlay.cmdResetZoomY	Reset	重置
+frmOverlay.cmdResetZoomX	Reset	重置
+frmOverlay.lblZoomY	Zoom Y:	Y轴缩放：
+frmOverlay.lblRotateZ	Rotate:	旋转：
+frmOverlay.lblZoomX	Zoom X:	X轴缩放：
+frmOverlay.cmdResetPanY	Reset	重置
+frmOverlay.cmdResetPanX	Reset	重置
+frmOverlay.cmdResetZoom	Reset	重置
+frmOverlay.lblPanY	Pan Y:	Y轴移动：
+frmOverlay.lblPanX	Pan X:	X轴移动：
+frmOverlay.lblZoom	Zoom:	缩放：
+frmOverlay.lblPIPLocation	Picture In Picture Location	画中画位置
+frmOverlay.lblOverlayType	Type:	类型：
+frmPlaylist.frmPlaylist	PlayList	播放列表
+frmPlaylist.chkManual	Manual Mode	手动模式
+frmPlaylist.chkClearOverlay	Clear Overlays	清除叠加层
+frmPlaylist.cmdPrevious	Previous	上一个
+frmPlaylist.chkBeginSelected	Begin from selected item	从选择项目开始播放
+frmPlaylist.cmdNext	Next	下一个
+frmPlaylist.chkLoop	Loop	循环
+frmPlaylist.lblAvailableInputs	Available Inputs	可用输入源
+frmPlaylist.lblPlayList	Playlist	播放列表
+frmPlaylist.cmdCreatePlayList	New PlayList	新建播放列表
+frmPlaylist.cmdDeletePlayList	Delete PlayList	删除播放列表
+frmPlaylist.cmdClose	Close	关闭
+frmPlaylist.cmdStartStop	Start	开始
+frmPlayListItem.frmPlayListItem	PlayList	播放列表
+frmPlayListItem.lblDisplayType	Display Type:	显示类型：
+frmPlayListItem.lblVideo	Video:	视频：
+frmPlayListItem.lblStartingPosition	Starting Position:	起始位置：
+frmPlayListItem.lblTransitionDuration	Transition Duration (in Milliseconds):	转场持续时间（毫秒）：
+frmPlayListItem.lblTransition	Transition:	转场：
+frmPlayListItem.Cancel_Button	Cancel	取消
+frmPlayListItem.lblDuration	Duration:	持续时间：
+frmPlayListSave.frmPlayListSave	Create PlayList	创建播放列表
+frmPlayListSave.chkCopy	Copy Current PlayList	复制当前播放列表
+frmPlayListSave.lblSavePlaylist	Select a name for the new PlayList. Each PlayList will be added to the open Preset	为新的播放列表选择一个名称。每个播放列表都将添加到打开的预设中
+frmPlayListSave.cmdCancel	Cancel	取消
+frmRecordingInfo.frmRecordingInfo	Recording Information	录制信息
+frmRecordingInfo.lblSize	Size:	大小：
+frmRecordingInfo.gBuffer	Buffer	缓冲区
+frmRecordingInfo.lblRead	Read:	读取：
+frmRecordingInfo.lblWrite	Write:	写：
+frmRecordingInfo.gDroppedFrames	Dropped Frames	丢帧
+frmRecordingInfo.lblTotalThisSession	Total This Session:	本次运行总计：
+frmRecordingInfo.lblHardDiskCpu	Due To Hard Disk/CPU:	硬盘 / CPU 导致：
+frmRecordingInfo.lblSourceFrameRate	Due To Source Frame Rate:	因源帧速率导致：
+frmRecordingInfo.lblTotalThisRecording	Total This Recording:	本次录制总计：
+frmRecordingInfo.lblAudioDevice	Audio Device:	音频设备：
+frmRecordingInfo.lblSystem	System:	系统：
+frmRecordingInfo.lblCodec	Codec:	编解码器：
+frmRecordingInfo.lblDuration	Duration:	时长：
+frmRecordingInfo.lblFilename	Filename:	文件名：
+frmRecordingInfo.cmdClose	Close	关闭
+frmRecordingSetup.frmRecordingSetup	Recording Setup	录制设置
+frmRecordingSetup.lblVMXQuality	Quality:	质量：
+frmRecordingSetup.lblKbps	Kbps	Kbps
+frmRecordingSetup.lblAudioBitRate	Audio Bit Rate:	音频比特率：
+frmRecordingSetup.lblMinutes	Minutes	分钟
+frmRecordingSetup.lblRestart	New File Every:	分段保存：
+frmRecordingSetup.lblSize	Size:	大小：
+frmRecordingSetup.cmdBrowse	Browse	浏览
+frmRecordingSetup.lblFilename	Filename:	文件名：
+frmRecordingSetup.lblSystem	Frame Rate:	帧速率：
+frmRecordingSetup.lblCodec	Codec:	编解码器：
+frmRecordingSetup.lblMilliseconds	Milliseconds	毫秒
+frmRecordingSetup.lblAudioDelay	Audio Delay:	音频延迟：
+frmRecordingSetup.lblAudio	Audio:	音频：
+frmRecordingSetup.chkFragmented	Fault Tolerant	容错
+frmRecordingSetup.lblMp4Format	Profile:	编码方式：
+frmRecordingSetup.chkHardwareAcceleration	Use Hardware Encoder	使用硬件编码器
+frmRecordingSetup.cmdCancel	Cancel	取消
+frmRecordingSetup.lblMbps	Mbps	Mbps
+frmRecordingSetup.lblMPEGBitRate	Bit Rate:	比特率：
+frmRecordingSetup.lblFileFormat	File Format:	文件格式：
+frmRecordingSetup.lblMpegFileFormat	TS (Transport Stream) is recommended for Editing.	建议使用TS（传输流）进行编辑。
+frmRecordingSetup.lblHttpPort	HTTP Port:	HTTP端口：
+frmRecordingSetup.lblAudioCodec	Audio Codec:	音频编解码器：
+frmRecordingSetup.lblWMVCodec	Codec:	编解码器：
+frmRecordingSetup.lblQuality	Quality:	质量：
+frmRecordingSetup.lblFPS	FPS:	帧速率：
+frmRecordingSetup.lblBitRate	Bit Rate:	比特率：
+frmRecordingSetup.lblFFMPEGABitrate	Audio Quality:	音频质量：
+frmRecordingSetup.lblFFMPEGVBitrate	Video Quality:	视频质量：
+frmRecordingSetup.lblFFMPEGExt	Format:	格式：
+frmRecordingSetup.lblFFMPEGFormat	Codec:	编解码器：
+frmRecordingSetup.cmdAudioRecording	WAV File Record	录制为 WAV 文件
+frmRecordingSetup.tMenu.AVI	AVI	AVI格式
+frmRecordingSetup.tMenu.MPEG-2	MPEG-2	MPEG-2
+frmRecordingSetup.tMenu.WMV	WMV	WMV格式
+frmRecordingSetup.tMenu.WMV Streaming	WMV Streaming	WMV 推流
+frmRecordingSetup.tMenu.FFMPEG	FFMPEG	FFMPEG
+frmRecordingSetup.tMenu.vMix AVI	vMix AVI	vMix AVI
+frmRecordingSetup.chkEnabled	Enabled	启用
+frmRegistration.frmRegistration	vMix Registration	vMix注册
+frmRegistration.lnkBasic	Visit https://register.vmix.com/ to register for the FREE Basic Edition	访问https://register.vmix.com/注册免费的基本版
+frmRegistration.cmdCancel	Cancel	取消
+frmRegistration.lblInternetAccess	Internet access required to complete Registration	完成注册需要连接互联网
+frmRegistration.lblRegistration	Registration	注册
+frmRegistration.lblEmailAddressB	Email Address	邮箱地址
+frmRegistration.rTrial	Register for a fully functional 60 Day Trial	注册一个全功能的60天试用
+frmRegistration.lnkvMix	Visit http://www.vmix.com/ to purchase a Registration Key	访问http://www.vmix.com/购买注册码
+frmRegistration.lblEmailAddressA	Email Address	邮箱地址
+frmRegistration.lblKey	Key	注册码
+frmRegistration.rFree	Register for the FREE Basic Edition	注册免费基本版
+frmRegistration.rKey	I have a Registration Key	我有注册码
+frmSettings.frmSettings	Settings	系统设置
+frmSettings.cmdMultiView2	MultiView 2	多画面 2
+frmSettings.cmdMultiView1	MultiView 1	多画面 1
+frmSettings.cmdMVInputs	Customise Layout	自定义布局
+frmSettings.lblOutputsDescription	Description	描述
+frmSettings.lblNDIAdditional	Additional NDI Outputs	其他NDI输出
+frmSettings.lblName	Output	输出
+frmSettings.cmdNDI	NDI OFF	NDI开关
+frmSettings.lblName	Output	输出
+frmSettings.cmdNDI	NDI OFF	NDI开关
+frmSettings.lblOutputsOverlay	Overlays	叠加
+frmSettings.lblOutputsSource	Source	信号源
+frmSettings.lblName	Output	输出
+frmSettings.cmdNDI	NDI OFF	NDI开关
+frmSettings.lblName	Output	输出
+frmSettings.cmdNDI	NDI OFF	NDI开关
+frmSettings.lblName	Output	输出
+frmSettings.cmdNDI	NDI OFF	NDI开关
+frmSettings.lblName	Output	输出
+frmSettings.cmdNDI	NDI OFF	NDI开关
+frmSettings.lblName	Output	输出
+frmSettings.cmdNDI	NDI OFF	NDI开关
+frmSettings.lblName	Output	输出
+frmSettings.cmdNDI	NDI OFF	NDI开关
+frmSettings.cmdMVStandard	Legacy	传统模式
+frmSettings.lblMultiViewLayout	MultiView Layout	多画面布局
+frmSettings.chkTelestratorHardwareEncoder	Hardware Encoder	硬件编码器
+frmSettings.chkTelestrator	Telestrator	画面标注（Telestrator）
+frmSettings.lblTelestratorQuality	Video Quality:	视频质量：
+frmSettings.lblTelestratorSource	Video Source:	视频源：
+frmSettings.chkTCPLanOnly	Restrict access to LAN only	仅允许局域网访问
+frmSettings.chkWebLANOnly	Restrict access to LAN only	仅允许局域网访问
+frmSettings.lblTCPAPI	TCP API:	TCP API：
+frmSettings.chkTCPAPI	Enabled	启用
+frmSettings.chkWebSecurity	Enable enhanced security on Web and TCP API	为 Web 与 TCP API 启用增强安全
+frmSettings.chkWebLocalhostAccess	Allow software on this computer access without login.	允许本机软件免登录访问。
+frmSettings.lblWebPermit	Allow access to following pages without login:	允许访问以下页面而无需登录：
+frmSettings.lblWebPassword	Password:	密码：
+frmSettings.lblUsername	Username:	用户名：
+frmSettings.lblWebControllerDescription	TIP: The Web Site Address above can be used to control vMix from any device on the same network including Android, iPad, Surface and Mobile Phones. Simply type it into the browser on that device.	提示：同一网络内的 Android、iPad、Surface 和手机，均可在浏览器输入上述地址控制 vMix。
+frmSettings.txtWebServerLink	Not Enabled	未启用
+frmSettings.chkWebServerEnabled	Enabled	启用
+frmSettings.lblWebServerAddress	Web Site Address:	网址：
+frmSettings.lblPort	Port:	端口：
+frmSettings.chkAudioScrollWheelDisabled	Disable Mouse Scroll Wheel on Audio Mixers	禁用调音台上的鼠标滚轮
+frmSettings.chkMetersPreFader	Meters Pre-Fader	推子前电平表
+frmSettings.chkSoloPFLMode	PFL	推子前监听（PFL）
+frmSettings.lblSoloPFLMode	Default Input Solo Mode:	默认输入独奏模式：
+frmSettings.lblAudioDrop	Audio Gap Handling:	音频间隙处理：
+frmSettings.chkAudioMixerFollowsCategories	Hide Audio Mixers based on selected Category	按所选分类隐藏调音台
+frmSettings.chkNotificationSounds	Enable Notification Sounds (for Video Call messages etc)	启用通知声音（用于视频通话消息等）
+frmSettings.cmdTestVoice	Test	测试
+frmSettings.lblVoiceShortcuts	Voice Shortcuts	语音快捷键
+frmSettings.chkVoice	Enabled	启用
+frmSettings.lblVoiceAudio	Audio Source:	音频来源：
+frmSettings.lblVoiceConfidence	Confidence:	置信度：
+frmSettings.lblAudioSource	Recording Audio:	录制音频：
+frmSettings.lblAudioSourceDescription	The selected Audio Device will be used for Recording, Streaming and External Output	所选音频设备将用于录制、推流和外部输出
+frmSettings.lblAudioSourceFormat	Format:	格式：
+frmSettings.lblMasterBitRate	Master Bit Rate:	主比特率：
+frmSettings.lblSamplingRate	Master Sample Rate:	主采样率：
+frmSettings.lblAudioDelayMilliseconds	milliseconds	毫秒
+frmSettings.lblDefaultAudioDelay	Default Input Audio Delay:	默认输入音频延迟：
+frmSettings.chkFTBAudio	Fade To Black includes Audio	黑场切换同时淡出音频
+frmSettings.chkInputAudioMeter	Show Audio Meter next to Inputs	显示音频指示器旁边的输入
+frmSettings.chkAutoAudioMixing	Automatically Mix Audio	自动混合音频
+frmSettings.chkMasterAudioMeter	Show Master Audio Meter in Main Window	在主窗口显示主输出电平表
+frmSettings.lblClockAdjustInfo	milliseconds per hour (+ for slow clock, - for fast clock)	每小时毫秒数（+ 表示慢时钟，- 表示快时钟）
+frmSettings.lblClockAdjust	Clock Adjustment:	时钟调整：
+frmSettings.chkNDIThumbnails	Show preview thumbnails when browsing NDI sources	浏览 NDI 源时显示预览缩略图
+frmSettings.chkPerformanceAlerts	Show GPU / CPU alerts	显示GPU / CPU警报
+frmSettings.lblDisplayMethod	Display Method:	显示方法：
+frmSettings.chkDisableWindowsUpdate	Disable Windows Update when vMix is running	vMix运行时禁用Windows更新
+frmSettings.lblHighPerformanceMode	For graphics cards with 3GB+ memory only	仅适用于3GB 以上的显卡
+frmSettings.chkHighPerformanceMode	High Input Performance Mode	高输入性能模式
+frmSettings.Label1	Graphics Adapter:	图形适配器：
+frmSettings.chkNDIFeim	NDI Faulty encoder isolation mode	NDI 故障编码器隔离模式
+frmSettings.chkPerfReadLock	High Output Performance Mode	高输出性能模式
+frmSettings.chkGTSurfaceLock	Lock GT Surfaces	锁定 GT 表面
+frmSettings.lblPreviewSkip	Preview Skip:	预览跳过：
+frmSettings.chkDirect3D9ExPreview	Enable FlipEx on Previews	在预览中启用 FlipEx
+frmSettings.chkOptimus	Enable Optimus Graphics compatibility	启用Optimus显卡兼容性
+frmSettings.lblApplicationPriority	Application Priority:	应用程序优先级：
+frmSettings.chkDirect3D9Ex	Enable FlipEx on Fullscreen	在全屏上启用 FlipEx
+frmSettings.lblOutputFormat	Output Format:	输出格式：
+frmSettings.lblVideoRenderer	Video Renderer:	视频渲染器：
+frmSettings.chkLockBackBuffer	Synchronize Output with Refresh Rate	与刷新率同步输出
+frmSettings.chkYUVFix	Automatically convert 16-235 to 0-255 for YUV inputs	自动转换16-235用于YUV输入到0-255
+frmSettings.chkMemoryLock	Memory Lock	启用内存锁定
+frmSettings.chkDisableInputEffects	Disable Effects on Input Previews	禁用输入预览中的特效
+frmSettings.lblActiveAdapter	In Use: None	使用中：无
+frmSettings.lblAdapter	Graphics Adapter:	图形适配器：
+frmSettings.chkCaptureLowLatency	Low Latency Capture	低延迟采集
+frmSettings.cmdFind	Find	查找
+frmSettings.cmdSCJoystick	Joystick	操纵杆
+frmSettings.cmdSCXKeys	Surface	控制面板
+frmSettings.cmdSCKB	Keyboard	普通键盘
+frmSettings.cmdSCMIDI	MIDI	MIDI键盘
+frmSettings.cmdSCAll	All	全部
+frmSettings.cmdCloneShortcut	Clone	克隆
+frmSettings.cmdMIDI	MIDI Settings	MIDI 设置
+frmSettings.cmdTemplates	Templates	模板
+frmSettings.cmdEditShortcut	Edit	编辑
+frmSettings.cmdRemoveShortcut	Remove	删除
+frmSettings.cmdAddShortcut	Add	添加
+frmSettings.lblProductName	vMix	vMix
+frmSettings.lblNDI	NDI® is a registered trademark of Vizrt NDI AB	NDI® 是 Vizrt NDI AB 的注册商标
+frmSettings.lnkLicenses	View Open Source Licenses	查看开源许可证
+frmSettings.lnkPrivacyPolicy	View Privacy Policy	查看隐私政策
+frmSettings.lnkEULA	View End User Licensing Agreement	查看最终用户许可协议
+frmSettings.cmdSendReport	Send Support Report	发送支持报告
+frmSettings.chkUpdateCheck	Check for updates on startup	启动时检查更新
+frmSettings.lblFeatures	Features:	功能特性：
+frmSettings.lblCaptureInputs	Capture Inputs:	采集输入数：
+frmSettings.lblInputs	Inputs:	输入总数：
+frmSettings.lblMaximumSize	Maximum Size:	最大分辨率：
+frmSettings.lblExpiryDate	Expiry Date:	授权期限：
+frmSettings.lblVersion	Version:	软件版本：
+frmSettings.cmdChangeRegistration	Change Registration Key	变更注册码
+frmSettings.Label2	Milliseconds	毫秒
+frmSettings.lblFTBDuration	Fade To Black Duration:	黑场过渡时长：
+frmSettings.chkSonyPTZNDI	Enable Sony VISCA over IP with NDI	通过 NDI 启用 Sony VISCA over IP
+frmSettings.chkStartSRTOutput	Start SRT Output	默认开启SRT输出
+frmSettings.chkGlobalDataSources	Save Data Sources in Global Settings	在全局设置中保存数据源
+frmSettings.chkTBarTriggers	Enable Triggers on T-Bar	在 T-Bar 上启用触发器
+frmSettings.chkControllerNotifications	Controller Plug And Play Enabled	控制器即插即用启用
+frmSettings.chkInputCloseConfirm	Display confirmation for Input Close button	关闭输入源时确认提醒
+frmSettings.chkShowProductionClocks	Production Clocks	制作时钟
+frmSettings.chkShowFTB	FTB	FTB
+frmSettings.chkShowTBar	T-Bar	推杆
+frmSettings.chkShowTransition24	Transitions 2-4	转场 2-4
+frmSettings.chkShowQuickPlay	QuickPlay	快速播放
+frmSettings.lblTransitionDisplay	Transition Display:	转场区功能显示：
+frmSettings.chkShowOverlays	Overlay	叠加
+frmSettings.chkControlSurfaceEnabled	vMix Control Surface Enabled	启用 vMix 控制面板
+frmSettings.chkMultiInstance	Enable Multiple Instances	允许启用多个实例
+frmSettings.chkRememberWindowPosition	Remember Window Position	记住窗口位置
+frmSettings.chkRecordingConfirm	Display confirmation for Record, External, Stream and MultiCorder buttons	录制、外部输出、推流和 MultiCorder 按钮显示确认提示
+frmSettings.chkPreviewClick	Activate QuickPlay by clicking Preview Window	点击预览窗口激活快速播放
+frmSettings.lblLanguage	Language:	语言：
+frmSettings.chkExternal	Start External Output	默认开启外部输出
+frmSettings.chkPausePreview	Automatically Pause Preview Input after Transition	转场后自动暂停预览输入
+frmSettings.chkMaximised	Start Maximised	默认窗口最大化
+frmSettings.chkAdvanced	Start in Advanced mode	默认高级模式启动
+frmSettings.chkRestartActive	Automatically Restart Output Input with Transition	转场时自动重启输出输入
+frmSettings.chkFullscreen	Start Fullscreen display	启动时全屏显示
+frmSettings.chkPlayActive	Automatically Play Output Input with Transition	转场时自动播放输出输入
+frmSettings.lblMilliseconds	Milliseconds	毫秒
+frmSettings.lblQuickPlayTransition	QuickPlay Transition:	快速播放转场：
+frmSettings.lblQuickPlayDuration	Duration:	转场时间：
+frmSettings.chkInputNumbers	Show Input Numbers	显示输入源号码
+frmSettings.lblFullscreen	Fullscreen:	全屏输出：
+frmSettings.cmdDisplay2	Fullscreen 2	全屏输出 2
+frmSettings.cmdDisplay1	Fullscreen 1	全屏输出 1
+frmSettings.lblActiveColour	Output Colour:	输出颜色：
+frmSettings.lblPreviewColour	Preview Colour:	预览颜色：
+frmSettings.lblOutputSize	Output Size:	输出尺寸：
+frmSettings.lblOutputAspectRatio	Output Aspect Ratio:	输出比例：
+frmSettings.lblInputSize	Input Size:	输入源窗口大小：
+frmSettings.lblOutputScreen	Display:	显示设备：
+frmSettings.lblTheme	Theme:	主题颜色：
+frmSettings.lblSystem	Master Frame Rate:	主帧速率：
+frmSettings.chkOutputMinimise	Minimise	跟随最小化
+frmSettings.chkOutputAlwaysOnTop	On Top	全屏输出置顶
+frmSettings.lblOutputPosition	Position:	调整显示位置：
+frmSettings.chkOutputHideCursor	Hide Cursor	隐藏全屏光标
+frmSettings.cmdFind	Find	查找
+frmSettings.lblDevicesNotice	No Devices have been enabled yet. Click Enable Devices to set them up.	尚未启用任何设备。单击启用设备进行设置。
+frmSettings.cmdDevices	Enable Devices	启用设备
+frmSettings.cmdExport	Export	导出
+frmSettings.cmdImport	Import	导入
+frmSettings.cmdRemove	Remove	删除
+frmSettings.cmdClone	Clone	复制
+frmSettings.cmdEdit	Edit	编辑
+frmSettings.cmdAdd	Add	添加
+frmSettings.chkExternalUseDisplaySettings	Use Display Settings	参考显示设置
+frmSettings.chkExternalUseStreamingSettings	Use Streaming Settings	参考推流设置
+frmSettings.cmdAux4	External 4	外部输出4
+frmSettings.cmdAux3	External 3	外部输出3
+frmSettings.cmdAux2	External 2	外部输出2
+frmSettings.cmdAux1	External	外部输出1
+frmSettings.cVirtual	vMix Video / Streaming	虚拟输出 / 推流
+frmSettings.cDeckLink	External Renderer	开启硬件输出
+frmSettings.lblExSystem	Frame Rate:	帧速率：
+frmSettings.lblExtAlpha	Alpha Channel:	Alpha 通道：
+frmSettings.lblExtAudioChannels	Audio Channels:	音频通道：
+frmSettings.lblExPort	Port:	端口：
+frmSettings.lblExDevice	Device:	设备：
+frmSettings.lblExAudioDevice	Audio Device:	音频设备：
+frmSettings.lblDelayInfo	This sets a delay on the audio input in milliseconds. For example if the audio is earlier than the video by 200ms, type in 200 here	以毫秒为单位设置此音频输入的延迟。例如若音频比视频早 200 毫秒，此处填 200
+frmSettings.lblAudioDelay	Audio Delay:	音频延迟：
+frmSettings.lblExOutputSize	Output Size:	输出尺寸：
+frmSettings.chkRecordingAlert	Display alert on UI and MultiView when NOT Recording	不录制时在 UI 和多画面上显示警报
+frmSettings.lblRecordingAlert	No Recording Alert	无录制提示
+frmSettings.chkFTBAlert	Display alert on UI and MultiView when Fade To Black (FTB) enabled	启用黑场（FTB）时在界面和多画面上显示警报
+frmSettings.lblFTBAlert	Fade To Black Alert	淡入黑色提示
+frmSettings.lblAlertSeconds	seconds.	秒。
+frmSettings.lblAlertDB	dB for	分贝
+frmSettings.chkVolumeAlert	Display alert on UI and MultiView when Volume drops below	当音量降至以下时在 UI 和多画面上显示警报
+frmSettings.lblVolumeAlert	Volume Alert	音量警报
+frmSettings.lblDefaultAudioBus	Default Bus for New Inputs	新输入的默认总线
+frmSettings.lblDefaultAudioRenderer	Master Output	主输出
+frmSettings.lblHeadphonesAudio	Headphones	监听耳机
+frmSettings.chkAdvancedSettings	Show Advanced Settings	显示高级设置
+frmSettings.cmdCancel	Cancel	取消
+frmSettings.chkInterlaced	Interlaced Recording	隔行录制
+frmSettings.lblDefaultFolder	Default Folder for Recordings	录制文件保存位置
+frmSettings.lblRecordingFilenameFormat	Filename Format	文件名格式
+frmSettings.cmdBrowse	Browse	浏览
+frmSettings.chkRecordingSetup	Automatically Setup Recording With Previous Settings	自动套用上次的录制设置
+frmSettings.lblRecordingMemoryBuffer	Recording Memory Buffer	录制内存缓冲区
+frmSettings.lblBuffer	5 Frames (Between 20 MB and 40 MB for 1080p)	5 帧（1080p 下约 20–40 MB）
+frmSettings.lblFFMpegFormats	Play the file types below using the FFMPEG decoder (Example: *.mov,*.qt,*.mxf)	以下文件类型将由 FFmpeg 解码器播放（例：*.mov、*.qt、*.mxf）
+frmSettings.lblFFMPEG	FFMPEG:	FFMPEG：
+frmSettings.lblDirectShow	DirectShow:	DirectShow：
+frmSettings.lblCamera	Camera:	摄像头：
+frmSettings.lblVideo	Video Playback:	视频播放：
+frmSettings.lblDeinterlacing	Preferred Deinterlacing:	首选去隔行方式：
+frmSettings.cmdBlockedFilterList	Blocked Filter List	已阻止的筛选器列表
+frmSettings.lblDirectShowFilters	 Filters:	过滤器：
+frmSettings.lblMPEG2Video	MPEG 2 Video:	MPEG-2 视频：
+frmSettings.cmd264Properties	Properties	属性
+frmSettings.cmdProperties	Properties	属性
+frmSettings.lblMPEGAudio	MPEG Audio:	MPEG音频：
+frmSettings.lblx264Video	x264 Video:	x264 视频：
+frmSettings.chkDeinterlace	Use vMix Deinterlacing	使用 vMix 去隔行
+frmSettings.cmdAudioProperties	Properties	属性
+frmSettings.cmdStopAllScripts	Stop All	全部停止
+frmSettings.cmdStartStopScript	Start	开始
+frmSettings.cmdRemoveScript	Remove	删除
+frmSettings.cmdEditScript	Edit	编辑
+frmSettings.cmdAddScript	Add	添加
+frmSettings.chkRadioFarEnabled	Enabled	启用
+frmSettings.lblRadioFar	Radio-Far Tally Lights	无线电 Tally 灯
+frmSettings.lblTallyLightsLLCDescription	These tallys are automatically enabled when plugged in and are assigned to the Input number	这些 Tally 灯插上电源并分配输入号后会自动启用
+frmSettings.lblTallyLightsLLC	Tally Lights LLC / metaSETZ	Tally Lights LLC / metaSETZ
+frmSettings.lblWebTallyLightsHelp	Browse to the page below on any WiFi connected device to turn it into an instant Tally Light	在任何已连接 WiFi 的设备上打开以下网页，即可将其变成 Tally 灯
+frmSettings.lblWebTallyLights	Web Tally Lights	网络 Tally 灯
+frmSettings.lblArduino	Arduino Tally Lights	Arduino Tally 灯
+frmSettings.cmdSwapPreviewActive	Swap Preview Active	切换预览输出
+frmSettings.cmdTallyReset	Reset to Default	重置为默认值
+frmSettings.cmdTallyLightsLegacy	Reset to Legacy Mode	重置到传统模式
+frmSettings.tMenu.Display	Display	显示设置
+frmSettings.tMenu.Outputs / NDI / SRT	Outputs / NDI / SRT	输出/NDI/SRT
+frmSettings.tMenu.Options	Options	系统选项
+frmSettings.tMenu.Performance	Performance	性能设置
+frmSettings.tMenu.Decoders	Decoders	解码设置
+frmSettings.tMenu.Recording	Recording	录制设置
+frmSettings.tMenu.External Output	External Output	外部输出
+frmSettings.tMenu.Audio	Audio	音频设置
+frmSettings.tMenu.Audio Outputs	Audio Outputs	音频输出
+frmSettings.tMenu.Web Controller	Web Controller	网络控制器
+frmSettings.tMenu.Tally Lights	Tally Lights	Tally 灯
+frmSettings.tMenu.Shortcuts	Shortcuts	快捷键
+frmSettings.tMenu.Activators	Activators	反馈控制器（Activators）
+frmSettings.tMenu.Scripting	Scripting	脚本编辑
+frmSettings.tMenu.Alerts	Alerts	事件提醒
+frmSettings.tMenu.About	About	版本信息
+frmSettings.cmdImport	Import	导入
+frmSettings.cmdDefault	Default	恢复默认
+frmSettings.cmdExport	Export	导出
+frmWizard.frmWizard	vMix Configuration	vMix配置
+frmWizard.lblConfigureDescription	Select a starting configuration for vMix below. These settings can be customised later by clicking the Settings button.	请在下面为 vMix 选择一个初始配置。之后可点击「设置」按钮自定义这些设置。
+
+frmLanguage.frmLanguage	vMix Language	vMix语言
+frmLanguage.lblTranslation	Translations provided by Google Translate	本语言包由机器翻译并经人工校对整理。
+frmLanguage.cboLanguage	English 	英语
+frmTextEditor.frmTextEditor	Title Editor	标题编辑
+frmTextEditor.tFont	Title Editor	标题编辑
+frmTextEditor.cmdClocks	Clocks	日期时间
+frmTextEditor.cmdBrowse	Browse	浏览
+frmTextEditor.lblCountdown	Countdown	倒计时：
+frmTextEditor.cmdCountdownSettings	Settings	设置计时器
+frmTextEditor.cmdExport	Export	导出
+frmTextEditor.cmdImport	Import	导入
+frmTextEditor.cmdClear	Clear	清除
+frmTextEditor.lblPresets	Presets	预设
+frmTextEditor.tabImages	Images	图片
+frmTextEditor.tabColor	Color	颜色
+frmTextEditor.tabText	Text	文本
+frmTextEditor.cmdLiveEdit	Live	实时显示
+frmDuration.frmDuration	Duration	时长
+frmDuration.gAnimation	Animation	动画
+frmDuration.lblDuration	Duration	时长
+frmDuration.cmdCancel	Cancel	取消
+frmMultiCorder.frmMultiCorder	MultiCorder	多通道录制
+frmMultiCorder.chkShowAllInputs	Show unsupported inputs	显示不受支持的输入
+frmMultiCorder.lblVMXQuality	Quality:	质量：
+frmMultiCorder.chkPreserveFormat	Record NDI in original MOV format	以原始 MOV 格式录制 NDI
+frmMultiCorder.cmdvMix	vMix AVI	vMix AVI
+frmMultiCorder.cmdAudioRecording	WAV File Record	录制为 WAV 文件
+frmMultiCorder.chkFragmented	Fault Tolerant	容错
+frmMultiCorder.lblAudioBitRate	Audio Bit Rate:	音频比特率：
+frmMultiCorder.chkHardwareEncoder	Use Hardware Encoder	使用硬件编码器
+frmMultiCorder.lblBitRate	Video Bit Rate:	视频比特率：
+frmMultiCorder.lblFFMPEGABitrate	Audio Quality:	音频质量：
+frmMultiCorder.lblFFMPEGVBitrate	Video Quality:	视频质量：
+frmMultiCorder.lblFFMPEGExt	Format:	格式：
+frmMultiCorder.lblFFMPEGFormat	Codec:	编解码器：
+frmMultiCorder.cmdFFMPEG	FFMPEG	FFMPEG
+frmMultiCorder.lblMinutes	Minutes	分钟
+frmMultiCorder.lblRestartInterval	New File Every:	分段保存：
+frmMultiCorder.lblAudioSource	Audio:	音频：
+frmMultiCorder.cmdRecStartStop	Start	开始
+frmMultiCorder.cmdTS	MPEG-2 TS	MPEG-2 TS
+frmMultiCorder.cmdMKV	MKV	MKV
+frmMultiCorder.cmdAVI	AVI	AVI
+frmMultiCorder.lblCodec	Codec:	编解码器：
+frmMultiCorder.cmdBrowse	Change Recording Folder	更改录制文件夹
+frmTallyLight.frmTallyLight	Edit Tally Light	编辑 Tally 灯
+frmTallyLight.lblActivePin	Active Pin:	激活引脚：
+frmTallyLight.lblPreviewPin	Preview Pin:	预览引脚：
+frmTallyLight.Cancel_Button	Cancel	取消
+frmShortcuts.frmShortcuts	Shortcuts	快捷键
+frmShortcuts.cmdWebInterface	Web Controller	网络控制器
+frmShortcuts.cmdEdit	Edit	编辑
+frmShortCut.frmShortCut	Add Shortcut	添加快捷键
+frmShortCut.lblMixes	Mix:	混合通道：
+frmShortCut.chkTelestrator	Show in Telestrator	在 Telestrator 中显示
+frmShortCut.lblReplayChannel	Replay Channel:	回放通道：
+frmShortCut.lblMix	Mix:	混合通道：
+frmShortCut.lblVoice	Phrase	语音短语
+frmShortCut.lblStreamDeck	StreamDeck	StreamDeck
+frmShortCut.cmdDisplayBrowse	Browse	浏览
+frmShortCut.lblDisplayType	Display:	显示方式：
+frmShortCut.chkPressure	Pressure Enabled	启用压力感应
+frmShortCut.lblJSIndex	Index	索引
+frmShortCut.lblJSButton	Button	按钮
+frmShortCut.chkControllerShow	Show in Web Controller	在网络控制器中显示
+frmShortCut.tabAll	All	全部
+frmShortCut.chkInputNumber	Assign Shortcut to Input Number	为输入编号绑定快捷键
+frmShortCut.lblMidiValueType	Type	类型
+frmShortCut.chkMidiValue	Value	值
+frmShortCut.lblMidiNote	Note	音符
+frmShortCut.lblChannel	Channel	通道
+frmShortCut.lblMilliseconds	Milliseconds	毫秒
+frmShortCut.cmdFindKey	Find ...	捕获按键…
+frmShortCut.lblCustomTitle	Title:	标题：
+frmShortCut.chkLocal	Local Shortcut (This Preset Only)	本地快捷键（仅本预设）
+frmShortCut.lblValue	Value:	数值：
+frmShortCut.lblInput	Input:	输入：
+frmShortCut.lblDescription1	Description1:	说明 1：
+frmShortCut.lblKey	Key/Control:	按键 / 控制器：
+frmShortCut.lblSelectable	Video:	视频：
+frmShortCut.lblDuration	Duration:	持续时间：
+frmShortCut.lblFunc	Function:	功能：
+frmShortCut.lblDescription2	Description2:	说明 2：
+frmShortCut.cmdRemove	&Remove	删除(&R)
+frmShortCut.lblTrigger	Trigger the following keys in addition to this Shortcut:	除本快捷键外，同时触发以下按键：
+frmShortCut.cmdAdd	&Add	添加(&A)
+frmShortCut.cmdCancel	Cancel	取消
+frmShortCut.tMenu.General	General	常规设置
+frmShortCut.tMenu.Advanced	Advanced	高级设置
+frmPowerPoint.frmPowerPoint	PowerPoint	PPT 文档
+frmPowerPoint.chkBlackBorders	Add Black Borders	添加黑色边框
+frmPowerPoint.lblMilliseconds	Milliseconds	毫秒
+frmPowerPoint.lblTransition	Transition:	转场：
+frmPowerPoint.lblEffect	Effect:	效果：
+frmPowerPoint.lblDuration	Duration:	时长：
+frmPowerPoint.lblSeconds	Seconds	秒
+frmVirtualSet.frmVirtualSet	Virtual Set Zoom Editor	虚拟场景缩放编辑器
+frmVirtualSet.Cancel_Button	Cancel	取消
+frmVirtualSet.cmdResetRotate	Reset	重置
+frmVirtualSet.cmdResetZoomY	Reset	重置
+frmVirtualSet.cmdResetZoomX	Reset	重置
+frmVirtualSet.lblZoomY	Zoom Y:	Y轴缩放：
+frmVirtualSet.lblRotateZ	Rotate:	旋转：
+frmVirtualSet.lblZoomX	Zoom X:	X轴缩放：
+frmVirtualSet.cmdResetPanY	Reset	重置
+frmVirtualSet.cmdResetPanX	Reset	重置
+frmVirtualSet.cmdResetZoom	Reset	重置
+frmVirtualSet.lblPanY	Pan Y:	Y轴移动：
+frmVirtualSet.lblPanX	Pan X:	X轴移动：
+frmVirtualSet.lblZoom	Zoom:	缩放：
+frmCountdown.frmCountdown	Countdown Settings	倒计时设置
+frmCountdown.lblCurrentTime	Current Time	当前时间
+frmCountdown.chkReverseDisplay	Display (00:00:00) when Stopped	停止时显示（00:00:00）
+frmCountdown.cmdCancel	Cancel	取消
+frmCountdown.chkCountdownReverse	Reverse	正计时
+frmCountdown.lblDisplayFormat	Display Format	显示格式
+frmCountdown.lblDuration	Duration	计时时长
+frmCountdown.lblStartTime	Stop Time	停止时间
+frmStreaming.frmStreaming	Streaming Settings	推流设置
+frmStreaming.lblProvider	Destination	推流目标
+frmStreaming.chkUseStream1Quality	Use Stream 1 Quality	使用推流1质量设置
+frmStreaming.lblStream	Stream Name or Key	推流密钥
+frmStreaming.lblURL	URL	推流地址
+frmStreaming.cmdAdvanced	Advanced	高级设置
+frmStreaming.chkHWEncoding	Use Hardware Encoder	使用硬件编码器
+frmStreaming.cmdInfo	Sign Up	注册
+frmStreaming.lblChannel	Channel	通道
+frmStreaming.cmdLogin	Login and Update Channels	登录和更新通道
+frmStreaming.lblPassword	Password	密码
+frmStreaming.lblUsername	Username	用户名
+frmStreaming.lblQuality	Quality	推流参数
+frmStreaming.lblStreamingType	Application	应用名
+frmStreaming.cmdDelete	Delete	删除
+frmStreaming.cmdAdd	Add	添加
+frmStreaming.lblProfile	Profile	编码档次
+frmStreaming.cmdStartStopAll	Start All	全部开始
+frmStreaming.cmdLog	View Status	查看状态
+frmStreaming.cmdClose	Save and Close	保存并关闭
+frmStreaming.cmdStartStop	Start	开始
+frmActivate.frmActivate	vMix Activation	vMix激活
+frmActivate.lblActivationInformation	Your vMix Registration Key needs to be activated again due to a recent system change or software upgrade. Click Activate below to continue.	由于系统变更或软件升级，vMix 注册密钥需要重新激活。点击「激活」继续。
+frmActivate.cmdExit	Exit	退出
+frmActivate.cmdActivate	Activate	激活
+frmActivate.lblInternetAccess	Internet access required to complete Activation	需连接网络才能完成软件激活
+frmActivate.lblRegistration	Activation	激活
+frmOpenPreset.frmOpenPreset	Open Preset	打开预设
+frmOpenPreset.cmdBundlePathBrowse	Browse	浏览
+frmOpenPreset.lblBundlePath	Save Files in Bundle to Folder:	将包内文件保存到文件夹：
+frmOpenPreset.lblMessage	One or more files are missing, click Locate File for each item	缺少一个或多个文件，请逐项点击「定位文件」
+frmOpenPreset.cmdLocateFile	Locate File	定位文件
+frmOpenPreset.cmdUnselectAll	Unselect All	全部取消选择
+frmOpenPreset.cmdCancel	Cancel	取消
+frmOpenPreset.cmdAppend	Append	附加
+frmOpenPreset.cmdOpen	Open	打开
+frmEditCapture.frmEditCapture	Edit Capture	编辑采集
+frmEditCapture.cmdRename	Edit	编辑
+frmEditCapture.cmdReset	Reset	重置
+frmEditCapture.cmdCancel	Cancel	取消
+frmEditScript.frmEditScript	Edit Script	编辑脚本
+frmEditScript.chkLocal	Local Script (This Preset Only)	本地脚本（仅此预设）
+frmEditScript.lblName	Name	名称
+frmEditScript.cmdImport	Import	导入
+frmEditScript.cmdExport	Export	导出
+frmEditScript.OK_Button	Save	保存
+frmEditScript.Cancel_Button	Close	关闭
+frmKeyFinder.frmKeyFinder	Find Control	查找控件
+frmKeyFinder.lblMidi	Note: If you would like to use a MIDI controller, click here to to enable it first	注：如需使用 MIDI 控制器，请先点击此处启用
+frmKeyFinder.cmdCancel	Cancel	取消
+frmKeyFinder.lblMessage	Press a button on the keyboard or controller	按键盘或控制器上的一个按钮
+frmShortcutTemplates.frmShortcutTemplates	Shortcut Templates	快捷键模板
+frmShortcutTemplates.lblDiagramType	Display as	显示方式
+frmShortcutTemplates.cmdApply	Apply	应用
+frmShortcutTemplates.cmdClose	Close	关闭
+frmShortcutTemplates.cmdSaveGraphic	Save Graphic	保存图形
+frmShortcutTemplates.cmdExport	Export	导出
+frmShortcutTemplates.cmdImport	Import	导入
+frmNewPreset.frmNewPreset	New Preset	新建预设
+frmNewPreset.lblNew	Create a new blank preset with the following video format	使用以下视频格式创建一个新的空白预设
+frmNewPreset.cmdCancel	Cancel	取消
+frmCloseConfirm.frmCloseConfirm	vMix	vMix
+frmCloseConfirm.lblCloseMessage	Are you sure you want to close vMix?	确定要关闭 vMix 吗？
+frmCloseConfirm.lblMessage	Do you wish to save changes to the current preset?	您想保存对当前预设的更改吗？
+frmCloseConfirm.cmdOKNoClose	Save	保存更改
+frmCloseConfirm.cmdDiscardNoClose	Discard changes	放弃更改
+frmCloseConfirm.cmdClose	Close	关闭
+frmCloseConfirm.cmdDiscard	Discard changes and Close	放弃更改并关闭
+frmCloseConfirm.cmdCancel	Cancel	取消
+frmCloseConfirm.cmdOK	Save and Close	保存并关闭
+frmPackagePreset.frmPackagePreset	Save Preset Bundle	保存预设包
+frmPackagePreset.lblName	This preset bundle will contain the following files. Check to make sure you have enough disk space before continuing.	此预设包将包含以下文件。继续前请确认磁盘空间充足。
+frmPackagePreset.cmdCancel	Cancel	取消
+frmPackagePreset.cmdSave	Save	保存
+UNDEFINED_ERROR	UNDEFINED_ERROR	未定义错误
+RECORDING_NOT_READY	Recording has not been configured	录制尚未配置
+EMPTY_FILENAME	Filename cannot be left blank	文件名不能留空
+DIRECT3D_SYSTEM_COPY_NOT_SUPPORTED	Recording is not supported by the installed graphics hardware. {newline}Performance will be adversely affected	已安装的图形硬件不支持录制。 {newline}性能将受到不利影响
+DIRECT3D_HARDWARE_NOT_SUPPORTED	Graphics hardware is not supported. {newline}DirectX 9 compatible hardware required.	不支持此图形硬件。 {newline}需要兼容 DirectX 9 的硬件。
+DIRECT3D_NOT_INSTALLED	Direct3D Not Found. Please install the latest version of DirectX 9.	找不到 Direct3D。请安装最新版本的 DirectX 9。
+DIRECT3D_DEVICE_LOST	The Graphics Driver has reported an error. vMix will now reset to the last known good state.	图形驱动报告错误。vMix 将恢复到上次正常的状态。
+CROSSBAR_NOT_FOUND	Crossbar device could not be found	找不到交叉开关设备
+CAPTURE_NOT_FOUND	Capture device could not be found	找不到采集设备
+WINDOWS_7_REQUIRED	Windows 7 or higher required.	需要 Windows 7 或更高版本。
+WINDOWS_10_REQUIRED	Windows 10 or higher required.	需要Windows 10或更高版本。
+POWERPOINT_LOAD_SLIDE_ERROR	Could not load Slide, please ensure PowerPoint is closed and try again.	无法载入幻灯片，请确认 PowerPoint 已关闭后重试。
+EXTERNAL_RENDERER_NOT_FOUND	External Renderer Not Found	找不到外部渲染器
+AUDIO_DEVICE_NOT_FOUND	AUDIO_DEVICE_NOT_FOUND	找不到音频设备
+AUDIO_FORMAT_NOT_FOUND	AUDIO_FORMAT_NOT_FOUND	找不到音频格式
+EXPIRED	This Program has Expired, please visit http://www.vmix.com/ for an updated version.	此程序已过期，请访问 http://www.vmix.com/ 获取更新版本。
+WIDTH_NOT_NUMBER	Width must be a number.	宽度必须为数字。
+HEIGHT_NOT_NUMBER	Height must be a number.	高度必须为数字。
+BITRATE_NOT_NUMBER	BitRate must be a number.	比特率必须是数字。
+FPS_NOT_NUMBER	FPS must be a number.	帧速率必须为数字。
+PORT_NOT_NUMBER	Port must be a number.	端口必须是数字。
+QUALITY_NOT_NUMBER	Quality must be a number.	质量必须是数字。
+WMV_FORMAT_INVALID	WMV Format is not valid.	WMV 格式无效。
+WMV_PORT_IN_USE	Streaming Port is currently in use.	推流端口正在使用中。
+DELAY_NOT_NUMBER	Delay must be a number.	延迟必须是数字。
+CAPTURE_RESOLUTION_NOT_SUPPORTED	Capture Resolution is not supported by this device.	此设备不支持该采集分辨率。
+CAPTURE_PIN_NOT_FOUND	Capture Pin could not be found.	找不到采集引脚。
+CAPTURE_CONFIGURE_CROSSBAR	Could not Configure Crossbar.	无法配置交叉开关。
+CAPTURE_CONNECT_AUDIO	Could not Connect Audio.	无法连接音频。
+CAPTURE_ANALOG_FORMAT	Could not set Analog Format.	无法设置模拟格式。
+CAPTURE_PIN_FORMAT	CAPTURE_PIN_FORMAT	采集引脚格式无效
+RENDER_PIN	Could not Render Output.	无法渲染输出。
+VMR9_INIT	Could not Configure VMR.	无法配置VMR。
+TRANSITION_DURATION_NOT_NUMBER	Duration is not a number or is invalid.	时长必须为数字，或数值无效。
+STINGER_CUT_POINT_NOT_NUMBER	The Stinger Cut Point must be a number in milliseconds.	Stinger 切入点必须为数字，单位为毫秒。
+STINGER_CUT_POINT_GREATER_DURATION	The Stinger Cut Point cannot be greater than the Duration.	Stinger 切入点不能大于持续时间。
+ASF_WRITER_NOT_FOUND	ASF Writer could not be found.	找不到 ASF 写入器。
+WINDOWS_MEDIA_SERVICE_INTERFACE_NOT_FOUND	Windows Media Service Interface could not be found.	找不到 Windows Media 服务接口。
+WINDOWS_MEDIA_PROFILE_MANAGER_NOT_FOUND	Windows Media Profile Manager could not be found.	找不到 Windows Media 配置文件管理器。
+ASF_WRITER_CONFIG_NOT_FOUND	ASF Writer Configuration not found.	找不到 ASF 写入器配置。
+WINDOWS_MEDIA_PROFILE_SETTINGS_NOT_COMPATIBLE	Windows Media Profile Settings are not compatible.	Windows Media配置文件设置不兼容。
+REGISTRATION_EXPIRED	The current Registration Key has expired.	当前注册密钥已过期。
+REGISTRATION_INVALID	The current Registration is invalid.	当前注册无效。
+REGISTRATION_DIFFERENTMACHINE	Hardware has changed. Activate your key at {newline} http://www.vmix.com/activate	硬件已变更。请在以下地址激活许可证密钥：{newline}http://www.vmix.com/activate
+REGISTRATION_CORRUPT	The current Registration is corrupt, please try registering again.	当前注册已损坏，请尝试重新注册。
+REGISTRATION_INVALIDDATE	The System Date is invalid.	系统日期无效。
+REGISTRATION_RENEWFAILED	Unable to renew Registration Key, check your internet connection and try again.	无法续订注册码，请检查您的互联网连接，然后重试。
+REGISTRATION_SUBSCRIPTIONEXPIRED	Subscription has expired, please check your account and try again.	订阅已过期，请检查您的帐户，然后重试。
+INPUT_LIMIT_REACHED	The Input Limit in this Edition has been reached. {newline}Upgrade vMix to enable more features.{newline}http://www.vmix.com/upgrade	已达到此版本的输入数量上限。 {newline}请升级 vMix 以启用更多功能。{newline}http://www.vmix.com/upgrade
+CAPTURE_LIMIT_REACHED	The Capture Input Limit in this Edition has been reached. {newline}Upgrade vMix to enable more features.{newline}http://www.vmix.com/upgrade	已达到此版本的采集输入数量上限。 {newline}请升级 vMix 以启用更多功能。{newline}http://www.vmix.com/upgrade
+RESOLUTION_LIMIT_EXCEEDED	The selected resolution is not supported in this Edition of vMix. {newline}Upgrade vMix to enable more features.{newline}http://www.vmix.com/upgrade	此版本 vMix 不支持所选分辨率。 {newline}请升级 vMix 以启用更多功能。{newline}http://www.vmix.com/upgrade
+AVI_RECORDING_NOT_SUPPORTED	AVI Recording is not supported in this Edition of vMix. {newline}Upgrade vMix to enable more features.{newline}http://www.vmix.com/upgrade	此版本 vMix 不支持 AVI 录制。 {newline}请升级 vMix 以启用更多功能。{newline}http://www.vmix.com/upgrade
+WMV_RECORDING_NOT_SUPPORTED	WMV Recording and Streaming is not supported in this Edition of vMix. {newline}Upgrade vMix to enable more features.{newline}http://www.vmix.com/upgrade	此版本 vMix 不支持 WMV 录制和推流。 {newline}请升级 vMix 以启用更多功能。{newline}http://www.vmix.com/upgrade
+OVERLAY_LIMIT_REACHED	Multiple Overlays are not supported in this Edition of vMix. {newline}Upgrade vMix to enable more features.{newline}http://www.vmix.com/upgrade	此版本 vMix 不支持多个叠加层。 {newline}请升级 vMix 以启用更多功能。{newline}http://www.vmix.com/upgrade
+FEATURE_NOT_SUPPORTED	This feature is not available in this Edition of vMix. {newline}Upgrade vMix to enable more features.{newline}http://www.vmix.com/upgrade	此版本 vMix 不提供此功能。 {newline}请升级 vMix 以启用更多功能。{newline}http://www.vmix.com/upgrade
+MPG_RECORDING_NOT_SUPPORTED	MPEG Recording is not supported in this Edition of vMix. {newline}Upgrade vMix to enable more features.{newline}http://www.vmix.com/upgrade	此版本 vMix 不支持 MPEG 录制。 {newline}请升级 vMix 以启用更多功能。{newline}http://www.vmix.com/upgrade
+MULTICORDER_NOT_SUPPORTED	MultiCorder is not available in this Edition of vMix. {newline}Upgrade vMix to enable more features.{newline}http://www.vmix.com/upgrade	此版本 vMix 不提供 MultiCorder。 {newline}请升级 vMix 以启用更多功能。{newline}http://www.vmix.com/upgrade
+INVALID_RECORDING_FILENAME_FORMAT	Invalid Recording Filename Format. Missing one or more required options or contains invalid characters.	录制文件名格式无效：缺少一个或多个必需项，或包含无效字符。
+MULTICORDER_SELECT_INPUT	Highlight an Input first.	请先选中一个输入。
+LIST_NOT_AVAILABLE	The List Input is not available in this Edition of vMix.{newline}Upgrade vMix to enable this feature.{newline}http://www.vmix.com/upgrade	此版本 vMix 不提供列表输入。{newline}请升级 vMix 以启用此功能。{newline}http://www.vmix.com/upgrade
+MULTICORDER_NOT_CONFIGURED	MultiCorder has not been configured.	MultiCorder尚未配置。
+REPLAY_NOT_SUPPORTED	Instant Replay is not available in this Edition of vMix. {newline}Upgrade vMix to enable more features.{newline}http://www.vmix.com/upgrade	此版本 vMix 不提供即时回放。 {newline}请升级 vMix 以启用更多功能。{newline}http://www.vmix.com/upgrade
+SCRIPTING_NOT_SUPPORTED	Scripting is not available in this Edition of vMix. {newline}Upgrade vMix to enable more features.{newline}http://www.vmix.com/upgrade	此版本 vMix 不提供脚本功能。 {newline}请升级 vMix 以启用更多功能。{newline}http://www.vmix.com/upgrade
+PTZ_NOT_SUPPORTED	PTZ is not available in this Edition of vMix.{newline}Upgrade vMix to enable more features.{newline}http://www.vmix.com/upgrade	此版本 vMix 不提供 PTZ 云台。{newline}请升级 vMix 以启用更多功能。{newline}http://www.vmix.com/upgrade
+INPUT_TYPE_NOT_SUPPORTED	The selected Input Type is not supported.	不支持所选的输入类型。
+INPUT_FORMAT_NOT_SUPPORTED	File Format Not Supported.	文件格式不支持。
+INPUT_LOAD_ERROR	Error Loading Input.	错误载入输入。
+INPUT_NOT_FOUND	Could not find input.	无法找到输入。
+DIRECT3D_SHADERS_NOT_SUPPORTED	vMix requires a Graphics Card that supports Pixel Shader 2.0 or higher.	vMix 需要支持 Pixel Shader 2.0 或更高版本的显卡。
+DEVICE_NOT_READY	Device Not Ready	设备未就绪
+NET_FRAMEWORK_35_REQUIRED	.NET Framework 3.5 SP1 is required to run this software.	运行此软件需要 .NET Framework 3.5 SP1。
+CAPTURE_DEVICE_IN_USE	Capture Device is still in use, close any open programs and try again.	采集设备仍在使用中，请关闭所有占用它的程序后重试。
+CAPTURE_DEVICE_LOAD_ERROR	Capture Device could not be loaded, please check the device and try again.	采集设备无法加载，请检查设备后重试。
+INVALID_HANDLE	Invalid Handle.	句柄无效。
+INVALID_LENGTH	Invalid Length.	长度无效。
+VIDEO_SYSTEM_NOT_COMPATIBLE_WITH_FORMAT	The selected Frame Rate is not compatible with this Recording Format.	所选帧速率与此录制格式不兼容。
+CODEC_NOT_SUPPORTED	Codec Not Supported. Try different Output Format under Settings, Performance.	不支持该编解码器。请在「设置 → 性能」中更换输出格式。
+CODEC_NOT_FOUND	A Video Codec has not been configured.	视频编解码器尚未配置。
+DV_DOES_NOT_SUPPORT_HD	DV Video Encoder does not support recording to HD. Select another codec or choose the MPEG-2 or MP4 recording options.	DV 视频编码器不支持录制高清。请改用其他编码器，或选择 MPEG-2 / MP4 录制。
+WEB_BROWSER_NOT_FOUND	Web Browser Could Not Be Found.	找不到 Web 浏览器。
+DVD_FILES_MISSING	DVD Files Missing.	DVD文件丢失。
+RENDERER_NOT_CONNECTED	Video could not be connected. Please make sure an appropriate video codec for this format is installed.	视频无法连接。请确认已安装适用于该格式的视频编解码器。
+INVALID_RENDERER	Invalid Renderer.	无效的渲染器。
+DVD_NOT_FOUND	DVD Could Not Be Found.	找不到 DVD。
+DVD_NAVIGATOR_NOT_FOUND	DVD Navigator Could Not Be Found.	找不到 DVD 导航器。
+DESKTOP_CAPTURE_SOURCE_NOT_AVAILABLE	Desktop Capture Source Is No Longer Available.	桌面采集源已不可用。
+AAC_AUDIO_FORMAT_NOT_SUPPORTED	The selected Audio Sample Rate and Channels are not supported by this Encoder.	此编码器不支持所选音频采样率和声道数。
+PRESET_NOT_FOUND	Preset Not Found.	预设未找到。
+PRESET_LOAD_ERROR	Error Loading Preset.	错误载入预设。
+PLAYLIST_LOAD_ERROR	PlayList Could Not Be Loaded.	无法加载播放列表。
+PLAYLIST_NOT_FOUND	PlayList could not be found.	找不到播放列表。
+PLAYLIST_RUNNING	PlayList is currently running, please stop PlayList and try again.	播放列表正在运行，请先停止后再试。
+PLAYLIST_INPUT_NOT_FOUND	PlayList Input Not Found.	没有找到播放列表输入。
+PLAYLIST_ALREADY_EXISTS	PlayList name already exists.	播放列表的名称已经存在。
+PLAYLIST_EMPTY	PlayList has not been configured.	播放列表尚未配置。
+OUTPUT_POSITION_NOT_NUMERIC	Output Position Values must be Numeric.	输出位置值必须为数字。
+OUTPUT_POSITION_WIDTH_HEIGHT_ZERO	Output Position Width and Height must be greater than zero.	输出位置的宽度和高度必须大于零。
+INVALID_MEDIA_TYPE	Invalid Media Type.	无效的媒体类型。
+INVALID_RESOLUTION	Invalid Resolution.	分辨率无效。
+SELECT_CAPTURE_DEVICE	Select Capture Device.	选择采集设备。
+SELECT_AUDIO_DEVICE	Select Audio Device.	选择音频设备。
+QUICKTIME_INIT_ERROR	Error Initialising QuickTime.	初始化 QuickTime 时出错。
+QUICKTIME_NOT_INSTALLED	QuickTime 7.6 or higher is not installed.	没有安装QuickTime 7.6或更高。
+QUICKTIME_CONTEXT_ERROR	QuickTime Context Error.	QuickTime的上下文错误。
+QUICKTIME_UNDEFINED_ERROR	Undefined QuickTime Error.	未定义的QuickTime错误。
+FLASH_NOT_INSTALLED	Please install Adobe Flash Player for Internet Explorer to use this feature.	请为 Internet Explorer 安装 Adobe Flash Player 才能使用此功能。
+INVALID_PORT	Invalid Port.	无效的端口。
+INVALID_HOSTNAME	Invalid Hostname/IP.	无效的主机名/ IP。
+INVALID_LATENCY	Invalid Latency.	无效延迟。
+INVALID_PASS_PHRASE	Invalid Passphrase, must be between 10 and 79 characters.	无效的密码，必须在10到79个字符之间。
+INVALID_KEYFRAME_FREQUENCY	Invalid Key Frame Frequency, must be at least 1 second.	无效的关键帧频率，必须至少为 1 秒。
+VC_H264_ENCODER_NOT_FOUND	H264 encoder could not be found on this PC.	在此PC上找不到H264编码器。
+VC_HEVC_ENCODER_NOT_FOUND	HEVC encoder is not installed. This can be installed by searching for HEVC Video Extensions in the Windows 10 Microsoft Store.	未安装HEVC编码器。可以通过在Windows 10 Microsoft Store中搜索HEVC Video Extensions来安装它。
+VC_AV1_ENCODER_NOT_FOUND	AV1 encoder is not installed. This encoder requires a NVIDIA 4000 series graphics card or higher.	未安装 AV1 编码器。此编码器需要 NVIDIA 4000 系列显卡或更高版本。
+FILE_FORMAT_NOT_RECOGNISED	File Format Not Recognised.	无法识别该文件格式。
+FILE_FORMAT_NEEDS_SOURCE_FILTER	Windows needs an additional component installed to play this file format.	Windows 需要安装一个附加组件才能播放此文件格式。
+FILE_FORMAT_NEEDS_HAALI_FILTER	Please install the Haali Media Splitter to play this file format.	请安装 Haali Media Splitter 才能播放此文件格式。
+EMPTY_DIRECTORY	Directory Is Empty.	目录是空的。
+RECORDING_UNEXPECTED_ERROR	Recording has stopped unexpectedly.	录制意外停止。
+RECORDING_START_TIMED_OUT	Recording timed out waiting for first frame.	等待首帧超时，录制未能启动。
+DVPIN_NOT_FOUND	DV Pin could not be found.	找不到 DV 引脚。
+DVSPLITTERPIN_NOT_FOUND	DV Splitter Pin could not be found.	找不到 DV 分离器引脚。
+HDVPIN_NOT_FOUND	HDV Pin could not be found.	找不到 HDV 引脚。
+DVSPLITTER_NOT_FOUND	DV Splitter could not be found.	找不到 DV 分离器。
+MPEG2DEMULTIPLEXER_NOT_FOUND	MPEG-2 Demultiplexer could not be found.	找不到 MPEG-2 解复用器。
+POWERPOINT_OPEN_ERROR	Could not open PowerPoint presentation, make sure presentation is in correct format and PowerPoint is installed.	无法打开 PowerPoint 演示文稿，请确认格式正确且已安装 PowerPoint。
+VIDEO_DELAY_MEMORY_LIMIT	A maximum of 1GB of Buffer Memory (32GB under x64) is supported in this version of vMix.	此版本 vMix 最多支持 1GB 缓冲内存（x64 版为 32GB）。
+VIDEO_DELAY_NOT_ENOUGH_MEMORY	Not enough free memory to support this Buffer size.	可用内存不足，无法支持此缓冲区大小。
+VIDEO_DELAY_IN_USE	Only one Video Delay per Source may be used at a time.	每个源同时只能使用一个视频延迟输入。
+VIDEO_DELAY_SOURCE_NOT_FOUND	Video Delay Source Input could not be found.	找不到视频延迟源输入。
+MPEG2_ENCODER_NOT_FOUND	Windows 7 or higher required for MPEG-2 support.	MPEG-2 需要 Windows 7 或更高版本。
+MPEG2_BITRATE_NOT_COMPATIBLE_WITH_SIZE	The selected MPEG2 BitRate is not compatible with this resolution.	所选 MPEG-2 比特率与此分辨率不兼容。
+MPEG2_ENCODER_NOT_AVAILABLE	The MPEG-2 Encoder requires Windows Media Center to be installed on this version of Windows.	MPEG-2 编码器要求此版本的 Windows 已安装 Windows Media Center。
+SHORTCUT_ALREADY_EXISTS	Shortcut Already Exists.	该快捷键已存在。
+SHORTCUT_INVALID_FORMAT	Shortcut is in Invalid Format.	快捷键格式无效。
+SHORTCUT_SELECT_FUNCTION	Please select a Function.	请先选择一个功能。
+SHORTCUT_TITLE_REQUIRED	Title is required for a Telestrator Shortcut.	Telestrator 快捷键必须填写标题。
+WEB_COULD_NOT_START	Web Controller could not start. The port may already be in use.	网络控制器无法启动。端口可能已被使用。
+WEB_NOT_STARTED	The Web Controller has not been enabled. Please enable in settings and restart vMix.	网络控制器尚未启用。请在设置中启用后重启 vMix。
+STOP_RECORDING	Stop Recording, External Output, MultiCorder and Streaming before Opening a Preset.	打开预设前请先停止录制、外部输出、MultiCorder 和推流。
+NOT_SUPPORTED_UNDER_X64	This feature does not support 64bit.	此功能不支持64位。
+COULD_NOT_IMPORT_SETTINGS	Could not import settings. Check the file format is correct.	无法导入设置。请检查文件格式是否正确。
+COULD_NOT_EXPORT_SETTINGS	Could not export settings.	不能导出设置。
+WASAPI_RECORDER_NOT_SUPPORTED	Audio Engine requires Windows 7 or higher.	音频引擎需要 Windows 7 或更高版本。
+WASAPI_RECORDER_COULD_NOT_START	Audio Engine could not start. Please ensure a sound device has been installed.	音频引擎无法启动。请确保已安装声音设备。
+WASAPI_REQUIRED	A connected Sound Card is required in this PC to use this Input.	本机需连接声卡才能使用此输入。
+TALLY_COM_PORT_NOT_AVAILABLE	Tally Lights could not be loaded. COM Port is unavailable.	Tally 灯无法加载。COM 端口不可用。
+TALLY_PREVIEW_NOT_NUMBER	Preview Pin is not a number.	预览引脚必须为数字。
+TALLY_ACTIVE_NOT_NUMBER	Active Pin is not a number.	Tally 激活引脚必须为数字。
+UI_THREAD	Invalid UI Thread.	无效的UI线程。
+INPUT_KEY_IN_USE	Input Key is already in use.	输入键已在使用中。
+TIMED_OUT	Timed Out waiting for a response.	等待响应超时。
+INVALID_PARAMETERS	Invalid Parameters.	无效的参数。
+CAPTURE_INTERLACED_SOURCE_REQUIRED	Interlaced Frame Rate required for this Deinterlacing method.	此去隔行方法要求隔行采集帧速率。
+CAPTURE_VIRTUALGENLOCK_REQUIRED	Virtual GenLock is required for this Deinterlacing method.	此去隔行方法需要虚拟 GenLock。
+CAPTURE_VMR_NOT_SUPPORTED	VMR not supported with this Deinterlacing method.	此去隔行方法不支持 VMR。
+CAPTURE_DOUBLE_FRAME_RATE_REQUIRED	Bob Deinterlace requires a System Frame Rate that is double the Interlaced Capture Frame Rate.	Bob 去隔行要求系统帧速率为隔行采集帧速率的两倍。
+CORRUPT	This program has been modified and will now exit.	此程序已被修改，将立即退出。
+CORRUPT_CONFIGURATION	vMix has repaired a corrupt configuration file. Please restart vMix to complete the repair.	vMix已修复损坏的配置文件。请重新启动vMix完成修复。
+AUDIO_DEVICE_IN_USE_INPUT	The selected Audio Device is already in use by an Input. Select a vMix Audio device instead.	所选音频设备已被某个输入占用。请改选其他 vMix 音频设备。
+AUDIO_DELAY_NOT_SUPPORTED	Audio Delay supports a value between -2000 and 2000 milliseconds.	音频延迟必须为 -2000 至 2000 毫秒之间的数字。
+INVALID_IMAGE_FORMAT	Invalid Image Format.	无效的图像格式。
+VIDEO_DELAY_SOURCE_NOT_READY	Video Source Not Ready.	视频源尚未就绪。
+NAME_CANNOT_BE_EMPTY	Name cannot be empty.	名称不能为空。
+RECORDING_NOT_ENOUGH_DISK_SPACE	There is not enough disk space to continue this recording.	磁盘空间不足，无法继续本次录制。
+RECORDING_DIRECTORY_NOT_FOUND	Recording directory could not be found. Please check that it exists and try again.	录制目录无法找到。请检查它是否存在，然后再试一次。
+RECORDING_INVALID_FILENAME	Recording filename is invalid. Please check the filename and try again.	录制文件名无效。请检查文件名后重试。
+RECORDING_VERTICAL_NOT_SUPPORTED	This recording format does not support Vertical or Square video.	此录制格式不支持垂直或方形视频。
+LIST_REQUIRES_ONE_ITEM	List requires at least one item.	列表输入至少需要一个项目。
+MP4_SIZE_LIMIT	MP4 Recording has a maximum file size of 3.7GB under Windows 7	在 Windows 7 下，MP4 录制单个文件最大为 3.7GB。
+EXTERNAL_RENDERER_IN_USE_OR_NOT_COMPATIBLE	The selected External Renderer Device is in use or does not support the selected format. Please check your External Output settings and try again.	所选外部渲染设备正被占用，或不支持所选格式。请检查外部输出设置后重试。
+SELECT_ITEM	Select an item in the list first.	在列表中先选择一个项目。
+UYVY_REQUIRED	Output Format must be set to UYVY for this Device.	此设备的输出格式必须设为 UYVY。
+OUTPUT_FRAMERATE_MISMATCH	External Output Frame Rate must match vMix Frame Rate.	外部输出帧速率必须匹配vMix帧速率。
+STREAMING_AUDIO_BITRATE_NOT_SUPPORTED	The selected Audio Master Bit Rate is not support (32bit), please change this to 16 bit PCM in vMix Settings under the Audio tab.	所选音频主控比特率不受支持（32 位）。请在 vMix「设置 → 音频」中改为 16 位 PCM。
+FFMPEG_RECORDING_FAILED	FFMPEG Recording failed. Check the log file for more information.	FFMPEG录制失败。检查日志文件以获取更多信息。
+REPLAY_ALREADY_IN_USE	Instant Replay is already in use. Only one session can be open at a time.	即时回放已在使用。只有一个会话可以同时打开。
+REPLAY_ERROR_SOURCE_CONFIGURATION	One or more Cameras could not be configured for Instant Replay.	有一个或多个摄像头无法配置为即时回放。
+REPLAY_MARK_VALUE_INVALID	Mark value must be in seconds between 1 and 30 seconds long.	标记值必须在 1 至 30 秒之间。
+REPLAY_EVENT_NOT_FOUND	Instant Replay Event could not be found.	找不到即时回放事件。
+REPLAY_SHORTCUT_VALUE_NOT_NEGATIVE	Replay Shortcut Value cannot be negative.	回放快捷键取值不能为负数。
+REPLAY_ONE_CHANNEL	This version of Instant Replay supports one camera only. Upgrade vMix to enable more features.{newline}http://www.vmix.com/upgrade	此版本的即时回放仅支持一个机位。请升级 vMix 以启用更多功能。{newline}http://www.vmix.com/upgrade
+REPLAY_SOURCE_ALREADY_IN_USE	Source is already in use.	源已被使用。
+REPLAY_MULTICORDER_ERROR	Instant Replay and MultiCorder cannot be used at the same time.	即时回放与 MultiCorder 不能同时使用。
+REPLAY_64BIT_REQUIRED	Instant Replay requires the 64bit version of vMix.	即时回放要求vMix的64位版本。
+FEATURE_64BIT_REQUIRED	This feature requires the 64bit (x64) version of vMix.	此功能需要vMix的64位（x64）的版本。
+VIDEOCALL_NOT_SUPPORTED	vMix Call is not available in this Edition of vMix. {newline}Upgrade vMix to enable more features.{newline}http://www.vmix.com/upgrade	此版本 vMix 不提供 vMix Call。 {newline}请升级 vMix 以启用更多功能。{newline}http://www.vmix.com/upgrade
+VIDEOCALL_SERVER_CONNECT_ERROR	Could not connect to vMix Call server, check your internet connection and try again.	无法连接到 vMix Call 服务器，请检查网络连接后重试。
+VIDEOCALL_MAXIMUM_CALLS_REACHED	The maximum number of vMix Calls for this Edition has been reached. {newline}Upgrade vMix to enable additional calls.{newline}http://www.vmix.com/upgrade	已达到此版本的 vMix Call 数量上限。 {newline}请升级 vMix 以增加通话数量。{newline}http://www.vmix.com/upgrade
+VIDEOCALL_48_SAMPLE_RATE_REQUIRED	vMix Call requires the Audio Master Sample Rate to be 48000, this can be changed in the Audio tab under Settings	vMix Call 要求音频主采样率为 48000，可在「设置 → 音频」中修改
+VIDEOCALL_PASSWORD_NOT_FOUND	vMix Call Password is incorrect.	vMix Call 密码不正确。
+VIDEOCALL_INVALID_PASSWORD	Password must be at least 8 characters in length.	密码长度必须至少为8个字符。
+VIDEOCALL_INVALID_NAME	Please enter a Name to identify yourself on this call.	请输入名称，以便在本次通话中标识自己。
+PRODUCTION_CLOCK_ALREADY_ADDED	Production Clocks Input has already been created. Only one can be active at a time.	已创建制作时钟输入。同一时间只能启用一个。
+AUDIO_BUS_NOT_ENABLED	This Audio Bus needs to be enabled in Settings -> Audio Outputs first.	需先在「设置 → 音频输出」中启用此音频总线。
+RECORDING_AUDIO_CHANNELS_NOT_SUPPORTED	This recording format does not support more than 2 Audio Channels.	此录制格式不支持 2 个以上音频通道。
+AUDIO_CHANNELS_NOT_SUPPORTED_6	This format does not support more than 6 Audio Channels.	此格式不支持超过 6 个音频通道。
+AUDIO_CHANNELS_NOT_SUPPORTED_8_SRT	SRT does not support more than 8 Audio Channels.	SRT不支持超过8个音频通道。
+AUDIO_CHANNELS_NOT_SUPPORTED_TOO_MANY	vMix supports a maximum of 16 Audio Channels per input.	vMix每个输入最多支持16个音频通道。
+WINDOWS_ACCESS_DENIED	Windows has blocked access to this device. Check your Windows Privacy Settings to ensure Camera and Microphone access is enabled.	Windows已阻止访问此设备。检查Windows隐私设置以确保启用了摄像头和麦克风访问。
+SELECT_INPUT	Please select an Input.	请选择一个输入。
+SELECT_COPY_SOURCE	Please select one or more items to copy.	请选择一个或多个要复制的项目。
+MIX_MAXIMUM_REACHED	A maximum of 15 Mix inputs can be added at the same time.	最多可同时添加 15 个混合输入。
+OUTPUT_MAXIMUM_REACHED	A maximum of 1 Input of this type can be added at a time.	一次最多可添加 1 个此类输入。
+EXTERNAL_OUTPUT_DEVICE_NOT_FOUND_1	Device not found or selected under Settings - External Output. Please check the settings and try again.	未找到外部输出设备，或尚未在设置 — 外部输出中选择设备。请检查后重试。
+EXTERNAL_OUTPUT_DEVICE_NOT_FOUND_2	Device not found or selected under Settings - External Output - External 2.{newline}Check the settings or if you are not using External 2, untick the External Renderer checkbox in the External 2 tab.	未找到外部输出 2 设备，或尚未选择设备。{newline}请检查设置；若不使用外部输出 2，请取消该页的外部渲染器选项。
+ZOOM_MEETING_NOT_NUMBER	Zoom Meeting ID is not valid.	Zoom 会议 ID 无效。
+ZOOM_PLUGIN_NOT_INSTALLED	Zoom Plugin For vMix not installed.	未安装适用于 vMix 的 Zoom 插件。
+ZOOM_NOT_SUPPORTED	Zoom is not available in this Edition of vMix. {newline}Upgrade vMix to enable more features.{newline}http://www.vmix.com/upgrade	此版本 vMix 不提供 Zoom。 {newline}请升级 vMix 以启用更多功能。{newline}http://www.vmix.com/upgrade
+ZOOM_MAXIMUM_CALLS_REACHED	The maximum number of Zoom inputs for this Edition has been reached. {newline}Upgrade vMix to enable additional calls.{newline}http://www.vmix.com/upgrade	已达到此版本的 Zoom 输入数量上限。 {newline}请升级 vMix 以增加输入数量。{newline}http://www.vmix.com/upgrade
+ZOOM_NAME_NOT_VALID	Please fill in "Your Name" box with a name to use with the meeting.	请在“您的姓名”框中填写会议使用的名称。
+ZOOM_MEETING_IN_PROGRESS	An existing Zoom meeting is already in progress. Only one meeting is permitted at a time.	现有的 Zoom 会议已经在进行中。一次只允许举行一次会议。
+ZOOM_MEETING_NOT_CONFIGURED	The Zoom input must have a previous Zoom meeting configured to use this option.	Zoom 输入必须配置先前的 Zoom 会议才能使用此选项。
+TELESTRATOR_ONE_ONLY	Only one Telestrator input can be used at a time.	每次只能使用一个 Telestrator 输入。
+TELESTRATOR_NOT_STARTED	Telestrator has not been enabled in Web Controller, enable this first in Settings.	Telestrator 尚未在 Web 控制器中启用，请先在“设置”中启用此功能。
+TRIGGER_NOT_PERMITTED	OnTransitionIn and OnTransitionOut are not permitted to start transitions as this may cause infinite loops.	不允许用 OnTransitionIn 和 OnTransitionOut 来启动转场，否则会造成死循环。
+CLOCK_NOT_NUMBER	Clock Adjustment is not a valid number.	时钟调整不是一个有效的数字。
+CLOCK_ADJUSTMENT_INVALID	Clock Adjustment cannot be greater than +- 1000	时钟调整不能超过 ±1000 毫秒
+Start	Start	开始
+Stop	Stop	停止
+Basic	Basic	简易模式
+Advanced	Advanced	高级模式
+Pause Rendering	Pause Rendering	暂停渲染
+Resume Rendering	Resume Rendering	继续渲染
+Translations provided by Google Translate	Translations provided by Google Translate	本语言包由机器翻译并经人工校对整理。
+This action will stop the following, do you wish to continue?	This action will stop the following, do you wish to continue?	此操作将停止以下操作，您要继续吗？
+ToolTip.frmmain.cmdAudioMixer	Show or hide audio mixer pane	显示或隐藏调音台面板
+ToolTip.frmmain.cmdPause	Pause all currently playing video inputs	暂停当前正在播放的所有输入
+ToolTip.frmmain.UiFader1	Manual fade using first transition effect. (T-Bar)	使用第一个转场效果进行手动转场（T-Bar）。
+ToolTip.frmmain.cmdFTB	Toggle fade to black on Output	切换输出的黑场
+ToolTip.frmmain.cmdRecSetup	Configure Recording	配置录制
+ToolTip.frmmain.cmdRecStartStop	Start or stop Recording	开始或停止录制
+ToolTip.frmmain.cmdExternal	Configure External Output source	配置外部输出源
+ToolTip.frmmain.cmdDeckLinkRender	Start or stop External Output	启动或停止外部输出
+ToolTip.frmmain.cmdDeckLinkInfo	View External Output statistics	查看外部输出统计
+ToolTip.frmmain.cmdRecInfo	View Recording statistics	查看录制统计
+ToolTip.frmmain.cmdStreamingSetup	Configure Streaming settings	配置推流设置
+ToolTip.frmmain.cmdStreaming	Start or stop Streaming	启动或停止推流
+ToolTip.frmmain.cmdPlayListSetup	Configure a PlayList of Inputs	配置输入的播放列表
+ToolTip.frmmain.cmdPlaylist	Start or Stop a PlayList of Inputs	启动或停止输入的播放列表
+ToolTip.frmmain.cmdMultiCorderSetup	Configure recording of multiple camera inputs	配置多路机位输入的录制
+ToolTip.frmmain.cmdMultiCorderStartStop	Start or Stop MultiCorder	启动或停止多通道录制
+ToolTip.frmmain.cmdOverlaySettings	Configure overlay settings	配置叠加设置
+ToolTip.frmmain.cmdStatistics	View performance statistics	查看性能统计信息
+ToolTip.frmmain.cmdShortcuts	View shortcuts	查看快捷键
+ToolTip.frmmain.cmdPhoto	Take image snapshot of Output	截取输出画面的快照
+ToolTip.frmmain.cmdLock	Lock or unlock buttons such as Close and Start/Stop Recording	锁定或解锁，如关闭和启动/停止录制按钮
+ToolTip.frmmain.cmdInputsAll	Show all Inputs	显示所有输入
+ToolTip.frmmain.cmdInputsGreen	Show Inputs assigned to Green category	显示分配到「绿色」分类的输入
+ToolTip.frmmain.cmdInputsRed	Show Inputs assigned to Red category	显示分配到红色类别的输入
+ToolTip.frmmain.cmdInputsPurple	Show Inputs assigned to Purple category	显示分配到紫色类别的输入
+ToolTip.frmmain.cmdInputsOrange	Show Inputs assigned to Orange category	显示分配到橙色类别的输入
+ToolTip.frmmain.cmdInputsBlue	Show Inputs assigned to Blue category	显示分配到蓝色类别的输入
+ToolTip.frmmain.cmdInputsAqua	Show Inputs assigned to Aqua category	显示分配到青色类别的输入
+ToolTip.frmmain.cmdInputsSearch	Show Inputs with titles matching category text	显示标题与类别文本匹配的输入
+ToolTip.frmmain.cmdScreen	Toggle on or off the Fullscreen Output display	打开或关闭全屏输出显示
+ToolTip.frmmain.cmdQuickPlay	Transition from Preview to Output using the Transition effect configured in Settings	按设置的转场效果，将预览切到输出
+ToolTip.frmmain.cmdAdvanced	Toggle the display of advanced buttons within the vMix main window	切换 vMix 主窗口高级按钮的显示
+ToolTip.frmmain.cmdHelp	Browse Online Help	浏览在线帮助
+ToolTip.frmmain.cmdRestart	Restart the selected Input	重新启动所选择的输入
+ToolTip.frmmain.cmdRestartM	Restart the selected Input	重新启动所选择的输入
+ToolTip.frmmain.cmdPlayM	Play or Pause the selected Input	播放或暂停所选输入
+ToolTip.frmmain.cmdPlay	Play or Pause the selected Input	播放或暂停所选输入
+ToolTip.frmmain.cmdAddInput	Add a new Input such as a Video, Camera or Image	添加视频、摄像头或图片等新输入
+ToolTip.frmmain.Input.cmdSelect	Toggle on or off audio for this Input	打开或关闭此输入的音频
+ToolTip.frmmain.Output.cmdSelect	Toggle on or off audio for this Output	切换此输出的音频开关
+ToolTip.frmmain.Input.cmdFollow	Toggle automatic audio mixing for this Input	切换此输入的自动混音
+ToolTip.frmmain.Output.cmdFollow	Show Performance Statistics for Audio Mixer	查看调音台的性能统计
+ToolTip.frmmain.cmdSolo	Solo this Input for monitoring on Headphones	独奏此输入以在耳机上进行监听
+ToolTip.frmmain.cmdSettings	Configure audio settings such as Gain and Compression	配置增益、压缩等音频设置
+ToolTip.frmmain.cmdBusA	Send this Inputs audio to	将此输入的音频发送到 A 总线
+ToolTip.frmmain.cmdBusB	Send this Inputs audio to	将此输入的音频发送到 B 总线
+ToolTip.frmmain.cmdBusM	Send this Inputs audio to	将此输入的音频发送到主输出
+ToolTip.frmmain.cmdSendToMaster	Send this Bus Mix to Master	将此总线混音送至主输出
+ToolTip.frmmain.iClose	Close this Input	关闭此输入
+ToolTip.frmmain.iQuickPlay	Transition this Input directly to Output using the QuickPlay effect	用「快速播放」效果将此输入直接切到输出
+ToolTip.frmmain.iCut	Switch this Input directly to Output	直接切换这个输入到输出
+ToolTip.frmmain.iLoop	Enable looping of this Input when it has finished playing	此输入播放结束后自动循环
+ToolTip.frmmain.iPlayPause	Play or pause this Input	播放或暂停该输入
+ToolTip.frmmain.iOverlay1	Turn on or off this Input as an Overlay using the Overlay1 transition effect	用 Overlay1 转场效果，切换此输入的叠加开关
+ToolTip.frmmain.iOverlay2	Turn on or off this Input as an Overlay using the Overlay2 transition effect	用 Overlay2 转场效果，切换此输入的叠加开关
+ToolTip.frmmain.iOverlay3	Turn on or off this Input as an Overlay using the Overlay3 transition effect	用 Overlay3 转场效果，切换此输入的叠加开关
+ToolTip.frmmain.iOverlay4	Turn on or off this Input as an Overlay using the Overlay4 transition effect	用 Overlay4 转场效果，切换此输入的叠加开关
+ToolTip.frmmain.iAudio	Turn on or off the audio on this Input	打开或关闭此输入的音频
+ToolTip.frmmain.iPreview	Display a large preview of this Input. Click the preview to close when done	放大预览此输入，预览完点击即可关闭。
+ToolTip.frmmain.iConfigure	Configure various Input settings	配置此输入的各项设置
+ToolTip.frmmain.cmdSaveExisting	Save changes to currently open Preset file	将更改保存到当前打开的预设文件
+ToolTip.frmmain.cmdSave	Save to a new Preset file	保存到新的预设文件
+
+frmInput.chkStreamIPv6	IPv6	IPv6
+frmSettings.lblGraphicsAdapter	Graphics Adapter:	图形适配器：
+frmSettings.chkShowAllBusButtons	Always show all Bus buttons in Audio Mixer	调音台中始终显示所有总线按钮

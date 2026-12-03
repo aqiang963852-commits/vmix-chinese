@@ -1,0 +1,1627 @@
+# ================================================================
+# vMix 汉化插件 · 主词表（zh-ext.txt）
+# ----------------------------------------------------------------
+# 【归属】本文件由 vMix 汉化插件（datasources\ZhUiDataSource.dll）独占使用。
+#         它和 vMix 自带的 languages\zh.txt 是两套东西：互不覆盖、互不混用，
+#         改这里不会动到 vMix 的语言文件，反之亦然。
+# 【格式】一行一条：英文原文<TAB>中文。制表符分隔，# 开头是注释，空行忽略。
+# 【匹配】整串精确 → 去首尾空白 → 数字拼接（"3 Participants"） → 前缀拼接（"输入: "）。
+# 【优先级】zh-override.txt（术语修正，最高）> vMix 自带 zh.txt（人工核对过的官方表）
+#           > 本文件（补官方表没有的串）。同一个英文键在本文件内重复时，靠前的一行生效。
+# 【长度】本文件约 1500 条；官方表覆盖不到的界面文字基本都在这里。
+# 【改词】直接编辑 %APPDATA%\vMixZh\zh-ext.txt（该目录优先于安装目录），
+#         保存后 vMix 运行中约 5 秒自动热重载，不用重装、不用重启、不用管理员权限。
+# 【历史】2026-11-18：原来拆成 18 个分卷（zh-ext.txt + zh-ext-common/func/more/ui2..ui15），
+#         合并为本单文件。合并严格保持原有先后顺序，因此"先到先得"的结果与分卷版一致；
+#         同时统一了转场名称一组译法（详见下方「转场名称」段）。
+# ================================================================
+## ============================================================
+## 段：基础通用（主窗口 / 状态栏 / 通用按钮）　（原文来源：zh-ext.txt）
+## ============================================================
+# zh-ext.txt —— vMix 运行期界面汉化映射表（补充词表）
+# 供 ZhUiDataSource.dll 在 vMix 进程内应用；不修改 vMix 本体。
+# 覆盖对象：官方 languages\*.txt 通道打不到的窗体（回放、统计、输出设置、Zoom、
+#           Facebook/YouTube/Vimeo/Periscope、数据源、MIDI、SRT、图层工具条、主窗口菜单…）
+# 格式：英文<TAB>中文；# 开头为注释；查找时先精确匹配，再尝试去掉首尾空格、数字归一化后的匹配。
+# 命名/术语与官方 zh.txt 保持一致（调音台/叠加/推流/输入/预设/转场）。
+
+## 主窗口（frmmain）菜单与状态栏
+Save As Bundle	另存为捆绑包
+Audio Bus Manager	音频总线管理器
+Data Sources Manager	数据源管理器
+Triggers Manager	触发器管理器
+GT Title Designer	GT 标题设计器
+vMix Media Converter	媒体转换器
+vMix Diagnostics	vMix 诊断
+vMix Video Tools	视频工具
+Open Web Controller in Browser	在浏览器中打开网页控制端
+External Output Settings	外部输出设置
+Output / NDI / SRT Settings	输出 / NDI / SRT 设置
+Output 2	输出 2
+Output 3	输出 3
+Output 4	输出 4
+Display 1	显示器 1
+Display 2	显示器 2
+Render Time:	渲染时间：
+GPU Mem:	显存：
+CPU vMix:	vMix CPU：
+Total:	总计：
+Chapter:	章节：
+Warning: CPU Overloaded	警告：CPU 过载
+Warning: GPU Overloaded	警告：GPU 过载
+vMix Screen	vMix 屏幕
+
+## 输出设置 / SRT / 统计
+Output Settings	输出设置
+Audio Channels	音频通道
+Alpha Channel	Alpha 通道
+Enable SRT	启用 SRT
+Latency (Milliseconds)	延迟（毫秒）
+Use Low Power Encoder	使用低功耗编码器
+20 dB Boost	20 dB 提升
+SRT Quality	SRT 质量
+Bitrate (kbps)	比特率 (kbps)
+Keyframe Frequency (seconds)	关键帧间隔（秒）
+Split Stereo Pairs into Separate Tracks	将立体声对拆分为独立轨道
+(Bitrate is per track)	（比特率为每轨）
+Bandwidth (mbps)	带宽 (Mbps)
+Packet Loss (%)	丢包率 (%)
+Total Data	总数据量
+RTT (ms)	往返时延 (ms)
+Source Dropped	源丢弃
+Renderer Dropped	渲染丢弃
+ms Dropped:	ms 丢弃：
+Resampled:	重采样：
+Overview	概览
+Encoders	编码器
+NDI On	NDI 开启
+Turn All On	全部开启
+Turn All Off	全部关闭
+All On	全部开启
+All Off	全部关闭
+
+## 图层工具条 / 裁剪 / 边框 / PTZ
+Select Layer	选择图层
+Rotate 90 Degrees	旋转 90 度
+Border Mode	边框模式
+Cropping Mode	裁剪模式
+Move/Size Mode	移动/缩放模式
+Lock Layer so that it cannot be moved or resized with the mouse.	锁定图层，使其无法用鼠标移动或缩放。
+Reset Position	重置位置
+Virtual Set Zoom:	虚拟场景缩放：
+Layer:	图层：
+Slide:	幻灯片：
+Photo:	照片：
+
+## 即时回放（Replay）
+Configure Instant Replay	配置即时回放
+Session Folder	会话文件夹
+Recording Format	录制格式
+Playback Audio Source	回放音频源
+In Transition	切入转场
+Out Transition	切出转场
+Event Transition	事件转场
+Automatically delete prior video when disk space is low	磁盘空间不足时自动删除较早的视频
+Important: Click here to see the Instant Replay system requirements.	重要：点击此处查看即时回放的系统要求。
+Delete All	全部删除
+Match Replay Speed	匹配回放速度
+Master Audio Channels	主音频通道
+Warning: This replay folder was created in an older version of vMix. To use the new replay features, create a new empty session.	警告：此回放文件夹由旧版 vMix 创建。要使用新的回放功能，请新建一个空会话。
+Recording Buffer:	录制缓冲：
+recording time available	可用录制时间
+cameras @	个机位 @
+disk space used by this session	本会话已占用的磁盘空间
+ID Digits	ID 位数
+Event Names	事件名称
+Background Music	背景音乐
+Pre Roll	前滚（Pre Roll）
+Post Roll	后滚（Post Roll）
+Play Events button automatically transitions to Output	点击"播放事件"后自动切换到输出
+Continue playback after Events have completed	事件播放完毕后继续播放
+Automatically Sort New Events By Time	自动按时间排序新事件
+Enable Double Click to Play Event	启用双击播放事件
+Enter in Tags, one per Line that can be selected from the dropdown box in the Replay Controller	输入标签，每行一个，可在回放控制器的下拉框中选择
+Show preview of all camera angles when not in Live mode	非直播模式下预览所有机位
+Play audio when speed is below 100%	速度低于 100% 时播放音频
+Show live sources in Replay A and B when in Live mode	直播模式下在回放 A/B 中显示实时来源
+Export Folder	导出文件夹
+Export each event separately	每个事件单独导出
+Export Replay Events	导出回放事件
+Export Clips	导出片段
+Play All	全部播放
+Play Selected	播放所选
+Play Each Angle of Selected	播放所选各机位
+Play by ID	按 ID 播放
+Paste Before	粘贴到前面
+Play Events	播放事件
+Copy To...	复制到…
+Move To...	移动到…
+Instant Replay Controller	即时回放控制器
+Enter one or more events to playback in three digit ID format (000).	输入一个或多个事件，按三位数字 ID 格式（000）播放。
+remaining	剩余
+
+## 直播平台：Facebook / YouTube / Vimeo / Periscope / Twitter
+Facebook Settings	Facebook 设置
+YouTube Settings	YouTube 设置
+Vimeo Settings	Vimeo 设置
+Stream To	推流到
+Stream Title	直播标题
+Show Stream On	直播显示位置
+Create Stream	创建直播
+Create New Stream	创建新直播
+Create Stream Automatically	自动创建直播
+Stream to Event	推流到事件
+End Stream	结束直播
+Delete Stream	删除直播
+Open Stream in Web Browser	在浏览器中打开直播
+Login to Facebook	登录 Facebook
+Automatically end stream on Facebook when stopping stream in vMix	在 vMix 中停止推流时自动结束 Facebook 上的直播
+Schedule Event	计划事件
+Looking for Scheduled Streams? Click Here	查找已计划的直播？点击此处
+This will end the live video on Facebook, do you wish to continue?	这将结束 Facebook 上的直播视频，是否继续？
+This will delete the live video on Facebook, do you wish to continue?	这将删除 Facebook 上的直播视频，是否继续？
+Status: Not logged in	状态：未登录
+Status: Create a new stream below	状态：请在下方创建新的直播
+Click here to create a new event on the YouTube web site	点击此处前往 YouTube 网站创建新事件
+Refresh List	刷新列表
+Please click Login to continue	请点击"登录"继续
+Periscope Only	仅 Periscope
+Periscope and Twitter	Periscope 与 Twitter
+Periscope/Twitter	Periscope/Twitter
+Stream already in progress.	直播已在进行中。
+Not logged in	未登录
+Visit Web Site	访问网站
+Visit #URL#	访问 #URL#
+Visit #URL# and enter in the following code when prompted	访问 #URL#，并在提示时输入以下代码
+This window will automatically close once you have completed the login above.	完成上述登录后，此窗口将自动关闭。
+Could not find Associate URL	找不到关联网址
+Could not find Device Code	找不到设备码
+Could not find User Code	找不到用户码
+Stream Now	立即直播
+Please follow the instructions in your browser to complete the login and then click OK.	请按浏览器中的提示完成登录，然后点击"确定"。
+
+## Zoom
+Zoom Setup	Zoom 设置
+Zoom Manager	Zoom 管理器
+Host a Meeting	主持会议
+Join a Meeting	加入会议
+Video Quality	视频质量
+Capture Mode	采集模式
+Your Name	您的姓名
+Meeting ID	会议 ID
+Paste Invite Link	粘贴邀请链接
+Save For Later	保存备用
+Max Participant Resolution	参与者最大分辨率
+Return Feed (To Participants)	回传画面（发给参与者）
+Click here to create a new meeting via the Zoom web site	点击此处通过 Zoom 网站创建新会议
+HD support requires the Host's Zoom account to have HD enabled, see the Zoom web site for more information.	高清需要主持人的 Zoom 账户已启用高清，详情请见 Zoom 网站。
+Add Participant as new Input	将参与者添加为新输入
+Assign Participant to Input	将参与者指定到输入
+Participants	位参与者
+channels	声道
+
+## 数据源
+Data Source	数据源
+Data Sources	数据源
+Edit Data Source	编辑数据源
+Update data every	更新数据间隔
+Auto Next	自动下一个
+Apply to all Fields in this Title	应用到本标题的所有字段
+Use first row as column names	使用首行作为列名
+Convert rows to columns	行列转换
+URL/Filename	网址/文件名
+ERROR:	错误：
+Remove All	全部移除
+Manage	管理
+Table	表
+Column	列
+Row	行
+
+## MIDI / NDI / 插件 / 语音 / 其它对话框
+MIDI Devices	MIDI 设备
+MIDI Channel Mapping	MIDI 通道映射
+Channel Mappings	通道映射
+NDI Properties	NDI 属性
+Product Name	产品名称
+Video Format	视频格式
+Audio Format	音频格式
+Add Plugin	添加插件
+Plugin	插件
+Driver	驱动
+Please select a Driver and Plugin to add first.	请先选择驱动和插件。
+Browser Properties	浏览器属性
+Page Load Completed	页面加载完成
+Input Search	输入搜索
+Input Copy	输入复制
+Copy Input Settings From	从以下输入复制设置
+Colour Adjust, Key and Correction	颜色调整、键控与校正
+Edit List Item	编辑列表条目
+Edit List	编辑列表
+List Editor	列表编辑器
+Text Editor	文本编辑器
+Type in one entry per line	每行输入一个条目
+Multi Text Editor	多行文本编辑器
+Play Out	播放输出
+Auto First	自动首个
+Preview/Output Mix	预览/输出混音
+Output Audio Meters	输出音频表
+Show Inputs Only	仅显示输入
+Preview/Output Headings	预览/输出标题
+Title Location	标题位置
+Enable Click to select Input	启用点击选择输入
+Voice Test	语音测试
+Test Phrases (One per line).	测试语句（每行一句）。
+Detection Results	识别结果
+Begin Testing	开始测试
+Stop Testing	停止测试
+Please Wait	请稍候
+Please confirm the following Recording Settings:	请确认以下录制设置：
+Recording Confirmation	录制确认
+Compression Quality 0 - 100	压缩质量 0 - 100
+Codec Quality	编码质量
+Error	错误
+Select Function	选择功能
+Select Value	选择数值
+Production Clock Settings	生产时钟设置
+Create Input	创建输入
+Create Input at this Position	在此位置创建输入
+AM/PM	上午/下午
+Hour offset	小时偏移
+Show legacy devices	显示旧版设备
+Show All MF Devices	显示所有 MF 设备
+Activator Devices	激活器设备
+Edit Activator	编辑激活器
+Local (This Preset Only)	本地（仅本项目预设）
+Assign Activator to Input Number	将激活器分配到输入编号
+Save To File	保存到文件
+Backup Stream	备用推流
+User Agent	用户代理
+Refresh Settings	刷新设置
+Update Input {0}	更新输入 {0}
+Running	运行中
+Not Running (XP Mode)	未运行（XP 模式）
+Not Running (Error)	未运行（错误）
+(Enabled)	（已启用）
+(Disabled)	（已禁用）
+Automatically Play Next Item	自动播放下一个条目
+Always Play First Item with Transition	始终以转场方式播放第一个条目
+GT Title	GT 标题
+GT Ticker	GT 滚动条
+GT ScoreBoard	GT 记分板
+GT Social	GT 社交
+GT Stingers	GT 转场遮罩
+GT Text	GT 文本
+GT Timer	GT 计时器
+GT Vertical	GT 竖排
+Stinger	Stinger
+Duration Milliseconds	时长（毫秒）
+
+## ── 转场名称（转场按钮的右键菜单 / 播放列表条目的「转场」下拉 / 鼠标悬停提示）──
+## 这些名字出现在 vMix 的转场菜单里；菜单项是“叶子项”，按字面身份规则不改它的文字
+## （改了可能导致点击无效），鼠标停上去显示的中文就是这里右边这一列。所以译名要短、要一眼看懂。
+## Merge：vMix 官方说明是「把 Preview 与 Output 中同一个输入从原位置/尺寸平滑变形到新位置，
+##        其余图层按 Fade 过渡」。官方英文用 seamlessly animates，中文语境里「平滑变形」更好懂，故译「平滑变形」。
+## Cut / Fade / Slide / Wipe / Zoom 五个基础效果由官方 zh.txt 提供（硬切 / 淡入淡出 / 滑动 / 划像 / 缩放），
+##        这里不重复定义，免得和官方通道打架。
+## 术语来源：飞像（Fly）、划像（Wipe）、推移（Slide/Push）、对开（BarnDoor）、卷帘（RollerDoor）
+##        均为影视/广播电视切换台常用叫法。
+Fly	飞像
+CrossZoom	交叉推拉
+FlyRotate	旋转飞像
+Cube	立方体旋转
+CubeZoom	立方体缩放
+VerticalWipe	垂直划像
+VerticalSlide	垂直推移
+Merge	平滑变形
+WipeReverse	反向划像
+SlideReverse	反向推移
+VerticalWipeReverse	垂直反向划像
+VerticalSlideReverse	垂直反向推移
+BarnDoor	对开划像
+RollerDoor	卷帘划像
+## Stinger（自定义动画转场）：菜单里显示成 "Stinger 1"…"Stinger 4"，带空格，
+## 所以这里按带空格的写法逐条列出（不带空格的 Stinger1..8 是老版本写法，保留兼容）。
+Stinger 1	Stinger 转场 1
+Stinger 2	Stinger 转场 2
+Stinger 3	Stinger 转场 3
+Stinger 4	Stinger 转场 4
+
+## 单词级通用项（数字前缀/后缀组合用）
+Input	输入
+
+## 通用按钮与状态（补）
+&OK	&确定
+&Cancel	&取消
+&Browse	&浏览
+[Low Latency]	[低延迟]
+Audio Settings -	音频设置 - 
+Edit -	编辑 - 
+recording time available for	可用于以下对象的录制时间：
+GB disk space used	GB 磁盘空间已用
+
+## 文件对话框过滤器（保留通配符）
+Music Files (*.wav, *.mp3)\p*.wav;*.mp3	音乐文件 (*.wav, *.mp3)\p*.wav;*.mp3
+Text Files (*.txt)\p*.txt	文本文件 (*.txt)\p*.txt
+F4V Files\p*.f4v	F4V 文件\p*.f4v
+
+## 即时回放 ID 说明
+Enter one or more events to playback in three digit ID format (000).\r\n	请输入要回放的事件，使用三位数字 ID 格式（000）。\r\n
+Examples\r\nSingle: 012\r\nMulti: 012013016\r\n	示例\r\n单个：012\r\n多个：012013016\r\n
+
+## ============================================================
+## 段：通用补全　（原文来源：zh-ext-common.txt）
+## ============================================================
+# vMix 汉化扩展词典 —— 通用按钮/标签/单位（第 3 批）
+# 这些是 vMix 各处共用、官方词表从未发布的短词条。
+# 术语与官方 zh.txt 保持一致：Cancel=取消、Save=保存、Frame Rate=帧速率、Seconds=秒。
+# 格式：英文<TAB>中文
+
+# --- 通用按钮 ---
+OK	确定
+&Save	&保存
+&Close	&关闭
+&Apply	&应用
+&Delete	&删除
+&Edit	&编辑
+Refresh	刷新
+&Refresh	&刷新
+Defaults	默认值
+Select	选择
+Select All	全选
+Back	返回
+Finish	完成
+Pause	暂停
+Resume	继续
+No	否
+None	无
+Size	大小
+Opacity	不透明度
+Volume	音量
+Offset	偏移
+
+# --- 流媒体 / 编码（Streaming Quality 等窗口）---
+Level	级别
+Threads	线程
+Reference Frames	参考帧
+Bit Rate	比特率
+Video Bit Rate	视频比特率
+Audio Bit Rate	音频比特率
+Keyframe Interval	关键帧间隔
+Network Buffer	网络缓冲
+Stream Delay	推流延迟
+Strict CBR	严格 CBR
+NAL CBR	NAL CBR
+Original	原始
+Encode Size	编码尺寸
+Record / Stream / External	录制 / 推流 / 外部输出
+
+## ============================================================
+## 段：API 功能名与事件名　（原文来源：zh-ext-func.txt）
+## ============================================================
+# zh-ext-func.txt —— 触发器/快捷键 功能名与事件名（来源：用户已完成的《vMix函数中英对照表》）
+# 供 ZhUiDataSource.dll 翻译「功能」下拉框、触发器事件下拉框；不需要可删掉本文件。
+# 格式：英文<TAB>中文
+#
+ActivatorRefresh	激活器刷新
+ActiveInput	激活输入
+AddInput	添加输入
+AdjustCountdown	调整倒计时
+AudioAuto	音频自动控制开关
+AudioAutoOff	关闭音频自动控制
+AudioAutoOn	打开音频自动控制
+AudioBus	音频总线（M/A~G）
+AudioBusOff	关闭音频总线
+AudioBusOn	打开音频总线
+AudioChannelMatrixApplyPreset	应用声道矩阵预设
+AudioMixerShowHide	显示或隐藏音频调音台
+AudioOff	静音
+AudioOn	取消静音
+AudioPluginOff	关闭音频插件
+AudioPluginOn	打开音频插件
+AudioPluginOnOff	音频插件开关
+AudioPluginShow	显示音频插件
+AutoPauseOff	关闭自动暂停
+AutoPauseOn	开启自动暂停
+AutoPlayFirst	自动播放第一个
+AutoPlayFirstOff	关闭自动播放第一个
+AutoPlayFirstOn	开启自动播放第一个
+AutoPlayNext	自动播放下一个
+AutoPlayNextOff	关闭自动播放下一个
+AutoPlayNextOn	开启自动播放下一个
+AutoPlayOff	关闭自动播放
+AutoPlayOn	开启自动播放
+AutoRestartOff	关闭自动重新开始
+AutoRestartOn	开启自动重新开始
+BrowserBack	浏览器后退
+BrowserForward	浏览器前进
+BrowserKeyboardDisabled	浏览器键盘禁用
+BrowserKeyboardEnabled	浏览器键盘启用
+BrowserMouseDisabled	浏览器鼠标禁用
+BrowserMouseEnabled	浏览器鼠标启用
+BrowserNavigate	浏览器导航
+BrowserReload	浏览器刷新
+BusAAudio	输出音频到总线A
+BusAAudioOff	关闭总线A音频输出
+BusAAudioOn	开启总线A音频输出
+BusAAudioPluginOff	关闭总线A音频插件
+BusAAudioPluginOn	开启总线A音频插件
+BusAAudioPluginOnOff	开关总线A音频插件
+BusAAudioPluginShow	显示总线A音频插件
+BusBAudio	输出音频到总线B
+BusBAudioOff	关闭总线B音频输出
+BusBAudioOn	开启总线B音频输出
+BusBAudioPluginOff	关闭总线B音频插件
+BusBAudioPluginOn	开启总线B音频插件
+BusBAudioPluginOnOff	开关总线B音频插件
+BusBAudioPluginShow	显示总线B音频插件
+BusXAudio	总线 X 音频开关
+BusXAudioOff	关闭总线X音频输出
+BusXAudioOn	开启总线X音频输出
+BusXAudioPluginOff	关闭总线X音频插件
+BusXAudioPluginOn	开启总线X音频插件
+BusXAudioPluginOnOff	开关总线X音频插件
+BusXAudioPluginShow	显示总线X音频插件
+BusXSendToMaster	BusX 输出到主通道
+BusXSendToMasterOff	关闭 BusX 输出到主通道
+BusXSendToMasterOn	开启 BusX 输出到主通道
+BusXSolo	总线 X 独奏
+BusXSoloOff	关闭 BusX 独奏
+BusXSoloOn	开启 BusX 独奏
+CallManagerShowHide	呼叫管理器显示/隐藏
+ChangeCountdown	更改倒计时
+ColourCorrectionAuto	自动色彩校正
+ColourCorrectionReset	重置色彩校正
+CreateVirtualInput	创建虚拟输入
+CutDirect	直接硬切
+DataSourceAutoNextOff	关闭数据源自动下一项
+DataSourceAutoNextOn	开启数据源自动下一项
+DataSourceAutoNextOnOff	数据源自动下一项开关
+DataSourceNextRow	数据源下一行
+DataSourcePause	数据源暂停
+DataSourcePlay	数据源播放
+DataSourcePlayPause	数据源播放/暂停
+DataSourcePreviousRow	数据源上一行
+DataSourceSelectRow	选择数据源行
+DeinterlaceOff	关闭去隔行
+DeinterlaceOn	开启去隔行
+Effect1	效果1
+Effect1Off	关闭效果1
+Effect1On	开启效果1
+Effect2	效果2
+Effect2Off	关闭效果2
+Effect2On	开启效果2
+Effect3	效果3
+Effect3Off	关闭效果3
+Effect3On	开启效果3
+Effect4	效果4
+Effect4Off	关闭效果4
+Effect4On	开启效果4
+FadeToBlack	淡入黑场 (FTB)
+FullscreenOff	退出全屏
+FullscreenOn	开启全屏
+GO	执行 (GO)
+InputPreviewHide	隐藏输入预览
+InputPreviewShow	显示输入预览
+InputPreviewShowHide	显示/隐藏输入预览
+KeyPress	按键
+LastPreset	载入上一个预设
+LayerOff	关闭图层
+LayerOn	开启图层
+LayerOnOff	切换图层开/关
+ListAdd	向指定列表添加文件
+ListExport	导出列表为 M3U
+ListPlayOut	列表播放到末尾
+ListRemove	从指定列表移除
+ListRemoveAll	清空指定列表
+ListShowHide	显示/隐藏列表
+ListShuffle	打乱列表顺序
+LivePlayPause	播放/暂停（直播）
+LoopOff	关闭循环
+LoopOn	开启循环
+MarkIn	标记入点
+MarkOut	标记出点
+MarkReset	重置标记
+MarkResetIn	重置入点
+MarkResetOut	重置出点
+MasterAudio	主音频
+MasterAudioOff	关闭主音频
+MasterAudioOn	开启主音频
+MasterAudioPluginOff	关闭主输出音频插件
+MasterAudioPluginOn	开启主输出音频插件
+MasterAudioPluginOnOff	开关主输出音频插件
+MasterAudioPluginShow	显示主输出音频插件
+MirrorOff	关闭镜像
+MirrorOn	开启镜像
+MoveInput	移动输入
+MoveLayer	移动图层
+MoveMultiViewOverlay	移动多画面叠加
+MultiViewOverlay	多画面叠加开关
+MultiViewOverlayOff	关闭多画面叠加
+MultiViewOverlayOn	开启多画面叠加
+NDICommand	NDI 命令
+NDISelectSourceByIndex	按索引选择 NDI 源
+NDISelectSourceByName	按名称选择 NDI 源
+NDIStartRecording	开始录制 NDI 源
+NDIStopRecording	停止录制 NDI 源
+NextItem	下一项
+NextPicture	下一张图片
+NextPlayListEntry	播放列表中的下一项
+NextTitlePreset	下一个标题预设
+OMTSelectSourceByIndex	按索引选择 OMT 源
+OMTSelectSourceByName	按名称选择 OMT 源
+OnCompletion	播放完成时
+OnCountdownCompleted	倒计时结束时
+OnOverlayIn	叠加进入时
+OnOverlayOut	叠加退出时
+OnPlaybackRemaining	剩余指定时间时
+OnPlaybackTime	播放到指定时间时
+OnReplayEventsCompleted	回放事件播完时
+OnTransitionIn	输入切入时
+OnTransitionOut	输入切出时
+OnVideoCallConnected	视频通话接通时
+OnVideoCallDisconnected	视频通话断开时
+OnZoomActiveSpeaker	Zoom 讲话人切换时
+OnZoomActiveSpeakerSelf	Zoom 自己成为讲话人时
+OnZoomActiveSpeakerWhileInOutput	Zoom 讲话人切换（在输出中）
+OpenPreset	载入预设文件
+OverlayInput1	叠加通道 1（开关）
+OverlayInput1In	叠加通道 1 切入
+OverlayInput1Last	叠加通道 1 恢复上次
+OverlayInput1Off	叠加通道 1 切出
+OverlayInput1Out	叠加通道 1 淡出
+OverlayInput1Zoom	叠加通道 1 缩放
+OverlayInput2	叠加通道 2（开关）
+OverlayInput2In	叠加通道 2 切入
+OverlayInput2Last	叠加通道 2 恢复上次
+OverlayInput2Off	叠加通道 2 切出
+OverlayInput2Out	叠加通道 2 淡出
+OverlayInput2Zoom	叠加通道 2 缩放
+OverlayInput3	叠加通道 3（开关）
+OverlayInput3In	叠加通道 3 切入
+OverlayInput3Last	叠加通道 3 恢复上次
+OverlayInput3Off	叠加通道 3 切出
+OverlayInput3Out	叠加通道 3 淡出
+OverlayInput3Zoom	叠加通道 3 缩放
+OverlayInput4	叠加通道 4（开关）
+OverlayInput4In	叠加通道 4 切入
+OverlayInput4Last	叠加通道 4 恢复上次
+OverlayInput4Off	叠加通道 4 切出
+OverlayInput4Out	叠加通道 4 淡出
+OverlayInput4Zoom	叠加通道 4 缩放
+OverlayInput5	叠加通道 5（开关）
+OverlayInput5In	叠加通道 5 切入
+OverlayInput5Last	叠加通道 5 恢复上次
+OverlayInput5Off	叠加通道 5 切出
+OverlayInput5Out	叠加通道 5 淡出
+OverlayInput5Zoom	叠加通道 5 缩放
+OverlayInput6	叠加通道 6（开关）
+OverlayInput6In	叠加通道 6 切入
+OverlayInput6Last	叠加通道 6 恢复上次
+OverlayInput6Off	叠加通道 6 切出
+OverlayInput6Out	叠加通道 6 淡出
+OverlayInput6Zoom	叠加通道 6 缩放
+OverlayInput7	叠加通道 7（开关）
+OverlayInput7In	叠加通道 7 切入
+OverlayInput7Last	叠加通道 7 恢复上次
+OverlayInput7Off	叠加通道 7 切出
+OverlayInput7Out	叠加通道 7 淡出
+OverlayInput7Zoom	叠加通道 7 缩放
+OverlayInput8	叠加通道 8（开关）
+OverlayInput8In	叠加通道 8 切入
+OverlayInput8Last	叠加通道 8 恢复上次
+OverlayInput8Off	叠加通道 8 切出
+OverlayInput8Out	叠加通道 8 淡出
+OverlayInput8Zoom	叠加通道 8 缩放
+OverlayInputAllOff	关闭全部叠加
+PauseCountdown	暂停/继续倒计时
+PauseRender	冻结标题渲染
+Play	播放
+PlayPause	播放 / 暂停
+PreviewInput	预览输入
+PreviewInputNext	送下一个输入到预览
+PreviewInputPrevious	送上一个输入到预览
+PreviewOverlayInput1	预览叠加通道 1
+PreviewOverlayInput2	预览叠加通道 2
+PreviewOverlayInput3	预览叠加通道 3
+PreviewOverlayInput4	预览叠加通道 4
+PreviewOverlayInput5	预览叠加通道 5
+PreviewOverlayInput6	预览叠加通道 6
+PreviewOverlayInput7	预览叠加通道 7
+PreviewOverlayInput8	预览叠加通道 8
+PreviousItem	上一项
+PreviousPicture	上一张图片
+PreviousPlayListEntry	播放列表中的上一项
+PreviousTitlePreset	上一个标题预设
+PTZCreateVirtualInput	以当前位置创建 PTZ 虚拟输入
+PTZFocusAuto	PTZ 自动对焦
+PTZFocusFar	PTZ 焦点拉远
+PTZFocusManual	PTZ 手动对焦
+PTZFocusNear	PTZ 焦点拉近
+PTZFocusStop	PTZ 停止对焦
+PTZHome	回到初始位置
+PTZMoveDown	向下移动
+PTZMoveDownLeft	左下移动
+PTZMoveDownRight	右下移动
+PTZMoveLeft	向左移动
+PTZMoveRight	向右移动
+PTZMoveStop	停止移动
+PTZMoveToVirtualInputPosition	移动到 PTZ 虚拟输入位置
+PTZMoveToVirtualInputPositionByIndex	按索引移动到 PTZ 虚拟输入位置
+PTZMoveUp	向上移动
+PTZMoveUpLeft	左上移动
+PTZMoveUpRight	右上移动
+PTZUpdateVirtualInput	更新 PTZ 虚拟输入
+PTZZoomIn	放大
+PTZZoomOut	缩小
+PTZZoomStop	停止缩放
+RemoveInput	移除输入
+ReplayACamera1	回放 A通道机位1
+ReplayACamera2	回放 A通道机位2
+ReplayACamera3	回放 A通道机位3
+ReplayACamera4	回放 A通道机位4
+ReplayACamera5	回放 A通道机位5
+ReplayACamera6	回放 A通道机位6
+ReplayACamera7	回放 A通道机位7
+ReplayACamera8	回放 A通道机位8
+ReplayAppendLastEventText	追加最后事件文本
+ReplayAppendLastEventTextCamera	追加最后一个事件的机位文本
+ReplayAppendSelectedEventText	追加所选事件文本
+ReplayAppendSelectedEventTextCamera	追加所选事件的机位文本
+ReplayBCamera1	回放 B通道机位1
+ReplayBCamera2	回放 B通道机位2
+ReplayBCamera3	回放 B通道机位3
+ReplayBCamera4	回放 B通道机位4
+ReplayBCamera5	回放 B通道机位5
+ReplayBCamera6	回放 B通道机位6
+ReplayBCamera7	回放 B通道机位7
+ReplayBCamera8	回放 B通道机位8
+ReplayCamera1	回放 机位1
+ReplayCamera2	回放 机位2
+ReplayCamera3	回放 机位3
+ReplayCamera4	回放 机位4
+ReplayCamera5	回放 机位5
+ReplayCamera6	回放 机位6
+ReplayCamera7	回放 机位7
+ReplayCamera8	回放 机位8
+ReplayCCamera1	回放 C通道机位1
+ReplayCCamera2	回放 C通道机位2
+ReplayCCamera3	回放 C通道机位3
+ReplayCCamera4	回放 C通道机位4
+ReplayCCamera5	回放 C通道机位5
+ReplayCCamera6	回放 C通道机位6
+ReplayCCamera7	回放 C通道机位7
+ReplayCCamera8	回放 C通道机位8
+ReplayChangeDirection	切换回放方向
+ReplayChangeSpeed	切换回放速度
+ReplayCopyLastEvent	复制最后一个事件
+ReplayCopySelectedEvent	复制所选事件
+ReplayDCamera1	回放 D通道机位1
+ReplayDCamera2	回放 D通道机位2
+ReplayDCamera3	回放 D通道机位3
+ReplayDCamera4	回放 D通道机位4
+ReplayDCamera5	回放 D通道机位5
+ReplayDCamera6	回放 D通道机位6
+ReplayDCamera7	回放 D通道机位7
+ReplayDCamera8	回放 D通道机位8
+ReplayDeleteLastEvent	删除最后一个事件
+ReplayDeleteSelectedEvent	删除所选事件
+ReplayDuplicateLastEvent	复制并插入最后一个事件
+ReplayDuplicateSelectedEvent	复制并插入所选事件
+ReplayExportLastEvent	导出最后一个事件
+ReplayFastBackward	快速倒放
+ReplayFastForward	快速前进
+ReplayJumpFrames	跳转帧数
+ReplayJumpFramesFastOff	关闭快速跳帧
+ReplayJumpFramesFastOn	开启快速跳帧
+ReplayJumpToNow	跳到最新录制帧
+ReplayJumpToSelectedInPoint	跳到所选入点
+ReplayJumpToSelectedOutPoint	跳到所选出点
+ReplayLastEventCameraOff	关闭最后一个事件的机位
+ReplayLastEventCameraOn	打开最后一个事件的机位
+ReplayLastEventSingleCameraOn	只打开最后一个事件的单个机位
+ReplayLive	设为 Live 模式
+ReplayLiveToggle	Live/Recorded 切换
+ReplayMarkCancel	取消未完成标记
+ReplayMarkIn	标记入点
+ReplayMarkInLive	标记入点（实时）
+ReplayMarkInOut	标记入点 + 出点
+ReplayMarkInOutLive	标记入点出点（实时）
+ReplayMarkInOutLiveFuture	标记入点 + 出点（实时 / 未来）
+ReplayMarkInOutRecorded	标记入点出点（已录制）
+ReplayMarkInRecorded	标记入点（已录制）
+ReplayMarkInRecordedNow	标记入点（当前已录制）
+ReplayMarkOut	标记出点
+ReplayMoveLastEvent	移动最后一个事件
+ReplayMoveSelectedEvent	移动所选事件
+ReplayMoveSelectedEventDown	下移所选事件
+ReplayMoveSelectedEventUp	上移所选事件
+ReplayMoveSelectedInPoint	移动所选事件的入点
+ReplayMoveSelectedOutPoint	移动所选事件的出点
+ReplayPause	暂停
+ReplayPlay	播放
+ReplayPlayAllEvents	播放所有事件
+ReplayPlayAllEventsToOutput	播放所有事件到输出
+ReplayPlayBackward	倒放
+ReplayPlayEvent	播放事件
+ReplayPlayEventsByID	按 ID 播放事件
+ReplayPlayEventsByIDToOutput	按ID播放所有事件到输出
+ReplayPlayEventToOutput	播放事件到输出
+ReplayPlayForward	正放
+ReplayPlayLastEvent	播放最后一个事件
+ReplayPlayLastEventToOutput	播放最后一个事件到输出
+ReplayPlayNext	播放下一个事件
+ReplayPlayPause	播放 / 暂停
+ReplayPlayPrevious	播放上一个事件
+ReplayPlaySelectedEvent	播放选中事件
+ReplayPlaySelectedEventToOutput	播放选中事件到输出
+ReplayQuadModeOff	关闭四画面模式
+ReplayQuadModeOn	开启四画面模式
+ReplayRecorded	切换到已录制模式
+ReplayScrollSelectedEvent	滚动到所选事件
+ReplaySelectAllEvents	全选事件
+ReplaySelectChannelA	选择 A 通道
+ReplaySelectChannelAB	选择 A 和 B 通道
+ReplaySelectChannelB	选择 B 通道
+ReplaySelectedEventCameraOff	关闭所选事件的机位
+ReplaySelectedEventCameraOn	打开所选事件的机位
+ReplaySelectedEventSingleCameraOn	只打开所选事件的单个机位
+ReplaySelectEvents1	切换到事件列表 1
+ReplaySelectEvents10	切换到事件列表 10
+ReplaySelectEvents11	切换到事件列表 11
+ReplaySelectEvents12	切换到事件列表 12
+ReplaySelectEvents13	切换到事件列表 13
+ReplaySelectEvents14	切换到事件列表 14
+ReplaySelectEvents15	切换到事件列表 15
+ReplaySelectEvents16	切换到事件列表 16
+ReplaySelectEvents17	切换到事件列表 17
+ReplaySelectEvents18	切换到事件列表 18
+ReplaySelectEvents19	切换到事件列表 19
+ReplaySelectEvents2	切换到事件列表 2
+ReplaySelectEvents20	切换到事件列表 20
+ReplaySelectEvents3	切换到事件列表 3
+ReplaySelectEvents4	切换到事件列表 4
+ReplaySelectEvents5	切换到事件列表 5
+ReplaySelectEvents6	切换到事件列表 6
+ReplaySelectEvents7	切换到事件列表 7
+ReplaySelectEvents8	切换到事件列表 8
+ReplaySelectEvents9	切换到事件列表 9
+ReplaySelectFirstEvent	选择第一个事件
+ReplaySelectLastEvent	选择最后一个事件
+ReplaySelectNextEvent	选择下一个事件
+ReplaySelectPreviousEvent	选择上一个事件
+ReplaySetAudioSource	设置回放的音频来源
+ReplaySetChannelAToBTimecode	A通道设为B通道时间码
+ReplaySetChannelAToBTimecodeAndCamera	A通道设为B通道时间码+机位
+ReplaySetChannelBToATimecode	B通道设为A通道时间码
+ReplaySetChannelBToATimecodeAndCamera	B通道设为A通道时间码+机位
+ReplaySetDirectionBackward	回放方向设为倒放
+ReplaySetDirectionForward	回放方向设为正放
+ReplaySetLastEventText	设置最后一个事件的文本
+ReplaySetLastEventTextCamera	设置最后一个事件的机位文本
+ReplaySetSelectedEventText	设置选定事件的文本
+ReplaySetSelectedEventTextCamera	设置所选事件的机位文本
+ReplaySetSpeed	设置回放速度
+ReplaySetTimecode	设置时间码
+ReplayShowHide	显示/隐藏回放控件
+ReplayStartRecording	开始回放录制
+ReplayStartStopRecording	开始/停止回放录制
+ReplayStopEvents	停止事件回放
+ReplayStopRecording	停止回放录制
+ReplaySwapChannels	交换 A / B 通道
+ReplayToggleLastEventCamera1	切换到最后一个事件的机位1
+ReplayToggleLastEventCamera2	切换到最后一个事件的机位2
+ReplayToggleLastEventCamera3	切换到最后一个事件的机位3
+ReplayToggleLastEventCamera4	切换到最后一个事件的机位4
+ReplayToggleLastEventCamera5	切换到最后一个事件的机位5
+ReplayToggleLastEventCamera6	切换到最后一个事件的机位6
+ReplayToggleLastEventCamera7	切换到最后一个事件的机位7
+ReplayToggleLastEventCamera8	切换到最后一个事件的机位8
+ReplayToggleQuadMode	切换四画面模式
+ReplayToggleSelectedEventCamera1	切换到所选事件的机位1
+ReplayToggleSelectedEventCamera2	切换到所选事件的机位2
+ReplayToggleSelectedEventCamera3	切换到所选事件的机位3
+ReplayToggleSelectedEventCamera4	切换到所选事件的机位4
+ReplayToggleSelectedEventCamera5	切换到所选事件的机位5
+ReplayToggleSelectedEventCamera6	切换到所选事件的机位6
+ReplayToggleSelectedEventCamera7	切换到所选事件的机位7
+ReplayToggleSelectedEventCamera8	切换到所选事件的机位8
+ReplayUpdateSelectedInPoint	更新所选事件的入点
+ReplayUpdateSelectedOutPoint	更新所选事件的出点
+ReplayUpdateSelectedSpeed	更新选定事件的速度
+ReplayUpdateSelectedSpeedDefault	将选定事件的速度重置为默认值
+ReplayUpdateSelectedSpeedFromValue	按数值更新所选速度
+ResetInput	重置输入
+ResumeRender	恢复渲染
+SavePreset	保存预设到文件
+SaveVideoDelay	保存视频延迟
+ScriptStart	运行脚本
+ScriptStartDynamic	启动动态脚本
+ScriptStop	停止脚本
+ScriptStopAll	停止所有脚本
+ScriptStopDynamic	停止动态脚本
+SelectCategory	按类别选择
+SelectIndex	按索引选择
+SelectPlayList	选择播放列表
+SelectTitlePreset	选择标题预设
+SendKeys	发送按键
+SetAlpha	设置 Alpha 透明度
+SetBalance	设置左右平衡
+SetBusAVolume	设置总线A的音量
+SetBusAVolumeFade	渐变设置总线A音量
+SetBusBVolume	设置总线B的音量
+SetBusBVolumeFade	渐变设置总线B音量
+SetBusCVolume	设置总线C的音量
+SetBusCVolumeFade	渐变设置总线C音量
+SetBusDVolume	设置总线D的音量
+SetBusDVolumeFade	渐变设置总线D音量
+SetBusEVolume	设置总线E的音量
+SetBusEVolumeFade	渐变设置总线E音量
+SetBusFVolume	设置总线F的音量
+SetBusFVolumeFade	渐变设置总线F音量
+SetBusGVolume	设置总线G的音量
+SetBusGVolumeFade	渐变设置总线G音量
+SetCCGainB	设置蓝色通道增益值
+SetCCGainG	设置绿色通道增益值
+SetCCGainR	设置红色通道增益值
+SetCCGainRGB	设置 RGB 通道增益值
+SetCCGainY	设置 Y 通道增益
+SetCCGammaB	设置蓝色通道 Gamma 值
+SetCCGammaG	设置绿色通道 Gamma 值
+SetCCGammaR	设置红色通道 Gamma 值
+SetCCGammaRGB	设置 RGB 通道 Gamma 值
+SetCCGammaY	设置 Y 通道 Gamma
+SetCCHue	设置色相
+SetCCLiftB	设置蓝色通道 Lift 值
+SetCCLiftG	设置绿色通道 Lift 值
+SetCCLiftR	设置红色通道 Lift 值
+SetCCLiftRGB	设置 RGB 通道 Lift 值
+SetCCLiftY	设置 Y 通道 Lift
+SetCCSaturation	设置饱和度
+SetColor	设置颜色
+SetCountdown	设置倒计时时长
+SetCrop	设置裁剪
+SetCropX1	设置裁剪左
+SetCropX2	设置裁剪右
+SetCropY1	设置裁剪上
+SetCropY2	设置裁剪下
+SetDynamicInput1	设置动态输入1
+SetDynamicInput2	设置动态输入2
+SetDynamicInput3	设置动态输入3
+SetDynamicInput4	设置动态输入4
+SetDynamicValue1	设置 Dynamic1 取值
+SetDynamicValue2	设置动态值2
+SetDynamicValue3	设置动态值3
+SetDynamicValue4	设置动态值4
+SetEffect1Strength	设置效果1强度
+SetEffect2Strength	设置效果2强度
+SetEffect3Strength	设置效果3强度
+SetEffect4Strength	设置效果4强度
+SetFader	设置转场推杆位置
+SetFrameDelay	设置帧延迟
+SetGain	设置增益
+SetGainChannel1	设置通道 1 增益
+SetGainChannel2	设置通道 2 增益
+SetHeadphonesVolume	设置耳机音量
+SetImage	设置图像
+SetImageVisible	切换图像显示/隐藏
+SetImageVisibleOff	隐藏图像
+SetImageVisibleOn	显示图像
+SetInputName	设置输入名称
+SetLayer	设置图层
+SetLayer10Crop	设置图层10 的裁剪
+SetLayer10CropX1	设置图层10 的裁剪左
+SetLayer10CropX2	设置图层10 的裁剪右
+SetLayer10CropY1	设置图层10 的裁剪上
+SetLayer10CropY2	设置图层10 的裁剪下
+SetLayer10Height	设置图层10 的高度
+SetLayer10PanX	设置图层10 的水平位移
+SetLayer10PanY	设置图层10 的垂直位移
+SetLayer10Rectangle	设置图层10 的矩形区域
+SetLayer10Width	设置图层10 的宽度
+SetLayer10X	设置图层10 的 X 坐标
+SetLayer10Y	设置图层10 的 Y 坐标
+SetLayer10Zoom	设置图层10 的缩放
+SetLayer1Crop	设置图层1 的裁剪
+SetLayer1CropX1	设置图层1 的裁剪左
+SetLayer1CropX2	设置图层1 的裁剪右
+SetLayer1CropY1	设置图层1 的裁剪上
+SetLayer1CropY2	设置图层1 的裁剪下
+SetLayer1Height	设置图层1 的高度
+SetLayer1PanX	设置图层1 的水平位移
+SetLayer1PanY	设置图层1 的垂直位移
+SetLayer1Rectangle	设置图层1 的矩形区域
+SetLayer1Width	设置图层1 的宽度
+SetLayer1X	设置图层1 的 X 坐标
+SetLayer1Y	设置图层1 的 Y 坐标
+SetLayer1Zoom	设置图层1 的缩放
+SetLayer2Crop	设置图层2 的裁剪
+SetLayer2CropX1	设置图层2 的裁剪左
+SetLayer2CropX2	设置图层2 的裁剪右
+SetLayer2CropY1	设置图层2 的裁剪上
+SetLayer2CropY2	设置图层2 的裁剪下
+SetLayer2Height	设置图层2 的高度
+SetLayer2PanX	设置图层2 的水平位移
+SetLayer2PanY	设置图层2 的垂直位移
+SetLayer2Rectangle	设置图层2 的矩形区域
+SetLayer2Width	设置图层2 的宽度
+SetLayer2X	设置图层2 的 X 坐标
+SetLayer2Y	设置图层2 的 Y 坐标
+SetLayer2Zoom	设置图层2 的缩放
+SetLayer3Crop	设置图层3 的裁剪
+SetLayer3CropX1	设置图层3 的裁剪左
+SetLayer3CropX2	设置图层3 的裁剪右
+SetLayer3CropY1	设置图层3 的裁剪上
+SetLayer3CropY2	设置图层3 的裁剪下
+SetLayer3Height	设置图层3 的高度
+SetLayer3PanX	设置图层3 的水平位移
+SetLayer3PanY	设置图层3 的垂直位移
+SetLayer3Rectangle	设置图层3 的矩形区域
+SetLayer3Width	设置图层3 的宽度
+SetLayer3X	设置图层3 的 X 坐标
+SetLayer3Y	设置图层3 的 Y 坐标
+SetLayer3Zoom	设置图层3 的缩放
+SetLayer4Crop	设置图层4 的裁剪
+SetLayer4CropX1	设置图层4 的裁剪左
+SetLayer4CropX2	设置图层4 的裁剪右
+SetLayer4CropY1	设置图层4 的裁剪上
+SetLayer4CropY2	设置图层4 的裁剪下
+SetLayer4Height	设置图层4 的高度
+SetLayer4PanX	设置图层4 的水平位移
+SetLayer4PanY	设置图层4 的垂直位移
+SetLayer4Rectangle	设置图层4 的矩形区域
+SetLayer4Width	设置图层4 的宽度
+SetLayer4X	设置图层4 的 X 坐标
+SetLayer4Y	设置图层4 的 Y 坐标
+SetLayer4Zoom	设置图层4 的缩放
+SetLayer5Crop	设置图层5 的裁剪
+SetLayer5CropX1	设置图层5 的裁剪左
+SetLayer5CropX2	设置图层5 的裁剪右
+SetLayer5CropY1	设置图层5 的裁剪上
+SetLayer5CropY2	设置图层5 的裁剪下
+SetLayer5Height	设置图层5 的高度
+SetLayer5PanX	设置图层5 的水平位移
+SetLayer5PanY	设置图层5 的垂直位移
+SetLayer5Rectangle	设置图层5 的矩形区域
+SetLayer5Width	设置图层5 的宽度
+SetLayer5X	设置图层5 的 X 坐标
+SetLayer5Y	设置图层5 的 Y 坐标
+SetLayer5Zoom	设置图层5 的缩放
+SetLayer6Crop	设置图层6 的裁剪
+SetLayer6CropX1	设置图层6 的裁剪左
+SetLayer6CropX2	设置图层6 的裁剪右
+SetLayer6CropY1	设置图层6 的裁剪上
+SetLayer6CropY2	设置图层6 的裁剪下
+SetLayer6Height	设置图层6 的高度
+SetLayer6PanX	设置图层6 的水平位移
+SetLayer6PanY	设置图层6 的垂直位移
+SetLayer6Rectangle	设置图层6 的矩形区域
+SetLayer6Width	设置图层6 的宽度
+SetLayer6X	设置图层6 的 X 坐标
+SetLayer6Y	设置图层6 的 Y 坐标
+SetLayer6Zoom	设置图层6 的缩放
+SetLayer7Crop	设置图层7 的裁剪
+SetLayer7CropX1	设置图层7 的裁剪左
+SetLayer7CropX2	设置图层7 的裁剪右
+SetLayer7CropY1	设置图层7 的裁剪上
+SetLayer7CropY2	设置图层7 的裁剪下
+SetLayer7Height	设置图层7 的高度
+SetLayer7PanX	设置图层7 的水平位移
+SetLayer7PanY	设置图层7 的垂直位移
+SetLayer7Rectangle	设置图层7 的矩形区域
+SetLayer7Width	设置图层7 的宽度
+SetLayer7X	设置图层7 的 X 坐标
+SetLayer7Y	设置图层7 的 Y 坐标
+SetLayer7Zoom	设置图层7 的缩放
+SetLayer8Crop	设置图层8 的裁剪
+SetLayer8CropX1	设置图层8 的裁剪左
+SetLayer8CropX2	设置图层8 的裁剪右
+SetLayer8CropY1	设置图层8 的裁剪上
+SetLayer8CropY2	设置图层8 的裁剪下
+SetLayer8Height	设置图层8 的高度
+SetLayer8PanX	设置图层8 的水平位移
+SetLayer8PanY	设置图层8 的垂直位移
+SetLayer8Rectangle	设置图层8 的矩形区域
+SetLayer8Width	设置图层8 的宽度
+SetLayer8X	设置图层8 的 X 坐标
+SetLayer8Y	设置图层8 的 Y 坐标
+SetLayer8Zoom	设置图层8 的缩放
+SetLayer9Crop	设置图层9 的裁剪
+SetLayer9CropX1	设置图层9 的裁剪左
+SetLayer9CropX2	设置图层9 的裁剪右
+SetLayer9CropY1	设置图层9 的裁剪上
+SetLayer9CropY2	设置图层9 的裁剪下
+SetLayer9Height	设置图层9 的高度
+SetLayer9PanX	设置图层9 的水平位移
+SetLayer9PanY	设置图层9 的垂直位移
+SetLayer9Rectangle	设置图层9 的矩形区域
+SetLayer9Width	设置图层9 的宽度
+SetLayer9X	设置图层9 的 X 坐标
+SetLayer9Y	设置图层9 的 Y 坐标
+SetLayer9Zoom	设置图层9 的缩放
+SetLayerAnimated	设置图层（带动画）
+SetLayerDynamicCrop	用动态值设置图层裁剪
+SetLayerDynamicCropX1	用动态值设置图层裁剪左
+SetLayerDynamicCropX2	用动态值设置图层裁剪右
+SetLayerDynamicCropY1	用动态值设置图层裁剪上
+SetLayerDynamicCropY2	用动态值设置图层裁剪下
+SetLayerDynamicHeight	用动态值设置图层高度
+SetLayerDynamicPanX	用动态值设置图层水平位移
+SetLayerDynamicPanY	用动态值设置图层垂直位移
+SetLayerDynamicRectangle	用动态值设置图层矩形区域
+SetLayerDynamicWidth	用动态值设置图层宽度
+SetLayerDynamicX	用动态值设置图层 X 坐标
+SetLayerDynamicY	用动态值设置图层 Y 坐标
+SetLayerDynamicZoom	用动态值设置图层缩放
+SetMasterVolume	设置主输出音量
+SetMasterVolumeFade	渐变设置主输出音量
+SetMultiViewOverlay	设置多画面叠加
+SetOutput2	设置输出 2 显示内容
+SetOutput3	设置输出 3 显示内容
+SetOutput4	设置输出 4 显示内容
+SetOutputExternal2	设置外部输出 2 显示内容
+SetOutputFullscreen	设置投屏显示内容
+SetOutputFullscreen2	设置全屏 2 输出显示内容
+SetPanX	设置水平位移
+SetPanY	设置垂直位移
+SetPictureEffect	设置图片效果
+SetPictureEffectDuration	设置图片特效时长
+SetPictureTransition	设置图片切换转场
+SetPosition	设置位置
+SetRate	设置播放速率
+SetRateSlowMotion	设置慢动作速率
+SetStingerGTInput1	指定 Stinger 1 的转场动画源
+SetStingerGTInput2	指定 Stinger 2 的转场动画源
+SetStingerGTInput3	指定 Stinger 3 的转场动画源
+SetStingerGTInput4	指定 Stinger 4 的转场动画源
+SetStingerGTInput5	指定 Stinger 5 的转场动画源
+SetStingerGTInput6	指定 Stinger 6 的转场动画源
+SetStingerGTInput7	指定 Stinger 7 的转场动画源
+SetStingerGTInput8	指定 Stinger 8 的转场动画源
+SetText	设置文字
+SetTextColour	设置文字颜色
+SetTextVisible	切换文字显示/隐藏
+SetTextVisibleOff	隐藏文字
+SetTextVisibleOn	显示文字
+SetTickerSpeed	设置跑马灯速度
+SetTransitionDuration1	设置转场按钮 1 的转场时长
+SetTransitionDuration2	设置转场按钮 2 的转场时长
+SetTransitionDuration3	设置转场按钮 3 的转场时长
+SetTransitionDuration4	设置转场按钮 4 的转场时长
+SetTransitionEffect1	设置转场按钮 1 的转场效果
+SetTransitionEffect2	设置转场按钮 2 的转场效果
+SetTransitionEffect3	设置转场按钮 3 的转场效果
+SetTransitionEffect4	设置转场按钮 4 的转场效果
+SetVolume	设置音量
+SetVolumeBusMixer	设置总线调音台音量
+SetVolumeBusMixerA	设置总线调音台 A 音量
+SetVolumeBusMixerB	设置总线调音台 B 音量
+SetVolumeBusMixerC	设置总线调音台 C 音量
+SetVolumeBusMixerD	设置总线调音台 D 音量
+SetVolumeBusMixerE	设置总线调音台 E 音量
+SetVolumeBusMixerF	设置总线调音台 F 音量
+SetVolumeBusMixerG	设置总线调音台 G 音量
+SetVolumeBusMixerM	设置总线调音台 M 音量
+SetVolumeChannel1	设置通道 1 音量
+SetVolumeChannel2	设置通道 2 音量
+SetVolumeChannelMixer	设置声道混合音量
+SetVolumeChannelMixer1	设置声道混合 1 音量
+SetVolumeChannelMixer10	设置声道混合 10 音量
+SetVolumeChannelMixer11	设置声道混合 11 音量
+SetVolumeChannelMixer12	设置声道混合 12 音量
+SetVolumeChannelMixer13	设置声道混合 13 音量
+SetVolumeChannelMixer14	设置声道混合 14 音量
+SetVolumeChannelMixer15	设置声道混合 15 音量
+SetVolumeChannelMixer16	设置声道混合 16 音量
+SetVolumeChannelMixer2	设置声道混合 2 音量
+SetVolumeChannelMixer3	设置声道混合 3 音量
+SetVolumeChannelMixer4	设置声道混合 4 音量
+SetVolumeChannelMixer5	设置声道混合 5 音量
+SetVolumeChannelMixer6	设置声道混合 6 音量
+SetVolumeChannelMixer7	设置声道混合 7 音量
+SetVolumeChannelMixer8	设置声道混合 8 音量
+SetVolumeChannelMixer9	设置声道混合 9 音量
+SetVolumeFade	渐变设置音量
+SetZoom	设置缩放
+SharpenOff	关闭锐化
+SharpenOn	开启锐化
+Snapshot	快照
+SnapshotInput	输入快照
+SoloAllOff	关闭全部独奏
+SoloOff	关闭独奏
+SoloOn	开启独奏
+SoloPFL	独奏监听模式（PFL）
+SoloPFLOff	独奏恢复 AFL
+SoloPFLOn	独奏设为 PFL
+StartCountdown	启动倒计时
+StartExternal	启动外部程序
+StartMultiCorder	启动多路录制
+StartPlayList	开始播放播放列表
+StartRecording	开始录制
+StartSRTOutput	启动SRT输出
+StartStopExternal	启动/停止外部程序
+StartStopMultiCorder	开始/停止多路录制
+StartStopRecording	开始/停止录制
+StartStopSRTOutput	开始/停止 SRT 输出
+StartStopStreaming	开始/停止推流
+StartStreaming	开始推流
+Stinger1	Stinger 转场 1
+Stinger2	Stinger 转场 2
+Stinger3	Stinger 转场 3
+Stinger4	Stinger 转场 4
+Stinger5	Stinger 转场 5
+Stinger6	Stinger 转场 6
+Stinger7	Stinger 转场 7
+Stinger8	Stinger 转场 8
+StopCountdown	停止并重置倒计时
+StopExternal	停止外部程序
+StopMultiCorder	停止多路录制
+StopPlayList	停止播放播放列表
+StopRecording	停止录制
+StopSRTOutput	停止SRT输出
+StopStreaming	停止推流
+StreamingSetKey	设置推流串流密钥
+StreamingSetPassword	设置推流密码
+StreamingSetURL	设置推流地址
+StreamingSetUsername	设置推流用户名
+SuspendCountdown	暂停倒计时
+SwapLayerAnimated	交换图层（带动画）
+TitleBeginAnimation	标题开始动画
+Transition1	转场按钮 1
+Transition2	转场按钮 2
+Transition3	转场按钮 3
+Transition4	转场按钮 4
+Undo	撤销关闭输入
+VideoCallAudioSource	设置视频通话音频源
+VideoCallConnect	连接视频通话
+VideoCallReconnect	重连视频通话
+VideoCallVideoSource	设置视频通话视频源
+VideoDelayStartRecording	开始视频延迟录制
+VideoDelayStartStopRecording	开始/停止视频延迟录制
+VideoDelayStopRecording	停止视频延迟录制
+WaitForCompletion	等待完成
+WriteDurationToRecordingLog	写入录制日志时长
+ZoomJoinMeeting	加入 Zoom 会议
+ZoomMuteSelf	Zoom 自我静音
+ZoomSelectParticipantByName	按名称选择 Zoom 参会者
+ZoomUnMuteSelf	Zoom 取消自我静音
+
+## ============================================================
+## 段：补充词条　（原文来源：zh-ext-more.txt）
+## ============================================================
+Support Report	支持报告
+Please enter in a Title for your stream.	请输入推流的标题。
+Square (1:1)	正方形（1:1）
+Vertical (9:16)	竖屏（9:16）
+Undo:	撤销：
+Are you sure you want to delete the	确定要从列表中删除
+Q:	Q 值：
+Adjust Blue	调整蓝色
+from List?	吗？
+Adjust Green	调整绿色
+Adjust Red	调整红色
+Please install vMix Zoom Plugin	请安装 vMix Zoom 插件
+or higher from https://www.vmix.com/zoomplugindownload to continue.	或更高版本（https://www.vmix.com/zoomplugindownload）后继续。
+Zoom not logged in	Zoom 未登录
+Adjust Luminance/Brightness	调整亮度 / 明度
+Adjust RGB	调整 RGB
+Redo:	重做：
+to default	恢复默认
+Zoom Zak token not found	未找到 Zoom ZAK 令牌
+32 Bit Float	32 位浮点
+16 Bit PCM	16 位 PCM
+Zoom email not found	未找到 Zoom 邮箱
+Preview Pin	预览引脚
+Zoom token not found	未找到 Zoom 令牌
+Active Pin	输出引脚
+8 seconds	8 秒
+7 seconds	7 秒
+10 seconds	10 秒
+9 seconds	9 秒
+6 seconds	6 秒
+4 seconds	4 秒
+3 seconds	3 秒
+5 seconds	5 秒
+Speech Detected	检测到语音
+Auto Adjust	自动调整
+Keyframe Aligned	关键帧对齐
+Minimum Video Bit Rate	最小视频比特率
+0.5 seconds	0.5 秒
+Rejected:	已拒绝：
+2 seconds	2 秒
+can only be selected in one destination at a time.	一次只能在一个目标中选择。
+Video Bit Rates	视频比特率
+1 second	1 秒
+Keyframe Frequency	关键帧间隔
+This will enable Multi-Bitrate mode on Stream 1, do you wish to continue?	这将在推流 1 上启用多比特率模式，是否继续？
+Streaming Status	推流状态
+View Log Files	查看日志文件
+This will delete all Title Presets for this Title, do you wish to proceed?	这将删除此标题的所有标题预设，是否继续？
+Streaming Quality	推流质量
+P7 (Slowest, Highest Quality)	P7（最慢，质量最高）
+Spelling check complete. No mistakes found.	拼写检查完成。未发现错误。
+Time of day 24 hour 00-24 {0:HH:mm:ss}	24 小时制时间 00-24 {0:HH:mm:ss}
+Title Editor:	标题编辑器：
+More Options	更多选项
+Ticker Settings	滚动字幕设置
+Font Size Increase	增大字号
+Font Size Decrease	减小字号
+P1 (Fastest)	P1（最快）
+Aspect Ratio / Crop	长宽比 / 裁剪
+Source Input	源输入
+Go To Input Settings	转到输入设置
+Time of day 24 hour 0-24 {0:H:mm:ss}	24 小时制时间 0-24 {0:H:mm:ss}
+Time of day 12 hour 00-12 {0:hh:mm:ss}	12 小时制时间 00-12 {0:hh:mm:ss}
+Low Latency HQ	低延迟 HQ
+Settings shared across all streams	设置将在所有推流间共享
+Time of day 12 hour 0-12 {0:h:mm:ss}	12 小时制时间 0-12 {0:h:mm:ss}
+Date USA {0:MM/dd/yy}	日期 美式 {0:MM/dd/yy}
+Date and Time {0:dd/MM/yy H:mm:ss}	日期和时间 {0:dd/MM/yy H:mm:ss}
+Time of day 12 hour 0-12 with AM PM {0:h:mm tt}	12 小时制时间 0-12（含 AM/PM） {0:h:mm tt}
+Date International {0:dd/MM/yy}	日期 国际格式 {0:dd/MM/yy}
+Cameras / Calls / Audio Inputs	机位 / 视频连线 / 音频输入
+In Use:	使用中：
+Please select an Event to stream to	请选择要推流的活动
+Storage Path	存储路径
+Invalid Format	格式无效
+Please enter a Title for the stream	请输入推流标题
+Please enter a Description for the stream	请输入推流描述
+MB and	MB 和
+Frames (Between	帧（介于
+shortcuts?	快捷键吗？
+MB for 1080p)	MB 之间，1080p）
+0 Participants	0 位参与者
+9 Participants	9 位参与者
+Loading Zoom Setup...	正在加载 Zoom 设置…
+This will reset all settings to the Default, do you wish to proceed?	这会将所有设置恢复为默认值，是否继续？
+This will replace existing Shortcuts, are you sure?	这将替换现有快捷键，是否确定？
+X-keys / MIDI Note	X-keys / MIDI 音符
+Joystick / XBOX Controller	摇杆 / XBOX 控制器
+MIDI ControlChange	MIDI 控制变更
+Please wait, loading Events from YouTube...	请稍候，正在从 YouTube 加载活动…
+vMix Audio	vMix 音频
+Permanently remove script	永久删除脚本
+Restart vMix to apply changes?	重启 vMix 以应用更改？
+vMix Advanced Settings	vMix 高级设置
+Advanced settings should not be changed unless instructed to by vMix Support, do you wish to continue?	除非 vMix 技术支持要求，否则不应更改高级设置，是否继续？
+Transport Stream over TCP	传输流（TCP）
+Transport Stream over UDP	传输流（UDP）
+Transport Stream over TCP Pull	传输流（TCP 拉流）
+RTSP over TCP	RTSP（TCP）
+RTSP over UDP	RTSP（UDP）
+Input Categories	输入分类
+Return Feed (To Host)	回传画面（给主持人）
+Custom Categories (double-click square to change colours)	自定义分类（双击色块可更改颜色）
+Built-in Categories	内置分类
+Guest can visit www.vmixcall.com with this Password or use the link below.	嘉宾可使用此密码访问 www.vmixcall.com，或使用下方链接。
+FPS (	FPS（
+seconds @	秒 @
+VLC for vMix needs to be installed to use this feature, do you wish to visit the download page now?	使用此功能需要安装 VLC for vMix，是否现在前往下载页面？
+frames,	帧，
+Loading VideoDelay	正在加载视频延迟
+Loading Photos	正在加载照片
+Loading PowerPoint Slides	正在加载 PowerPoint 幻灯片
+Loading Image Sequence	正在加载图像序列
+Select the DVD or DVD Folder you wish to play.	选择要播放的 DVD 或 DVD 文件夹。
+Select the Video Capture Input to display.	选择要显示的视频采集输入。
+Select an Audio file such as MP3 or WAV.	选择音频文件，例如 MP3 或 WAV。
+Select an entire folder of photos to display as a SlideShow.	选择整个照片文件夹，以幻灯片形式显示。
+Please save and close any open copy of PowerPoint before selecting this option.	选择此选项前，请保存并关闭所有打开的 PowerPoint。
+List is not available in this Edition of vMix.	此版本 vMix 不提供列表功能。
+Select the Video file to open.	选择要打开的视频文件。
+This input is for single images such as JPEG, PNG and BMP files.	此输入用于单张图片，如 JPEG、PNG 和 BMP 文件。
+List supports Video, Audio and PlayList (M3U) files.	列表支持视频、音频和播放列表（M3U）文件。
+Dropped Samples	丢弃的采样
+Note To must be a valid number	结束音符必须为有效数字
+Note must be a valid number	音符必须为有效数字
+Last Error	上次错误
+URL is invalid:	URL 无效：
+Data Source? All settings will be lost.	数据源？所有设置都将丢失。
+when Stopped	停止时
+Display 00:00:00 when Stopped	停止时显示 00:00:00
+Are you sure you want to remove the	确定要移除
+This will remove all data sources that have been added, are you sure?	这将移除所有已添加的数据源，是否确定？
+Select who can view this stream	选择谁可以观看此推流
+Please specify a Description	请填写描述
+Please specify a Title	请填写标题
+Select the location to publish this stream to, for example a Page, Event or Group	选择此推流的发布位置，例如主页、活动或群组
+Start Time	开始时间
+Gain 1	增益 1
+preset?	预设吗？
+Name already matches a built-in preset.	名称已与内置预设重复。
+PlayList?	播放列表？
+Please enter in one or more IDs	请输入一个或多个 ID
+Jitter: V	抖动：V
+Not Running	未运行
+ms Latency: V	ms 延迟：V
+Enable to record a high quality WAV file of the audio alongside the main recording.	启用后可与主录制同时录制高质量 WAV 音频文件。
+Layer Designer Disabled while Input's Main position has been changed.	输入的主位置已更改，图层设计器已停用。
+White Balance	白平衡
+MB allocated	MB 已分配
+Please enter the	请输入
+(Example:	（例如：
+Invalid number	数字无效
+Select a colour to use as the key	选择要用作键控的颜色
+Auto Colour Key	自动色度键
+Value must be greater than zero	数值必须大于零
+Allocating Memory	正在分配内存
+Saved!	已保存！
+Master Mix	主混音
+Stopping MultiCorder...	正在停止多通道录制…
+Stopping Streaming...	正在停止推流…
+Stopping Recording	正在停止录制
+Enable to record a high quality WAV file of the audio alongside each recording.	启用后可与每次录制同时录制高质量 WAV 音频文件。
+Are you sure you want to clear the Recent Preset List?	确定要清除最近预设列表吗？
+Display: Colour Bars	显示：彩条
+Edit Effect Name	编辑效果名称
+of the PTZ camera you wish to connect to	您要连接的 PTZ 摄像机
+Clipboard is empty or not a valid Position	剪贴板为空或不是有效的位置
+Please stop all Recordings and Streams before closing.	关闭前请停止所有录制和推流。
+
+## ============================================================
+## 段：界面补丁 10　（原文来源：zh-ext-ui10.txt）
+## ============================================================
+# vMix 汉化补充词典 ui10（添加来源菜单 / 输入右键菜单）
+More	更多
+Solid Colour	纯色
+Create Snapshot	创建快照
+Move to	移动到
+Save Preset	保存预设
+Input Properties	输入属性
+Close Input	关闭输入
+Rename	重命名
+
+## ============================================================
+## 段：界面补丁 11　（原文来源：zh-ext-ui11.txt）
+## ============================================================
+# vMix 汉化补充词典 ui11（显示用文字，均不参与功能反查）
+Statistics	统计
+Audio Settings - Master	音频设置 - 主输出
+
+## ============================================================
+## 段：界面补丁 12　（原文来源：zh-ext-ui12.txt）
+## ============================================================
+# 残余英文补充（2026-11-09）—— 来自 missing-ui.log 的真实未命中项
+# 格式：英文<TAB>中文   只能改这一列，不要动缩进
+# 同时充当「前缀词条」：以 : 或 " - " 结尾的会用于拼接串翻译
+Loading Preset	正在加载项目预设
+Video Bandwidth	视频带宽
+Change what is displayed on Output 4	更改输出 4 上显示的内容
+Output, Preview, MultiView, Replay, Mix, Input	输出、预监、多画面、即时回放、混音、输入
+No Output	无输出
+Output Preview	输出预监
+LiveLAN	LiveLAN
+Input:	输入:
+Output:	输出:
+FPS:	帧速率:
+Click OK to add a Telestrator input.	点击确定添加 Telestrator 输入。
+Click OK to add a Zoom input.	点击确定添加 Zoom 输入。
+Gain 2	增益 2
+Filters:	筛选器：
+
+## ============================================================
+## 段：界面补丁 13　（原文来源：zh-ext-ui13.txt）
+## ============================================================
+OnAudioMeterDB6	音频表降至 -6 dB 时
+OnAudioMeterDB12	音频表降至 -12 dB 时
+OnAudioMeterDB18	音频表降至 -18 dB 时
+OnCallConnected	视频通话接通时
+OnCallDisconnected	视频通话断开时
+
+## ============================================================
+## 段：界面补丁 14　（原文来源：zh-ext-ui14.txt）
+## ============================================================
+# vMix 统计窗口（概览/SRT/编码器）表头补遗
+Connection	连接
+Resync	重同步
+Queue	队列
+Codec	编码
+FPS	帧率
+
+## ============================================================
+## 段：界面补丁 15　（原文来源：zh-ext-ui15.txt）
+## ============================================================
+# 添加来源 / 输入类型菜单叶子项（与 vMix 主界面术语保持一致）
+Blank	空白
+Colour Bars	彩条
+List	列表
+Output	输出
+Mix	混音
+Video	视频
+Audio	音频
+Image	图片
+Photos	照片
+PowerPoint	PPT 文档
+Title	动态字幕
+Zoom	Zoom
+DVD	DVD
+Camera	视频采集
+NDI / Desktop Capture	NDI / 桌面捕获
+Video Delay	视频延迟
+Audio Input	音频设备
+Colour	纯色
+Placeholder	占位
+
+## ============================================================
+## 段：界面补丁 2　（原文来源：zh-ext-ui2.txt）
+## ============================================================
+# vMix 中文界面 - 主窗口/调音台/下拉框 补丁词表
+# 格式：英文<TAB>中文    （行首 # 为注释）
+# 来源：2026-11-07 对 vMix64.exe 运行界面截图实测仍是英文的固定文字
+OUTPUTS	输出
+INPUTS	输入
+Master	主输出
+Master Audio	主音频
+Cameras	摄像机
+Calls	通话
+Video Calls	视频通话
+Audio Inputs	音频输入
+Audio Buses	音频总线
+Bus	总线
+Bus A	总线 A
+Bus B	总线 B
+Bus C	总线 C
+Bus D	总线 D
+Streaming	推流
+Replay	即时回放
+Multiview	多画面
+Preview	预览
+Preview Output	预览输出
+Output 1	输出 1
+NDI Output	NDI 输出
+SRT Output	SRT 输出
+Virtual Output	虚拟输出
+Crop/Zoom	裁剪/缩放
+Rotation	旋转
+Play List	播放列表
+
+## ============================================================
+## 段：界面补丁 3　（原文来源：zh-ext-ui3.txt）
+## ============================================================
+# vMix 汉化扩展词典（第三批）：设置页下拉项/列表项/状态词
+# 格式：英文<TAB>中文；可直接放进 %APPDATA%\vMixZh\ 免管理员生效
+Active	活动
+Alerts Manager	事件提醒管理器
+Anamorphic	变形
+AboveNormal	高于正常
+BelowNormal	低于正常
+Normal	正常
+Blend	混合
+Component	分量
+Composite	复合
+Controller	控制器
+Discard	丢弃
+LowLatency	低延迟
+Premultiplied	预乘
+Resample	重采样
+Smooth	平滑
+Straight	直接
+SVideo	S 端子
+SystemMicrophone	系统麦克风
+Titles	标题
+Widescreen	宽屏
+Tally	Tally 灯
+10 Frames (Between 40 MB and 80 MB for 1080p)	10 帧（1080p 下 40 MB 至 80 MB）
+
+## ============================================================
+## 段：界面补丁 4　（原文来源：zh-ext-ui4.txt）
+## ============================================================
+# vMix 汉化扩展词典（第四批）：工具菜单 + 添加来源里的输入类型/音轨
+SRT (Caller)	SRT（主叫）
+SRT (Listener)	SRT（监听）
+SRT (Rendezvous)	SRT（会合）
+Track 1	音轨 1
+Track 2	音轨 2
+Track 3	音轨 3
+Track 4	音轨 4
+Track 5	音轨 5
+Track 6	音轨 6
+Track 7	音轨 7
+Track 8	音轨 8
+VLC (RTMP,UDP,RTP,RTSP,TS)	VLC（RTMP、UDP、RTP、RTSP、TS）
+
+## ============================================================
+## 段：界面补丁 5　（原文来源：zh-ext-ui5.txt）
+## ============================================================
+# vMix 汉化补充词典 ui5（推流高级设置 / 通用表单字段）
+# 格式：英文<TAB>中文   UTF-8  保存后 5 秒内生效
+User Name	用户名
+Proxy	代理
+Server	服务器
+Address	地址
+Custom RTMP Server	自定义 RTMP 服务器
+Custom RTMP	自定义 RTMP
+Details	详情
+Warning	警告
+Confirm	确认
+Unauthorized	未授权
+Invalid	无效
+Stream Key	推流密钥
+Stream Name	推流名称
+API Key	API 密钥
+Token	令牌
+Channel ID	频道 ID
+Bitrate	码率
+Passthrough	直通
+Software Encoder	软件编码器
+Device	设备
+Mute	静音
+Playback	播放
+
+## ============================================================
+## 段：界面补丁 6　（原文来源：zh-ext-ui6.txt）
+## ============================================================
+# vMix 汉化补充词典 ui6（通用标签 / 数字前缀词）
+# 数字前缀词：词典里写 "Mix<TAB>混音" 即可自动覆盖 "Mix 1".."Mix 16"
+Nothing	无
+Track	音轨
+Transition	转场
+PictureInPicture	画中画
+DataSources	数据源
+Browser	浏览器
+Radius	半径
+Thickness	厚度
+
+## ============================================================
+## 段：界面补丁 7　（原文来源：zh-ext-ui7.txt）
+## ============================================================
+# vMix 汉化补充词典 ui7（快捷键/触发器表格表头与列名）
+Function	功能
+Event	事件
+Action	动作
+Shortcut	快捷键
+
+## ============================================================
+## 段：界面补丁 8　（原文来源：zh-ext-ui8.txt）
+## ============================================================
+# vMix 汉化补充词典 ui8（脚本/触发器状态列）
+State	状态
+Stopped	已停止
+Starting	正在启动
+Completed	已完成
+Paused	已暂停
+Failed	失败
+
+## ============================================================
+## 段：界面补丁 9　（原文来源：zh-ext-ui9.txt）
+## ============================================================
+# vMix 汉化补充词典 ui9（触发器 / 音频总线 / NDI 窗口）
+Trigger	触发器
+Trigger Manager	触发器管理器
+Goto Input Settings	转到输入设置
+Audio Bus	音频总线
+Bus E	总线 E
+Bus F	总线 F
+Bus G	总线 G
+Follow	跟随
+Routing	路由
+Send	发送
+Return	返回
+NDI	NDI
+NDI Input	NDI 输入
+Other NDI Output	其他 NDI 输出
+Layout	布局
+Classic	传统模式
+Custom Layout	自定义布局
+Baseline	基线
+Main	主要
+Low Latency	低延迟
+## 段：运行期拼接串（通配）　（2026-11-19 第十一轮新增）
+# 词条左值含 '*' 表示「字面段 + 任意内容」，译文用 {1}..{n} 回填捕获段（与 zh-msg.txt 同一套匹配器）。
+# 关闭输入时的确认条是运行时拼出来的（Close Input 3 Preview?），精确词条对不上，只能用通配。
+Close Input *?	关闭输入 {1}？
+Close Input *	关闭输入 {1}
+NO	否
+YES	是
+
+## ============================================================
+## 段：文本编辑器与字体对话框　（2026-11-30 第二十六轮新增）
+## frmTextEditor 工具栏的「Spelling」按钮 + 它弹出的字体对话框标签。
+## 字体名（Arial / Bold / Normal / Oblique / Italic）与字号是「值」，一律不翻。
+## ============================================================
+Spelling	拼写检查
+Font:	字体：
+Font Weight:	字重：
+Font Style:	字形：
+Line Spacing:	行距：
+Underline	下划线
+Strikethrough	删除线

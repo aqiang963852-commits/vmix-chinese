@@ -1,0 +1,47 @@
+# 原生对话框规则：英文模式 => 中文；* 为变量捕获，译文用 {1}..{n}
+# 用法：vMix 原生 MessageBox（#32770）里的 Static 正文按本表匹配；未命中一律保持英文原样。
+# 语法：每行一条「原文 => 译文」；原文含 * 表示拼接变量（每段捕获按出现顺序编号 {1}..{n}）；
+#       不含 * 的条目为精确匹配（优先于通配）。# 开头与空行忽略，文件改完 5 秒内热重载。
+# 取证：out\decrypted.txt（第六轮反编译核对，逐条注明来源方法）
+#
+# ===== 含拼接变量的条目（* = 拼接位置） =====
+Are you sure you want to delete the * PlayList? => 确定要删除播放列表“{1}”吗？
+Are you sure you want to delete the * preset? => 确定要删除预设“{1}”吗？
+Are you sure you want to remove the * Data Source? All settings will be lost. => 确定要移除数据源“{1}”吗？所有设置都将丢失。
+#
+# ===== 精确条目（整句固定，无变量） =====
+# --- 关闭 vMix / 清空最近预设（frmCloseConfirm::a、frmmain::s）---
+Are you sure you want to close vMix? => 确定要关闭 vMix 吗？
+Are you sure you want to clear the Recent Preset List? => 确定要清空最近的项目预设列表吗？
+# --- 高级设置与性能警告（frmSettings::zzzv、frmSettings::zzzze、frmMultiCorder::zf 同 frmRecordingSetup::x）---
+Advanced settings should not be changed unless instructed to by vMix Support, do you wish to continue? => 除非 vMix 技术支持要求，否则不要更改高级设置。是否继续？
+Warning, this option should only be enabled on high end systems using PCI Express capture cards, are you sure you wish to continue? => 警告：此选项只应在使用 PCI Express 采集卡的高性能系统上启用，确定要继续吗？
+Warning, this option may cause audio sync and compatibility issues on many systems, please test thoroughly to ensure it is suitable for use. Still proceed with turning on this option? => 警告：此选项在许多系统上可能导致音画同步和兼容性问题，请充分测试后再使用。仍要继续开启此选项吗？
+# --- 低延迟通话（frmInput::zzt；原文 "no no congestion" 系 vMix 自身笔误，按原样保留）---
+Enabling Low Latency will result in significant drop in call quality unless both sides of the connection are fixed high speed broadband with no no congestion between them. Are you sure you want to enable this option? => 启用低延迟会明显降低通话质量，除非通话双方均使用固定线路的高速宽带且中间没有任何网络拥塞。确定要启用此选项吗？
+# --- Facebook 直播（frmFacebookSettings::n）---
+This will end the live video on Facebook, do you wish to continue? => 这将在 Facebook 上结束直播，是否继续？
+This will delete the live video on Facebook, do you wish to continue? => 这将删除 Facebook 上的直播视频，是否继续？
+# --- Zoom（szzzzzx::zk）---
+This will disconnect all Zoom inputs, are you sure? => 这将断开所有 Zoom 输入，确定吗？
+This will end the Zoom meeting for all participants, are you sure? => 这将为所有参与者结束 Zoom 会议，确定吗？
+# --- 替换类确认（ActivatorsEditor::g、frmShortcutTemplates::i、frmDataSources::e）---
+This will replace existing Activators, are you sure? => 这将替换现有的触发器，确定吗？
+This will replace existing Shortcuts, are you sure? => 这将替换现有的快捷键，确定吗？
+This will remove all data sources that have been added, are you sure? => 这将移除所有已添加的数据源，确定吗？
+# --- 清除 / 重置 / 模式切换（ha::d、frmSettings::zs、frmTextEditor::w、frmStreaming::zg）---
+This will remove all recent presets from the list, do you wish to continue? => 这将从列表中移除所有最近的项目预设，是否继续？
+This will reset all settings to the Default, do you wish to proceed? => 这将把所有设置恢复为默认值，是否继续？
+This will delete all Title Presets for this Title, do you wish to proceed? => 这将删除此标题下的所有标题预设，是否继续？
+This will enable Multi-Bitrate mode on Stream 1, do you wish to continue? => 这将在推流 1 上启用多比特率模式，是否继续？
+# --- 输入 / 批量操作（nu::c、ph::g 同 sr::r）---
+This input will need to be stopped temporarily, do you wish to continue? => 此输入需要临时停止，是否继续？
+This action will stop the following, do you wish to continue? => 此操作将停止以下项目，是否继续？
+#
+# ===== 原文含换行的条目（左值里的 \r \n 是两个字面量字符的转义，不是真换行） =====
+# frmMultiCorder::ze：原文是两段，中间是 CRLF
+Warning, this option will display inputs not officially supported for use with MultiCorder as they may cause problems, see the documentation for more information.\r\nDo you wish to enable this option anyway? => 警告：此选项会显示官方未支持用于 MultiCorder 的输入，可能引发问题，详见文档。仍要启用此选项吗？
+# izzzzzw::v（即时回放 → 删除全部）：原句 =「This will delete all Replay Video, Audio and Events in this Session totalling 」+ 容量 +「.\r\nSettings will be kept.\r\nDo you wish to proceed?」，容量用 * 捕获
+This will delete all Replay Video, Audio and Events in this Session totalling *.\r\nSettings will be kept.\r\nDo you wish to proceed? => 这将删除本会话中的全部回放视频、音频和事件，合计 {1}。设置将保留。是否继续？
+# frmTextEditor::zm：点「拼写检查」后的提示框
+Spelling check complete. No mistakes found. => 拼写检查完成，未发现错误。
