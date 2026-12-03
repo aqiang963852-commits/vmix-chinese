@@ -912,7 +912,7 @@ internal static class SetupCore
             }
             else
             {
-                log("=== " + (install ? "安装" : "卸载") + "（" + (parts == PartPlugin ? "本体汉化插件" : parts == PartGt ? "GT 字幕设计器" : "两部分") + "） ===");
+                log("=== " + (install ? "安装" : "卸载") + "（" + (parts == PartPlugin ? "vMix 主界面汉化" : parts == PartGt ? "GT 字幕设计器" : "两部分") + "） ===");
                 log("vMix 目录：" + dir);
                 // 有 vMix / GT 设计器在跑就一律不动文件：提权前已经拦过，这里再拦一次防手动调用
                 string[] run = RunningNames();
@@ -953,17 +953,10 @@ internal static class SetupCore
 
     internal static string ReadmeText()
     {
-        string text;
-        try { text = Encoding.UTF8.GetString(Payload("payload_readme")); }
+        // 只给用户看 pack\readme.txt。插件 ABI 声明是内部技术契约（给插件与打包用），
+        // 不进使用说明窗口：用户不需要看「给打包工具的用法」这类话。
+        try { return Encoding.UTF8.GetString(Payload("payload_readme")); }
         catch { return "使用说明读取失败。"; }
-        // 插件侧的 ABI 声明随包一起走：vMix 升级后插件会不会自己停手，看这一段
-        try
-        {
-            string abi = Encoding.UTF8.GetString(Payload("payload_abi")).Replace("\r\n", "\n").Replace("\n", "\r\n");
-            text = text + "\r\n\r\n附：插件 ABI 声明（plugin-abi.txt，随插件一起走）\r\n" + abi;
-        }
-        catch { }
-        return text;
     }
 
     // vMix 本体（64/32 位）与 GT 设计器都会占用要覆盖的文件

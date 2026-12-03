@@ -4,7 +4,7 @@
 
 ## 为什么做这个
 
-vMix 自带的机翻汉化翻得不全，GT 字幕设计器的个别功能用起来也不顺手。为了让 vMix 真正好用，做了这套汉化：主界面用插件方式注入中文，GT 字幕设计器单独汉化。两半互相独立，可以只装一半。
+vMix 自带的机翻汉化翻得不全，GT 字幕设计器的个别功能用起来也不顺手。为了让 vMix 真正好用，做了这套汉化：主界面用插件方式加载中文，GT 字幕设计器单独汉化。两部分互不影响，也可以只装一部分。
 
 ## 支持版本
 
@@ -42,7 +42,7 @@ vMix 自带的机翻汉化翻得不全，GT 字幕设计器的个别功能用起
 - **非官方**汉化，与 StudioCoast Pty Ltd 无关，未获其背书；需自备正版 vMix。
 - 本仓库**不含 vMix 任何原厂二进制**。GT 的两个文件是 vMix 自带文件改的，版权属 StudioCoast，因此不分发；改为安装时由补丁工具在**你自己的机器上**就地打补丁。
 - 「vMix 插件式汉化」这一名称与图标归本项目作者，他人不得以其名义发布修改版。
-- 汉化制作：**deepseek**（AI 助手，代码与词表）、**A Qiang**（需求、测试、发布）；人类反馈：阿强。
+- 汉化制作：**deepseek**、**A Qiang**。
 
 ## 给开发者
 
@@ -52,7 +52,7 @@ vMix 自带的机翻汉化翻得不全，GT 字幕设计器的个别功能用起
 | 路径 | 内容 |
 |---|---|
 | `src/` | 安装器源码（C#，.NET Framework 4.0，`csc` 直接编译） |
-| `pack/vmix/` | 载荷：数据源插件 `ZhUiDataSource.dll`、词表 `languages/*.txt`、登记工具 `vmixzh-conf.exe` |
+| `pack/vmix/` | 数据源插件 `ZhUiDataSource.dll`、中文词表 `languages/*.txt`、登记工具 `vmixzh-conf.exe`；`plugin-abi.txt` 是插件的兼容范围与兜底说明 |
 | `pack/gtpatch/GTZhPatch.exe` | GT 就地打补丁工具，源码在本仓 [gt/](gt/)（GPL-3.0；Python + Mono.Cecil，只改 `ldstr` 字符串，不动控制流）。源码就在 `gt/`，要改就改这里 |
 | `gt/` | GT 补丁工具源码（Python + Mono.Cecil）：`gt/tools/` 构建脚本与补丁器、`gt/docs/` 接口与开发说明、`gt/tools/test_*.py` / `test_*.ps1` 自检。clone 后需自备 GT 原厂文件才能构建 |
 | `pack/readme.txt` | 程序里「使用说明」按钮的正文 |

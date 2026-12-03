@@ -27,7 +27,6 @@ $map = @(
     @('vmix\languages\zh-msg.txt',           'p-msg.txt',    'payload_zhmsg'),
     @('vmix\languages\zh.txt',               'p-zh.txt',     'payload_zhtxt'),
     @('vmix\bin\vmixzh-conf.exe',            'p-conf.exe',   'payload_conf'),
-    @('vmix\plugin-abi.txt',                 'p-abi.txt',    'payload_abi'),
     @('readme.txt',                          'p-readme.txt', 'payload_readme'),
     @('gt\GT\GTDesigner.exe',                'p-gtexe.bin',  'payload_gtexe'),
     @('gt\GT\GraphicsUI.dll',                'p-gtui.dll',   'payload_gtui'),

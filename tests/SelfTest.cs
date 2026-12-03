@@ -467,7 +467,7 @@ internal static class SelfTest
             Check(Directory.Exists(u) && said, "卸载本体插件：共用目录非空就保留，并在日志里说明");
             Check(File.Exists(anchor), "卸载本体插件：原版锚点 zh.txt.orig-* 没被当备份清掉");
             Check(SetupCore.NewestZhBackup(sdir) == anchor, "还原官方版优先用 .orig- 锚点，而不是会滚动的 .bak-*");
-            Check(SetupCore.ReadmeText().Contains("插件 ABI 声明"), "使用说明里带着插件 ABI 声明");
+            Check(!SetupCore.ReadmeText().Contains("ABI"), "使用说明里没有 ABI 这类内部技术声明");
             Directory.Delete(sdir, true);
 
             // 锚点：第一次装就留一份机器原版，反复装也不会被 3 份上限挤掉
@@ -564,11 +564,13 @@ internal static class SelfTest
             }
 
             string rd = SetupCore.ReadmeText();
-            // 这里量的是我们合并后的使用说明（pack\readme.txt），不是本体侧那份 4023 字节的 readme
             int rdB = Encoding.UTF8.GetByteCount(rd);   // 中文一个字 3 字节，比字符数才有意义
-            Check(rdB > 800 && rd.IndexOf("插件 ABI 声明", StringComparison.Ordinal) >= 0
-                  && rd.IndexOf("vMix 28", StringComparison.Ordinal) >= 0,
-                  "我们合并后的使用说明在包里（写明只支持 vMix 28），末端附了 ABI 声明");
+            // 面向用户的使用说明：不许出现内部话术（打包/ABI/侧/契约/清单/词表管理之类）
+            string[] jargon = { "打包", "ABI", "契约", "本体侧", "清单", "补丁工具", "plugin-abi" };
+            string dirty = "";
+            foreach (string w in jargon) if (rd.IndexOf(w, StringComparison.Ordinal) >= 0) dirty = dirty + w + " ";
+            Check(rdB > 800 && rd.IndexOf("vMix 28", StringComparison.Ordinal) >= 0 && dirty.Length == 0,
+                  "使用说明在包里、写明只支持 vMix 28、且不含内部话术" + (dirty.Length == 0 ? "" : "（发现：" + dirty + "）"));
 
             string[] anchors = Directory.GetFiles(Path.Combine(cdir, "languages"), "zh.txt.orig-*");
             Check(anchors.Length == 1, "装完留下了机器原版锚点 zh.txt.orig-*");

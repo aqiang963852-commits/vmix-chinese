@@ -95,7 +95,7 @@ internal sealed class MainForm : Form
         _backup = backup;
         _fromUac = fromUac;
         _launcherUser = launcherUser;
-        Text = "vMix 插件式汉化 V2026-12-02.3 · deepseek / A Qiang";
+        Text = "vMix 插件式汉化 V2026-12-03.1 · deepseek / A Qiang";
         StartPosition = FormStartPosition.CenterScreen;
         MaximizeBox = false;
         Font = new Font("Microsoft YaHei UI", 10f);
@@ -120,7 +120,7 @@ internal sealed class MainForm : Form
 
         // 名字里带不下的「怎么汉化的」，一行讲清：本体是插件、GT 是换文件
         Label way = new Label();
-        way.Text = "仅支持 vMix 28.x　本体：插件方式不改 vMix　GT：换两个文件";
+        way.Text = "仅支持 vMix 28.x　主界面用插件加载中文　GT 字幕设计器换文件";
         way.ForeColor = Color.FromArgb(110, 110, 110);
         way.SetBounds(pad, y, w, lh + 6);
         Controls.Add(way);
@@ -147,7 +147,7 @@ internal sealed class MainForm : Form
         int labelW = w - (btnW * 2 + gap);
 
         // 第一组：本体汉化插件
-        Label pluginLabel = RowLabel("本体汉化插件（vMix 主界面）", pad, y, labelW, lh);
+        Label pluginLabel = RowLabel("vMix 主界面汉化（插件方式）", pad, y, labelW, lh);
         Controls.Add(pluginLabel);
         _btnPluginOn.Text = "安装";
         _btnPluginOn.Font = new Font("Microsoft YaHei UI", 10f, FontStyle.Bold);
@@ -198,7 +198,7 @@ internal sealed class MainForm : Form
         y += btnH + 12;
 
         Label tip = new Label();
-        tip.Text = "安装 / 卸载都要管理员权限（弹一次 UAC）；两半各自独立，只想装一半也点各自的按钮。\r\n被覆盖的词表会自动备份成 .bak-时间日期，卸载时也不会丢你改过的词。";
+        tip.Text = "安装 / 卸载都要管理员权限（弹一次 UAC）；两部分互不影响，只想装一个也点各自的按钮。\r\n被覆盖的词表会自动备份成 .bak-时间日期，卸载时也不会丢你改过的词。";
         tip.SetBounds(pad, y, w, lh * 2 + 6);
         tip.ForeColor = Color.FromArgb(70, 70, 70);
         Controls.Add(tip);
@@ -386,7 +386,7 @@ internal sealed class MainForm : Form
                 pluginText = "已安装";
             }
         }
-        _stateLabel.Text = "本体汉化：" + pluginText + "　　GT 字幕：" + gtText;
+        _stateLabel.Text = "主界面：" + pluginText + "　　GT 字幕：" + gtText;
         _stateLabel.ForeColor = regBad ? Color.Firebrick
             : (on && (!gtHere || gtOn)) ? Color.SeaGreen : Color.DarkOrange;
 
@@ -551,8 +551,8 @@ internal sealed class MainForm : Form
         }
         else if (parts == SetupCore.PartPlugin)
         {
-            ask = "卸载本体汉化插件：删掉插件与中文词表，保留 languages\\zh.txt 与备份。继续？";
-            cap = "卸载本体汉化插件";
+            ask = "卸载 vMix 主界面汉化：删掉插件与中文词表，保留 languages\\zh.txt 与备份。继续？";
+            cap = "卸载 vMix 主界面汉化";
         }
         else if (parts == SetupCore.PartGt)
         {
