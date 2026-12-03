@@ -463,7 +463,7 @@ internal static class SelfTest
             Check(File.Exists(gtExe) && File.Exists(gtMark) && File.Exists(Path.Combine(gtTmp, "keep.txt")),
                   "卸载本体插件：GTZhPatch.exe / gt-installed.txt / patch-tmp 原样还在");
             bool said = false;
-            foreach (string s in slog) if (s.IndexOf("保留目录", StringComparison.Ordinal) >= 0) said = true;
+            foreach (string s in slog) if (s.IndexOf(u, StringComparison.Ordinal) >= 0 && s.IndexOf("没删", StringComparison.Ordinal) >= 0) said = true;
             Check(Directory.Exists(u) && said, "卸载本体插件：共用目录非空就保留，并在日志里说明");
             Check(File.Exists(anchor), "卸载本体插件：原版锚点 zh.txt.orig-* 没被当备份清掉");
             Check(SetupCore.NewestZhBackup(sdir) == anchor, "还原官方版优先用 .orig- 锚点，而不是会滚动的 .bak-*");
@@ -580,6 +580,13 @@ internal static class SelfTest
             // 一个只剩锚点的目录：卸载后不该被当成「vMix 卸载了、插件文件还在」
             string odir = Path.Combine(baseDir, "_test\\fakevmix-anchor");
             if (Directory.Exists(odir)) Directory.Delete(odir, true);
+
+            // 补丁工具的原始日志带 %TEMP% 路径与「提权账户」说法：转进本程序日志时要换成用户能看懂的话
+            string g1 = SetupCore.FriendlyGtLine("提示：临时目录没删干净（%TEMP%\\gtzh-hhmk8qbs）。它可能属于提权运行时用的管理员账户，请用管理员权限删除，或直接用安装器（安装器会在提权进程里收尾）。");
+            Check(g1.IndexOf("管理员账户") < 0 && g1.IndexOf("临时文件") >= 0, "补丁工具的临时目录提示换成了用户能看懂的话");
+            string g2 = SetupCore.FriendlyGtLine("提示：有 2 个旧的临时目录删不掉（权限不足），可用管理员身份删除：%TEMP%\\gtzh-a");
+            Check(g2.IndexOf("旧的临时目录删不掉") < 0 && g2.IndexOf("管理员身份删掉") >= 0, "旧临时目录的提示也换过话");
+            Check(SetupCore.FriendlyGtLine("##STATE patched") == "##STATE patched", "不认识的日志行原样透传（##STATE 还要用）");
             Put(odir, "vMix64.exe", Bytes("MZ"));
             Put(odir, "languages\\zh.txt.orig-20261201-000000", Bytes("machine-official"));
             Check(SetupCore.CountLeftovers(odir) == 0,

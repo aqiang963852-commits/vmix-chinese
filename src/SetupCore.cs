@@ -281,7 +281,7 @@ internal static class SetupCore
             }
             else if (Directory.Exists(userDir))
             {
-                Log("保留目录 " + userDir + "（里面还有不是本插件放进去的文件）");
+                Log("这个目录没删：" + userDir + "。里面除了本工具放的中文词表，还有别的东西（可能是你自己放的），怕误删你的文件，整个目录留着。确认没用可以自己删。");
             }
         }
         catch { }
@@ -610,6 +610,20 @@ internal static class SetupCore
         return alt;
     }
 
+    /// <summary>补丁工具的日志是写给命令行用户的：临时目录没删干净、提权账户那两条带 %TEMP% 路径与内部说法，
+    /// 转进本程序日志时换成用户能看懂的话；其它行（含 ##STATE）原样透传。</summary>
+    internal static string FriendlyGtLine(string line)
+    {
+        if (line.StartsWith("提示：临时目录没删干净", StringComparison.Ordinal))
+            return "提示：补丁工具的临时文件没能自己删掉（不影响汉化），本程序正在替你清理。";
+        if (line.StartsWith("提示：有", StringComparison.Ordinal) && line.IndexOf("旧的临时目录删不掉", StringComparison.Ordinal) > 0)
+        {
+            int i = line.LastIndexOf('：');
+            return "提示：以前留下的临时文件没删掉（权限不足，不影响使用）。想清理可以用管理员身份删掉"
+                + (i >= 0 ? " " + line.Substring(i + 1).Trim() : "。");
+        }
+        return line;
+    }
     /// <summary>调补丁工具（--check / --apply），返回退出码；它写的日志行转进本工具日志。</summary>
     private static int RunGtPatch(string verb, string gtDir, Action<string> log)
     {
@@ -658,7 +672,7 @@ internal static class SetupCore
         {
             if (File.Exists(logFile))
                 foreach (string line in File.ReadAllLines(logFile, Encoding.UTF8))
-                    if (line.Trim().Length > 0) log("  " + line.Trim());
+                    if (line.Trim().Length > 0) log("  " + FriendlyGtLine(line.Trim()));
         }
         catch { }
 
@@ -678,7 +692,7 @@ internal static class SetupCore
             foreach (string d in Directory.GetDirectories(tmpDir))
             {
                 try { Directory.Delete(d, true); }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     // 权限或占用：把 ACL 重置回继承，再删一次
                     try
@@ -691,7 +705,7 @@ internal static class SetupCore
                     }
                     catch
                     {
-                        log("  提示：临时目录没删干净，可用管理员身份删除 " + d + "（" + ex.GetType().Name + "）");
+                        log("  提示：有几个临时文件没删掉（权限不够，不影响使用）。想清理可以用管理员身份删掉 " + d);
                     }
                 }
             }

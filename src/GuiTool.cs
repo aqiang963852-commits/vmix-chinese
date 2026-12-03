@@ -95,7 +95,7 @@ internal sealed class MainForm : Form
         _backup = backup;
         _fromUac = fromUac;
         _launcherUser = launcherUser;
-        Text = "vMix 插件式汉化 V2026-12-03.1 · deepseek / A Qiang";
+        Text = "vMix 插件式汉化 V2026-12-03.2 · deepseek / A Qiang";
         StartPosition = FormStartPosition.CenterScreen;
         MaximizeBox = false;
         Font = new Font("Microsoft YaHei UI", 10f);
