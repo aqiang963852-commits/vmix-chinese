@@ -13,10 +13,11 @@ vMix 自带的机翻汉化翻得不全，GT 字幕设计器的个别功能用起
 | ✅ vMix **28.x** | 实测 vMix Pro 28.0.0.42 x64 |
 | ❌ vMix 29 及以上 | 插件会读版本，主版本不是 28 就整轮不动界面，并写日志说明原因 |
 | GT 汉化 | 只认 GT 6.0.0.3 的两个文件，对不上一个字节都不写 |
+| 系统 | Windows 10 / 11 64 位（vMix 28 本身的要求），不需要装 .NET 或运行库 |
 
 ## 下载与安装
 
-1. 到 [Releases](https://github.com/aqiang963852-commits/vmix-chinese/releases/latest) 下载 `vMix-Chinese-V2026-12-02.3.exe`
+1. 到 [Releases](https://github.com/aqiang963852-commits/vmix-chinese/releases/latest) 下载 `vMix-Chinese-V<版本>.exe`（取最新那一版即可）
 2. **先停播、停止录制，退出 vMix 和 GT 字幕设计器**（必须你自己关：工具不会替你关，正在直播时关掉就是断流）
 3. 双击 exe → 点要装的那一行「安装」→ UAC 点「是」→ 重启 vMix
 
@@ -26,10 +27,25 @@ vMix 自带的机翻汉化翻得不全，GT 字幕设计器的个别功能用起
 
 同一个 exe → 点「卸载」：GT 换回 `.bak` 英文原版，插件和词表删掉，重启 vMix 就是英文。卸载即复原，不留尾巴。
 
+## 命令行（多台机器批量装）
+
+同一个 exe，加参数就不开窗口、直接干活（需要管理员权限，UAC 会弹一次）：
+
+| 命令 | 作用 |
+|---|---|
+| `install` / `uninstall` | 两半一起装 / 一起卸 |
+| `install-plugin` / `uninstall-plugin` | 只动 vMix 本体那半 |
+| `install-gt` / `uninstall-gt` | 只动 GT 字幕设计器那半 |
+| `--dir "<vMix 目录>"` | 指定 vMix 位置（装在非默认盘时用） |
+
+例：`vMix-Chinese-V<版本>.exe install --dir "D:\vMix"`
+
+装之前照样要自己先退出 vMix 和 GT 设计器；工具不会替你关。
+
 ## 常见问题
 
 - **提示「Windows 已保护你的电脑」**：右键 exe → 属性 → 勾「解除锁定」→ 确定
-- **找不到 vMix**：`vMix插件式汉化.exe --dir "D:\...\vMix"`
+- **找不到 vMix**：`vMix-Chinese-V<版本>.exe --dir "D:\...\vMix"`（把本程序放进 vMix 目录里跑也行）
 - **极少数下拉框还是英文**：那些选项值要留给 vMix 用，翻了会写坏配置；鼠标停上去有中文提示
 - **GT 那一行是灰的**：你的 vMix 没有 `GT\` 目录（v20 以前），跳过它，本体照样能装
 - **装完没变化**：重启 vMix；还不行就看 `%LOCALAPPDATA%\vMixZh\logs\` 下的日志
