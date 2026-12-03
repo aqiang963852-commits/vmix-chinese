@@ -1,0 +1,235 @@
+﻿英文原文	中文
+\r\nSource: 	\r\n来源：
+ FPS	 帧/秒
+0 FPS	0 帧/秒
+Add New Layer	新建图层
+Add Stop	添加色标
+Advanced	高级
+Align	对齐
+Align Bottom	底部对齐
+Align Center	居中对齐
+Align Left	左对齐
+Align Lock	锁定对齐
+Align Middle	垂直居中
+Align Right	右对齐
+Align Top	顶部对齐
+Alpha	透明度
+Anchor	锚点
+Angle	角度
+Animation	动画
+AnimationCopyTo	复制动画到
+AnimationDirection	动画方向
+AnimationOptions	动画选项
+Animations	动画
+Apply	应用
+Apply Style	应用样式
+Arrange	排列
+Axis	轴向
+Basic	基础样式
+Bottom	底部
+Bottom Left Sharp	左下直角
+Bottom Left Smooth	左下圆角
+Bottom Right Sharp	右下直角
+Bottom Right Smooth	右下圆角
+Bottom Sharp	底边直角
+Bottom Smooth	底边圆角
+Bounding	包围
+Bounding.Padding	包围留白
+Bring Forward	上移一层
+Bring To Front	置于顶层
+BringForward	上移一层
+BringToFront	置于顶层
+Browse	浏览
+Brush Color	画笔颜色
+Brush Type	画笔类型
+Button	按钮
+Cancel	取消
+ChangeOrder	调整顺序
+Clipboard	剪贴板
+Clock	时钟
+Color	颜色
+Color Alpha	颜色透明度
+Compositing Mode	混合模式
+CompositingMode	混合模式
+Configure automatic Text Box resizing	配置文本框自动缩放
+Copy	复制
+Copy To	复制到
+Corner Style	拐角样式
+Corners	拐角
+Create Group Layer	创建组合图层
+CreateGroup	创建组合
+Crop	裁剪
+CropReset	重置裁剪
+Crops/masks all pixels that fall outside of the object selected in this menu	裁掉超出所选对象范围的所有像素
+Cut	剪切
+Dash	虚线
+Dash Dot	点划线
+Dash Dot Dot	双点划线
+Data	数据
+Delay	延时
+Delete Layer	删除图层
+Delete layer 	删除图层 
+Delete Selected Layer	删除所选图层
+Depth	深度
+Dimensions	尺寸
+Direction	方向
+Disable Events	停用事件
+Dock	停靠
+Document must have at least 1 Layer	文档至少需要一个图层
+Dot	点线
+Duration	时长
+Edit Fill	编辑填充
+Edit Fill Brush	编辑填充画笔
+Edit Stroke	编辑描边
+Edit Stroke/Outline Brush	编辑描边画笔
+Effects	效果
+Ellipse	椭圆
+Enable/disable Word Wrapping	开关自动换行
+Export PNG	导出 PNG
+File	文件
+Fill	填充
+Fit To Window	适应窗口
+Flip	翻转
+Font	字体
+Font Size	字号
+FontWeight	字重
+Format	格式
+Format text as all Uppercase	全部转为大写
+Full	完整
+Gallery	图库
+Geometry	几何
+Geometry.Type	几何类型
+Glow Large	大光晕
+Glow Medium	中光晕
+Glow Small	小光晕
+Gradient	渐变
+Gradient Editor	渐变编辑器
+Group	分组
+GT Designer	GT 设计器
+GT Documents (*.gtxml;*.gtzip)|*.gtxml;*.gtzip|GT Zip (*.gtzip)|*.gtzip|GT XML (*.gtxml)|*.gtxml	GT 文档 (*.gtxml;*.gtzip)|*.gtxml;*.gtzip|GT 压缩包 (*.gtzip)|*.gtzip|GT XML 文档 (*.gtxml)|*.gtxml
+Half	一半
+Height	高度
+Help	帮助
+Hidden	隐藏
+Home	主页
+Horizontal	水平
+Image	图像
+Image SizeMode	图像尺寸模式
+Import PSD	导入 PSD
+In/Out	入点/出点
+Italic	斜体
+Left	左
+License not found, check that vMix is installed and registered correctly and try again.	未找到许可证请确认vMix已激活后重试
+Line Spacing	行距
+Line Spacing %	行距 %
+Link the x, y, width and height values of this object to another object automatically.	自动把位置尺寸链接到另一对象
+Location	位置
+Log	日志
+Mask	蒙版
+Menu	菜单
+More Colors...	更多颜色…
+NameChange	重命名
+New	新建
+New Document	新建文档
+Object	对象
+OK	确定
+Opacity	不透明度
+Open	打开
+Options	选项
+Paste	粘贴
+Pause	暂停
+Photoshop Document *.psd|*.psd	Photoshop 文档 *.psd|*.psd
+Picture	图片
+Picture Change	更换图片
+Plane	平面
+Play	播放
+Play TransitionIn	播放转入
+Play TransitionIn/Out	播放转入转出
+Play/Pause all animations	播放暂停全部动画
+Please wait...	请稍候…
+PNG Files (*.png)|*.png	PNG 图像 (*.png)|*.png
+Position	坐标
+QRCode	二维码
+Radius	半径
+RadiusReset	重置圆角
+Recent	最近
+Rectangle	矩形
+Redo	重做
+Reflection	倒影
+Remove Stop	删除色标
+Resize	调整大小
+Reverse	反向
+Right	右
+RightTriangle	直角三角形
+Rotate	旋转
+Safe Areas	安全框
+Save	保存
+Save As	另存为
+Scale X	X 缩放
+Scale Y	Y 缩放
+SelectAnimation	选择动画
+Send Backward	下移一层
+Send To Back	置于底层
+SendBackward	下移一层
+SendToBack	置于底层
+Set Text Line Height	设置行高
+Shadow	阴影
+Show Visible Toggle	显示隐藏开关
+Size Mode	尺寸模式
+SizeMode	尺寸模式
+Skew	倾斜
+SkewReset	重置倾斜
+Small	小
+Solid	实线
+Speed	速度
+Stop	停止
+Storyboard	分镜
+Storyboard Playback	分镜播放
+Stroke	描边
+Stroke Style	描边样式
+Stroke Thickness	描边粗细
+Style	样式
+Styles	样式
+Text	文本
+Text AutoSize	文本自动缩放
+Text Effects	文本效果
+Text HAlign	文本水平对齐
+Text Input	文本输入
+Text RTL	文本从右到左
+Text Uppercase	文本大写
+Text VAlign	文本垂直对齐
+Text WordWrap	文本自动换行
+Text3D	3D 文本
+TextBlock	文本框
+Texture Flip	纹理翻转
+Theme	主题
+Thickness	粗细
+Ticker	滚动字幕
+Ticker Direction	滚动方向
+Ticker Speed	滚动速度
+Ticker Type	滚动类型
+Timing	时间
+Toggle Right To Left Text	切换左右方向
+Top	顶部
+Top Sharp	顶边直角
+Top Smooth	顶边圆角
+Transform.Rotate	旋转
+Transitions	转场
+Transparent	透明
+Triangle	任意三角形
+Type	类型
+Undo	撤销
+Untitled	未命名
+Vertical	垂直
+View a list of all Animations in this Document.	查看本文档全部动画列表
+View All Animations	查看全部动画
+Waiting	等待中
+Want to save changes to 	是否保存更改：
+Width	宽度
+Wrap	换行
+Wrap X	X 换行
+Wrap Y	Y 换行
+Wraps selected objects into a new Layer	把所选对象包进新图层
+X	X 轴
+Y	Y 轴
+Z	Z 轴

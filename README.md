@@ -52,7 +52,8 @@ vMix 自带的机翻汉化翻得不全，GT 字幕设计器的个别功能用起
 |---|---|
 | `src/` | 安装器源码（C#，.NET Framework 4.0，`csc` 直接编译） |
 | `pack/vmix/` | 载荷：数据源插件 `ZhUiDataSource.dll`、词表 `languages/*.txt`、登记工具 `vmixzh-conf.exe` |
-| `pack/gtpatch/GTZhPatch.exe` | GT 就地打补丁工具，由配套仓库 [gt-designer-zh](https://github.com/aqiang963852-commits/gt-designer-zh) 打包（同样 GPL-3.0；Python + Mono.Cecil，只改 `ldstr` 字符串，不动控制流） |
+| `pack/gtpatch/GTZhPatch.exe` | GT 就地打补丁工具，源码在本仓 [gt/](gt/)（GPL-3.0；Python + Mono.Cecil，只改 `ldstr` 字符串，不动控制流）。`gt/` 是唯一权威源，原独立仓库 gt-designer-zh 已存档只读 |
+| `gt/` | GT 补丁工具源码（Python + Mono.Cecil）：`gt/tools/` 构建脚本与补丁器、`gt/docs/` 接口与开发说明、`gt/tests/` 自检。clone 后需自备 GT 原厂文件才能构建 |
 | `pack/readme.txt` | 程序里「使用说明」按钮的正文 |
 | `tests/` | 回归自检（假 vMix 目录跑安装/卸载/边界场景） |
 | `build.ps1` | 一条命令出 exe + selftest |

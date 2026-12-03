@@ -1,0 +1,14 @@
+GT/*.exe
+GT/*.exe.orig
+GT/*.dll.orig
+GT/*.dll
+GT/*.bak*
+GT/ilprev-*
+*.log
+__pycache__/
+tools/lib/*.nupkg
+.venv/
+dist/
+_scratch/
+tools/__pycache__/
+GT/*.zhprev
