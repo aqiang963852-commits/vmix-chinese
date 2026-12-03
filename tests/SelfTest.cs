@@ -83,6 +83,11 @@ internal static class SelfTest
             if (Directory.Exists(appData)) Directory.Delete(appData, true);
             Directory.CreateDirectory(appData);
             SetupCore._testUserDir = appData;
+            // 插件日志目录同样重定向，否则卸载会去删真机 %LOCALAPPDATA%\vMixZh\logs
+            string localData = Path.Combine(baseDir, "_test\\localappdata\\vMixZh");
+            if (Directory.Exists(localData)) Directory.Delete(localData, true);
+            Directory.CreateDirectory(localData);
+            SetupCore._testLocalDir = localData;
         }
         catch (Exception ex) { Console.WriteLine("! 自检目录建不出来：" + ex.Message); }
 
@@ -457,18 +462,127 @@ internal static class SelfTest
             string anchor = Path.Combine(sdir, "languages\\zh.txt.orig-20261201-101500");
             File.WriteAllBytes(anchor, Bytes("machine-official-zh"));
 
+            // 用户自己放的文件 + 旧版本 / 开发期留下的残留
+            string mineTxt = Path.Combine(u, "我的笔记.txt");
+            string legacy = Path.Combine(u, "gtp-verify.exe");
+            string flag = Path.Combine(u, "trace.flag");
+            string oldFlag = Path.Combine(u, "menu-zh.flag");   // 更早版本的开关名
+            string legacyBak = Path.Combine(u, "zh-ext.txt.bak-20250101-000000");
+            File.WriteAllText(mineTxt, "user");
+            File.WriteAllBytes(legacy, Bytes("old-verify"));
+            File.WriteAllText(flag, "");
+            File.WriteAllText(oldFlag, "");
+            File.WriteAllText(legacyBak, "old-dict");
+
             SetupCore.Install(sdir, sl, false, SetupCore.PartPlugin);
             SetupCore.Uninstall(sdir, sl, SetupCore.PartPlugin);
 
             Check(File.Exists(gtExe) && File.Exists(gtMark) && File.Exists(Path.Combine(gtTmp, "keep.txt")),
-                  "卸载本体插件：GTZhPatch.exe / gt-installed.txt / patch-tmp 原样还在");
+                  "卸载本体插件：GTZhPatch.exe / gt-installed.txt / patch-tmp 原样还在（GT 那部分还在用）");
+            Check(!File.Exists(legacy) && !File.Exists(flag) && !File.Exists(oldFlag) && !File.Exists(legacyBak),
+                  "卸载本体插件：旧版本留下的 gtp-verify.exe / trace.flag / menu-zh.flag / 旧词表备份一起清掉");
             bool said = false;
-            foreach (string s in slog) if (s.IndexOf(u, StringComparison.Ordinal) >= 0 && s.IndexOf("没删", StringComparison.Ordinal) >= 0) said = true;
-            Check(Directory.Exists(u) && said, "卸载本体插件：共用目录非空就保留，并在日志里说明");
+            foreach (string s in slog) if (s.IndexOf("我的笔记.txt", StringComparison.Ordinal) >= 0) said = true;
+            Check(File.Exists(mineTxt) && Directory.Exists(u) && said,
+                  "卸载本体插件：用户自己的文件保留，并在日志里点名说明");
             Check(File.Exists(anchor), "卸载本体插件：原版锚点 zh.txt.orig-* 没被当备份清掉");
             Check(SetupCore.NewestZhBackup(sdir) == anchor, "还原官方版优先用 .orig- 锚点，而不是会滚动的 .bak-*");
             Check(!SetupCore.ReadmeText().Contains("ABI"), "使用说明里没有 ABI 这类内部技术声明");
+
+            // 全部卸载：插件日志目录清掉、vMix 设置备份留着、GT 自己的文件也清掉，用户文件还是不动
+            {
+                string logs = Path.Combine(SetupCore.LocalDir(), "logs");
+                string conf = Path.Combine(SetupCore.LocalDir(), "conf-backup");
+                Directory.CreateDirectory(logs);
+                Directory.CreateDirectory(conf);
+                File.WriteAllText(Path.Combine(logs, "heartbeat.log"), "x");
+                File.WriteAllText(Path.Combine(logs, "msg-rules.log.1"), "x");
+                File.WriteAllText(Path.Combine(logs, "last-error.txt"), "x");
+                string confBak = Path.Combine(conf, "user.config.20261203-232649.bak");
+                File.WriteAllText(confBak, "x");
+
+                string fdir = Path.Combine(baseDir, "_test\\fakevmix-all");
+                if (Directory.Exists(fdir)) Directory.Delete(fdir, true);
+                Put(fdir, "vMix64.exe", Bytes("MZ"));
+                Put(fdir, "DataSourceAPI.dll", Bytes("api"));
+                Put(fdir, "languages\\zh.txt", Bytes("machine-official-zh"));
+                string gttmp = Path.Combine(Path.GetTempPath(), "gtzh-selftest-" + Guid.NewGuid().ToString("N").Substring(0, 6));
+                Directory.CreateDirectory(gttmp);
+                File.WriteAllText(Path.Combine(gttmp, "x"), "x");
+                SetupCore.Install(fdir, sl, false, SetupCore.PartAll);
+                SetupCore.Uninstall(fdir, sl, SetupCore.PartAll);
+                Check(!Directory.Exists(gttmp), "全部卸载：补丁工具在 %TEMP% 留的 gtzh-* 临时目录也清掉");
+
+                Check(!Directory.Exists(logs), "全部卸载：插件日志目录清掉");
+                Check(File.Exists(confBak), "全部卸载：vMix 设置备份 conf-backup 留着");
+                Check(!File.Exists(gtExe) && !File.Exists(gtMark), "全部卸载：GTZhPatch.exe / gt-installed.txt 也清掉");
+                Check(File.Exists(mineTxt), "全部卸载：用户自己的文件还是没动");
+                File.Delete(mineTxt);
+                Directory.Delete(fdir, true);
+            }
             Directory.Delete(sdir, true);
+
+            // ---- 旧版本（开发期的替换脚本 / 更早的补丁工具）在 GT 目录留的副本：卸载要一并清掉 ----
+            {
+                string ldir = Path.Combine(baseDir, "_test\\fakevmix-legacy-gt");
+                if (Directory.Exists(ldir)) Directory.Delete(ldir, true);
+                byte[] oldEn = Bytes("ENGLISH-ORIGINAL-GTDesigner.exe");
+                byte[] oldUi = Bytes("ENGLISH-ORIGINAL-GraphicsUI.dll");
+                Put(ldir, "vMix64.exe", Bytes("MZ"));
+                Put(ldir, "DataSourceAPI.dll", Bytes("api"));
+                Put(ldir, "languages\\zh.txt", Bytes("old-zh"));
+                Put(ldir, "GT\\GTDesigner.exe", oldEn);
+                Put(ldir, "GT\\GraphicsUI.dll", oldUi);
+                List<string> glog = new List<string>();
+                Action<string> gl = delegate(string s) { glog.Add(s); };
+                SetupCore.SetGtSource(gtsrc);                                   // 用自备文件装，不碰真补丁工具
+                SetupCore.Install(ldir, gl, false, SetupCore.PartGt);
+                // 再堆上旧版本 / 开发期脚本会留下的东西
+                Put(ldir, "GT\\GTDesigner.exe.orig", oldEn);
+                Put(ldir, "GT\\GraphicsUI.dll.orig", oldUi);
+                Put(ldir, "GT\\GTDesigner.exe.ilprev-0101-010101", oldEn);
+                Put(ldir, "GT\\GTDesigner.exe.bak-20251101-010101", oldEn);
+                Put(ldir, "GT\\GTDesigner.exe.zhprev", oldEn);
+
+                SetupCore.Uninstall(ldir, gl, SetupCore.PartGt);
+                SetupCore.SetGtSource(null);
+
+                Check(IsSame(Path.Combine(ldir, "GT\\GTDesigner.exe"), oldEn),
+                      "旧版残留：卸载后 GTDesigner.exe 回到英文原版");
+                Check(Directory.GetFiles(Path.Combine(ldir, "GT"), "*.bak*").Length == 0
+                      && Directory.GetFiles(Path.Combine(ldir, "GT"), "*.orig").Length == 0
+                      && Directory.GetFiles(Path.Combine(ldir, "GT"), "*.ilprev-*").Length == 0
+                      && Directory.GetFiles(Path.Combine(ldir, "GT"), "*.zhprev").Length == 0,
+                      "旧版残留：.bak / .bak-* / .orig / .zhprev / .ilprev-* 全清掉，不留副本");
+                Check(Directory.GetFiles(Path.Combine(ldir, "GT")).Length == 2,
+                      "旧版残留：GT 目录只剩两个程序文件（备份副本都清了）");
+                Directory.Delete(ldir, true);
+            }
+
+            // ---- 装 → 卸 → 再装：.bak 已经是同一份英文原版，不该再堆一份 .bak-时间戳 ----
+            {
+                string bkdir = Path.Combine(baseDir, "_test\\fakevmix-rebak");
+                if (Directory.Exists(bkdir)) Directory.Delete(bkdir, true);
+                byte[] enExe2 = Bytes("ENGLISH-ORIGINAL-GTDesigner.exe");
+                Put(bkdir, "vMix64.exe", Bytes("MZ"));
+                Put(bkdir, "DataSourceAPI.dll", Bytes("api"));
+                Put(bkdir, "languages\\zh.txt", Bytes("old-zh"));
+                Put(bkdir, "GT\\GTDesigner.exe", enExe2);
+                Put(bkdir, "GT\\GraphicsUI.dll", Bytes("ENGLISH-ORIGINAL-GraphicsUI.dll"));
+                List<string> rlog = new List<string>();
+                Action<string> rl = delegate(string s) { rlog.Add(s); };
+                SetupCore.SetGtSource(gtsrc);                         // 假文件打不了真补丁，用自备文件装
+                SetupCore.Install(bkdir, rl, false, SetupCore.PartGt);
+                SetupCore.Uninstall(bkdir, rl, SetupCore.PartGt);
+                Check(Directory.GetFiles(Path.Combine(bkdir, "GT"), "*.bak*").Length == 0,
+                      "卸载 GT：还原用的 .bak 也一起清掉（不留 862 KB 副本）");
+                SetupCore.Install(bkdir, rl, false, SetupCore.PartGt);
+                Check(Directory.GetFiles(Path.Combine(bkdir, "GT"), "*.bak-*").Length == 0,
+                      "装 → 卸 → 再装：不再堆一份和 .bak 内容相同的 .bak-时间戳");
+                Check(IsSame(Path.Combine(bkdir, "GT\\GTDesigner.exe.bak"), enExe2), ".bak 仍是英文原版");
+                SetupCore.SetGtSource(null);
+                Directory.Delete(bkdir, true);
+            }
 
             // 锚点：第一次装就留一份机器原版，反复装也不会被 3 份上限挤掉
             string adir = Path.Combine(baseDir, "_test\\fakevmix-anchor");

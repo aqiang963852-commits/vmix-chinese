@@ -95,7 +95,7 @@ internal sealed class MainForm : Form
         _backup = backup;
         _fromUac = fromUac;
         _launcherUser = launcherUser;
-        Text = "vMix 插件式汉化 V2026-12-03.2 · deepseek / A Qiang";
+        Text = "vMix 插件式汉化 V2026-12-03.3 · deepseek / A Qiang";
         StartPosition = FormStartPosition.CenterScreen;
         MaximizeBox = false;
         Font = new Font("Microsoft YaHei UI", 10f);
@@ -335,7 +335,7 @@ internal sealed class MainForm : Form
                 _hintLabel.Text = "残留位置：" + left + "  —— 只删本插件自己的文件，别的文件一律不动。";
                 _hintLabel.Visible = true;
                 Log("没找到 vMix，但在 " + left + " 发现本插件残留 " + n + " 个文件。");
-                Log("点「清理残留」只删这些：datasources\\ZhUiDataSource.dll、languages\\zh-ext.txt / zh-override.txt / zh-msg.txt、zh.txt.bak-*，以及 %APPDATA%\\vMixZh。");
+                Log("点「清理残留」只删本工具装进去的文件：datasources\\ZhUiDataSource.dll、languages\\zh-ext.txt / zh-override.txt / zh-msg.txt 与它们的备份、%APPDATA%\\vMixZh 里本工具放过的文件（含旧版本留下的），以及 %LOCALAPPDATA%\\vMixZh\\logs 里的插件日志。你自己放进这些目录的文件一律不动。");
                 return;
             }
             _pathLabel.Text = "vMix 目录：未找到（请确认已安装 vMix，或把本工具放进 vMix 目录再运行）";

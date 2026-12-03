@@ -15,6 +15,21 @@ internal static class SetupCore
     internal static readonly string[] DictNames = { "zh-ext.txt", "zh-override.txt", "zh-msg.txt" };
     internal const string LangName = "zh.txt";
 
+    // 本工具（含旧版本、开发期版本）在 %APPDATA%\vMixZh 里放过的文件。
+    // 卸载时只按名单删，名单外的一律当用户自己的东西留着 —— 光看「目录空不空」会把
+    // 以前版本留下的 gtp-verify.exe / trace.flag 当成用户文件，永远删不掉。
+    private static readonly string[] PluginOwnedFiles =
+    {
+        "zh-ext.txt", "zh-override.txt", "zh-msg.txt", "zh-official.txt",
+        "pause.flag", "trace.flag", "no-hover.flag", "crash.log",
+        "menu-zh.flag",         // 更早版本用的「菜单也汉化」开关，后来改名
+        "gtp-verify.exe"        // 旧版补丁工具的副本
+    };
+    private static readonly string[] GtOwnedFiles =
+    {
+        "gt-installed.txt", "gt-src.txt", "GTZhPatch.exe"
+    };
+
     private static Action<string> _log = delegate { };
 
     // ---------------- 对外 ----------------
@@ -146,7 +161,7 @@ internal static class SetupCore
     internal static bool Uninstall(string vmix, Action<string> log, int parts)
     {
         bool ok = true;
-        if ((parts & PartPlugin) != 0) ok = UninstallPlugin(vmix, log) && ok;
+        if ((parts & PartPlugin) != 0) ok = UninstallPlugin(vmix, log, (parts & PartGt) != 0) && ok;
         if ((parts & PartGt) != 0) ok = UninstallGtOnly(vmix, log) && ok;
         return ok;
     }
@@ -244,7 +259,7 @@ internal static class SetupCore
         return fail == 0;
     }
 
-    private static bool UninstallPlugin(string vmix, Action<string> log)
+    private static bool UninstallPlugin(string vmix, Action<string> log, bool alsoGt)
     {
         _log = log ?? delegate { };
         int fail = 0;
@@ -254,6 +269,8 @@ internal static class SetupCore
 
         if (!RunConf("remove")) fail++;
         Kill(Path.Combine(dataDir, DllName), ref fail);
+        // 旧版本的安装器每次升级都留一份 dll 备份，卸载从没清过 —— 一并扫掉
+        foreach (string f in SafeFiles(dataDir, DllName + ".bak-*")) Kill(f, ref fail);
         string stamp = DateTime.Now.ToString("yyyyMMdd-HHmmss");
         foreach (string n in DictNames)
         {
@@ -271,17 +288,28 @@ internal static class SetupCore
             PruneBaks(userDir, n + ".bak-*", 3);
         }
         Kill(Path.Combine(userDir, "zh-official.txt"), ref fail);
-        // 只删本插件的文件；目录空了才删 —— 用户自己往里放的东西一律不动
+        // 按名单删本工具（含旧版本）放过的文件；名单外的一律不动
+        string[] rest = CleanOwnedUserDir(userDir, true, alsoGt, stamp, ref fail);
+        CleanPluginLogs(ref fail);
+        if (alsoGt) CleanGtTemp(ref fail);
+        string[] others = NotOurs(rest, alsoGt);
         try
         {
-            if (Directory.Exists(userDir) && Directory.GetFileSystemEntries(userDir).Length == 0)
+            if (others.Length == 0)
             {
-                Directory.Delete(userDir, false);
-                Log("已删除空目录：" + userDir);
+                if (Directory.Exists(userDir) && Directory.GetFileSystemEntries(userDir).Length == 0)
+                {
+                    Directory.Delete(userDir, false);
+                    Log("已删除空目录：" + userDir);
+                }
+                else if (Directory.Exists(userDir) && !alsoGt)
+                {
+                    Log("保留 " + userDir + "：GT 字幕设计器那部分还在用它。");
+                }
             }
-            else if (Directory.Exists(userDir))
+            else
             {
-                Log("这个目录没删：" + userDir + "。里面除了本工具放的中文词表，还有别的东西（可能是你自己放的），怕误删你的文件，整个目录留着。确认没用可以自己删。");
+                Log("本工具的文件已删干净；" + userDir + " 里还留着 " + others.Length + " 个不是本工具放的文件，没动：" + string.Join("、", others) + "。看着眼熟可以自己删。");
             }
         }
         catch { }
@@ -518,6 +546,14 @@ internal static class SetupCore
     {
         if (_testUserDir != null) return _testUserDir;
         return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "vMixZh");
+    }
+
+    /// <summary>%LOCALAPPDATA%\vMixZh（插件日志与 vMix 设置备份在这儿）。自检同样重定向到 out\_test 下。</summary>
+    internal static string _testLocalDir = null;
+    internal static string LocalDir()
+    {
+        if (_testLocalDir != null) return _testLocalDir;
+        return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "vMixZh");
     }
 
     /// <summary>上次手选的目录（记在 %APPDATA%\vMixZh\gt-src.txt）。</summary>
@@ -864,26 +900,27 @@ internal static class SetupCore
             string p = Path.Combine(dir, n);
             try
             {
-                if (!File.Exists(p)) continue;
+                if (!File.Exists(p))
+                {
+                    DropGtCopies(dir, n, ref fail);   // 文件都没了，旁边的备份留着也没用
+                    continue;
+                }
                 // 当前文件不是本程序放的（比如 vMix 升级把新版装回来了）→ 别拿旧备份把它降级
                 if (!IsOurGt(p, n))
                 {
                     Log("跳过 " + n + "：现在这个文件不是本工具装的（多半已随 vMix 升级更新），不动它。");
+                    if (HasGtCopies(dir, n))
+                        Log("  旁边的旧备份也没动（没确认是我们的补丁，不敢拿来覆盖）。");
                     continue;
                 }
                 // 优先用「英文原版」那份：.bak 只在第一次动手前留，内容一定没被补丁污染；
                 // .bak-时间戳 可能是打补丁之后又备份的汉化版，拿它还原等于没还原。
                 string src = null;
                 if (File.Exists(p + ".bak")) src = p + ".bak";
-                else
-                {
-                    string[] baks = Directory.GetFiles(dir, n + ".bak-*");
-                    if (baks.Length > 0)
-                    {
-                        Array.Sort(baks, StringComparer.OrdinalIgnoreCase);
-                        src = baks[baks.Length - 1];
-                    }
-                }
+                if (src == null) src = NewestOf(dir, n + ".bak-*");
+                // 旧版本（开发期的替换脚本 / 更早的补丁工具）留下的还原副本，也认
+                if (src == null) src = NewestOf(dir, n + ".orig");
+                if (src == null) src = NewestOf(dir, n + ".ilprev-*");
                 if (src != null)
                 {
                     File.Copy(src, p, true);
@@ -894,6 +931,8 @@ internal static class SetupCore
                     File.Delete(p);
                     Log("已删除：" + p + "（没找到英文原版备份）");
                 }
+                // 还原完，这个文件旁边本工具（含旧版本）留的副本一并清掉，别把 862 KB 的备份留在 vMix 里
+                DropGtCopies(dir, n, ref fail);
             }
             catch (Exception ex)
             {
@@ -1105,6 +1144,11 @@ internal static class SetupCore
             log("跳过备份：" + n + "（当前已是汉化版，还原用 .bak）");
             return;
         }
+        if (SameFile(p, orig))
+        {
+            log("跳过备份：" + n + "（.bak 已经是同一份英文原版）");
+            return;
+        }
         File.Copy(p, p + ".bak-" + stamp, true);
         log("已备份：" + n + ".bak-" + stamp);
     }
@@ -1150,6 +1194,203 @@ internal static class SetupCore
             }
         }
         catch { }
+    }
+
+    /// <summary>删掉用户目录里本工具（含旧版本）放过的文件，连它们的 .bak- / .orig- 备份一起。
+    /// 返回删完之后还剩什么（文件名与子目录名）—— 空数组表示整个目录都是本工具的东西。</summary>
+    internal static string[] CleanOwnedUserDir(string dir, bool plugin, bool gt, string keepStamp, ref int fail)
+    {
+        if (!Directory.Exists(dir)) return new string[0];
+        try
+        {
+            foreach (string f in Directory.GetFiles(dir))
+            {
+                string n = Path.GetFileName(f);
+                if (IsOwnedName(n, plugin, gt)) { Kill(f, ref fail); continue; }
+                // 备份文件（xxx.bak-时间戳）：这次卸载前刚另存的那份要留（可能是用户改过的词表），
+                // 以前版本攒下的历史备份一律清掉 —— 它们要么是旧版载荷、要么早被新备份取代
+                string owner = OwnerOfBackup(n, plugin, gt);
+                if (owner == null) continue;
+                if (keepStamp != null && n.EndsWith(".bak-" + keepStamp, StringComparison.OrdinalIgnoreCase))
+                {
+                    Log("留着这次卸载前另存的备份：" + n);
+                    continue;
+                }
+                Kill(f, ref fail);
+            }
+            return NamesOf(Directory.GetFileSystemEntries(dir));
+        }
+        catch (Exception ex)
+        {
+            Log("! 清理 " + dir + " 时出错：" + ex.Message);
+            return new string[] { "（这个目录读不出来）" };
+        }
+    }
+
+    /// <summary>名字是不是本工具放过的：名单里的，或名单里某个文件的 .bak-时间戳 / .orig-时间戳 备份。</summary>
+    private static bool IsOwnedName(string name, bool plugin, bool gt)
+    {
+        string[] lists = plugin && gt ? BothOwned()
+            : plugin ? PluginOwnedFiles
+            : gt ? GtOwnedFiles
+            : new string[0];
+        foreach (string n in lists)
+        {
+            if (string.Equals(name, n, StringComparison.OrdinalIgnoreCase)) return true;
+            if (name.StartsWith(n + ".bak-", StringComparison.OrdinalIgnoreCase)) return true;
+            if (name.StartsWith(n + ".orig-", StringComparison.OrdinalIgnoreCase)) return true;
+        }
+        return false;
+    }
+
+    private static string[] BothOwned()
+    {
+        string[] r = new string[PluginOwnedFiles.Length + GtOwnedFiles.Length];
+        PluginOwnedFiles.CopyTo(r, 0);
+        GtOwnedFiles.CopyTo(r, PluginOwnedFiles.Length);
+        return r;
+    }
+
+    private static bool IsGtOwnedName(string name)
+    {
+        foreach (string n in GtOwnedFiles)
+        {
+            if (string.Equals(name, n, StringComparison.OrdinalIgnoreCase)) return true;
+            if (name.StartsWith(n + ".bak-", StringComparison.OrdinalIgnoreCase)) return true;
+        }
+        return false;
+    }
+
+    /// <summary>剩下这些里面哪些该在日志里点名（= 不是本工具的东西）。只卸插件时，GT 那部分还在用的文件不算。</summary>
+    private static string[] NotOurs(string[] rest, bool alsoGt)
+    {
+        List<string> r = new List<string>();
+        foreach (string n in rest)
+        {
+            if (!IsOwnedName(n, true, true)) r.Add(n);          // 名单外的：用户的
+            else if (!alsoGt && IsGtOwnedName(n)) continue;      // GT 还在用：不点名
+            else r.Add(n);                                      // 名单里却没删掉：得让用户知道
+        }
+        return r.ToArray();
+    }
+
+    private static string[] NamesOf(string[] paths)
+    {
+        string[] r = new string[paths.Length];
+        for (int i = 0; i < paths.Length; i++) r[i] = Path.GetFileName(paths[i]);
+        return r;
+    }
+
+    /// <summary>插件运行期在 %LOCALAPPDATA%\vMixZh\logs 写的排障日志（heartbeat / msg-rules / menu-dump /
+    /// missing-ui / msg-dump / trace / last-error）。这些是本插件自己写的，卸载时一起清掉。
+    /// 同目录的 conf-backup 是用户 vMix 配置的备份，留着不动。</summary>
+    private static void CleanPluginLogs(ref int fail)
+    {
+        string dir = Path.Combine(LocalDir(), "logs");
+        if (!Directory.Exists(dir)) return;
+        try
+        {
+            int n = 0;
+            foreach (string f in Directory.GetFiles(dir))
+            {
+                string nm = Path.GetFileName(f);
+                bool ours = nm.EndsWith(".log", StringComparison.OrdinalIgnoreCase)
+                         || nm.IndexOf(".log.", StringComparison.OrdinalIgnoreCase) >= 0
+                         || string.Equals(nm, "last-error.txt", StringComparison.OrdinalIgnoreCase);
+                if (!ours) continue;
+                try { File.Delete(f); n++; }
+                catch (Exception ex) { Log("! 删不掉 " + f + "：" + ex.Message); fail++; }
+            }
+            if (Directory.GetFileSystemEntries(dir).Length == 0)
+            {
+                Directory.Delete(dir, false);
+                Log("已删除插件日志目录：" + dir);
+            }
+            else if (n > 0) Log("已清掉 " + n + " 个插件日志：" + dir);
+        }
+        catch { }
+    }
+
+    /// <summary>GT 目录里属于某个文件的还原副本：.bak / .bak-时间戳 / .orig / .zhprev / .ilprev-时间戳。</summary>
+    private static void DropGtCopies(string dir, string n, ref int fail)
+    {
+        string p = Path.Combine(dir, n);
+        Kill(p + ".bak", ref fail);
+        Kill(p + ".orig", ref fail);
+        Kill(p + ".zhprev", ref fail);
+        foreach (string f in SafeFiles(dir, n + ".bak-*")) Kill(f, ref fail);
+        foreach (string f in SafeFiles(dir, n + ".ilprev-*")) Kill(f, ref fail);
+    }
+
+    private static bool HasGtCopies(string dir, string n)
+    {
+        string p = Path.Combine(dir, n);
+        if (File.Exists(p + ".bak") || File.Exists(p + ".orig") || File.Exists(p + ".zhprev")) return true;
+        return SafeFiles(dir, n + ".bak-*").Length > 0 || SafeFiles(dir, n + ".ilprev-*").Length > 0;
+    }
+
+    /// <summary>GT 补丁工具和配置工具在 %TEMP% 下留的临时目录/副本（提权运行时建的，普通权限删不掉会攒着）。</summary>
+    private static void CleanGtTemp(ref int fail)
+    {
+        string tmp = Path.GetTempPath();
+        foreach (string d in SafeDirs(tmp, "gtzh-*"))
+        {
+            try { Directory.Delete(d, true); Log("已清理临时目录：" + d); }
+            catch { Log("提示：临时目录删不掉（权限不足，不影响使用）：" + d); }
+        }
+        foreach (string f in SafeFiles(tmp, "vmixzh-conf-*.exe")) Kill(f, ref fail);
+        foreach (string f in SafeFiles(tmp, "gtp-verify*.exe")) Kill(f, ref fail);
+    }
+
+    private static string[] SafeDirs(string dir, string pattern)
+    {
+        try { return Directory.GetDirectories(dir, pattern); } catch { return new string[0]; }
+    }
+
+    /// <summary>名字是某个名单文件的备份时，返回原文件名；不是备份返回 null。</summary>
+    private static string OwnerOfBackup(string name, bool plugin, bool gt)
+    {
+        string[] lists = plugin && gt ? BothOwned()
+            : plugin ? PluginOwnedFiles
+            : gt ? GtOwnedFiles
+            : new string[0];
+        foreach (string n in lists)
+        {
+            if (name.StartsWith(n + ".bak-", StringComparison.OrdinalIgnoreCase)) return n;
+            if (name.StartsWith(n + ".orig-", StringComparison.OrdinalIgnoreCase)) return n;
+        }
+        return null;
+    }
+
+    /// <summary>目录里最新的一份匹配文件；没有返回 null。</summary>
+    private static string NewestOf(string dir, string pattern)
+    {
+        try
+        {
+            string[] a = Directory.GetFiles(dir, pattern);
+            if (a.Length == 0) return null;
+            Array.Sort(a, StringComparer.OrdinalIgnoreCase);
+            return a[a.Length - 1];
+        }
+        catch { return null; }
+    }
+
+    /// <summary>取文件列表，读不到就当空的（目录不存在 / 没权限都不该让卸载崩掉）。</summary>
+    private static string[] SafeFiles(string dir, string pattern)
+    {
+        try { return Directory.GetFiles(dir, pattern); } catch { return new string[0]; }
+    }
+
+    /// <summary>两个文件内容是否一模一样。</summary>
+    private static bool SameFile(string a, string b)
+    {
+        try
+        {
+            if (!File.Exists(a) || !File.Exists(b)) return false;
+            if (new FileInfo(a).Length != new FileInfo(b).Length) return false;
+            return SameHash(a, File.ReadAllBytes(b));
+        }
+        catch { return false; }
     }
 
     private static void PruneBaks(string dir, string pattern, int keep)
