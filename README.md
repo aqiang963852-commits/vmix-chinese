@@ -27,21 +27,6 @@ vMix 自带的机翻汉化翻得不全，GT 字幕设计器的个别功能用起
 
 同一个 exe → 点「卸载」：GT 换回 `.bak` 英文原版，插件和词表删掉，重启 vMix 就是英文。卸载即复原，不留尾巴。
 
-## 命令行（多台机器批量装）
-
-同一个 exe，加参数就不开窗口、直接干活（需要管理员权限，UAC 会弹一次）：
-
-| 命令 | 作用 |
-|---|---|
-| `install` / `uninstall` | 两半一起装 / 一起卸 |
-| `install-plugin` / `uninstall-plugin` | 只动 vMix 本体那半 |
-| `install-gt` / `uninstall-gt` | 只动 GT 字幕设计器那半 |
-| `--dir "<vMix 目录>"` | 指定 vMix 位置（装在非默认盘时用） |
-
-例：`vMix-Chinese-V<版本>.exe install --dir "D:\vMix"`
-
-装之前照样要自己先退出 vMix 和 GT 设计器；工具不会替你关。
-
 ## 常见问题
 
 - **提示「Windows 已保护你的电脑」**：右键 exe → 属性 → 勾「解除锁定」→ 确定
