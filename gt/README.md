@@ -1,4 +1,4 @@
-> **目录说明（合并后新增）**：本目录是 GT 补丁工具（`GTZhPatch.exe` 及其源码）的**唯一权威源**；原独立仓库 `gt-designer-zh` 已转为只读存档，不再改动。
+> **目录说明（合并后新增）**：本目录是 GT 补丁工具（`GTZhPatch.exe` 及其源码）的**唯一权威源**；原独立仓库 `gt-designer-zh` 已并入本仓、不再单独维护，提交历史见 [HISTORY.md](HISTORY.md)。
 >
 > 本文及 `docs/` 里出现的 `GITHUB版\...`、`default-workspace\gt-designer-zh` 都是**合并前**的兄弟目录写法，现在对应本仓 `gt/` 与安装器侧的 `src/`、`pack/`，属历史记录，不再逐行改。
 
