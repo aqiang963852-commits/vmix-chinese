@@ -87,7 +87,7 @@ Copy-Item "C:\Program Files (x86)\vMix\GT\GraphicsUI.dll.bak"  "C:\Program Files
 - 「GT Designer 界面汉化（vMix）」这一名称、文档与图标归本项目作者所有，他人不得以其名义发布修改版。
 - 补丁只重写界面字符串与显示字体，不改功能逻辑、不修改或绕过任何授权与激活检查。
 
-作者署名与仓库地址：<https://github.com/aqiang963852-commits/gt-designer-zh>（分发修改版时请原样保留本行）。
+作者署名与仓库地址：<https://github.com/aqiang963852-commits/vmix-chinese>（分发修改版时请原样保留本行）。
 
 ## 第三方组件
 
