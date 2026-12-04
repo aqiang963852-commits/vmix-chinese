@@ -16,7 +16,9 @@ function Case($name,$dir,$expect){
 }
 function Fresh($name){
   $d = Join-Path $env:TEMP ('gtzh-test-' + $name)
-  Remove-Item -Recurse -Force $d -ErrorAction SilentlyContinue
+  # 不在这里删目录：开发期删除一律走共享 _trash（见 docs\开发说明.md 第三十三节）。
+  # 同一 CASE 重跑时 Copy-Item 会直接覆盖旧文件，残留的只可能是本测试自己建的两个文件，
+  # 名称用 gtzh- 前缀，产品自带的 prune_stale_workdirs() 会在超期后回收。
   New-Item -ItemType Directory $d | Out-Null
   Copy-Item (Join-Path $repo 'GT\GTDesigner.exe.orig') (Join-Path $d 'GTDesigner.exe')
   Copy-Item (Join-Path $repo 'GT\GraphicsUI.dll.orig') (Join-Path $d 'GraphicsUI.dll')

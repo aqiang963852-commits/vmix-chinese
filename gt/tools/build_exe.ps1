@@ -1,4 +1,4 @@
-# 重新打包 GTZhPatch.exe（GT 升级或改了 patch_gt_il.py 之后用）
+﻿# 重新打包 GTZhPatch.exe（GT 升级或改了 patch_gt_il.py 之后用）
 # 用法: powershell -ExecutionPolicy Bypass -File tools\build_exe.ps1
 # 前置: pip install pyinstaller pythonnet
 param(

@@ -1,4 +1,4 @@
-param([string]$src,[string]$dst)
+﻿param([string]$src,[string]$dst)
 Stop-Process -Name GTDesigner -Force -ErrorAction SilentlyContinue
 Start-Sleep -Milliseconds 1000
 Copy-Item -LiteralPath $src -Destination $dst -Force

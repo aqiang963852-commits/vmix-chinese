@@ -1,4 +1,4 @@
-$ErrorActionPreference='Stop'
+﻿$ErrorActionPreference='Stop'
 $dir='C:\Program Files (x86)\vMix\GT'
 $ge=[System.Reflection.Assembly]::Load([System.IO.File]::ReadAllBytes((Join-Path $dir 'GraphicsEngine.dll')))
 Write-Output ("loaded " + $ge.FullName)

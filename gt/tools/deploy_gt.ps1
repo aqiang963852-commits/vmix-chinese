@@ -1,4 +1,4 @@
-# deploy_gt.ps1 - copy the patched GTDesigner.exe / GraphicsUI.dll into vMix's GT folder
+﻿# deploy_gt.ps1 - copy the patched GTDesigner.exe / GraphicsUI.dll into vMix's GT folder
 # run elevated:  Start-Process powershell -Verb RunAs -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','<path>\tools\deploy_gt.ps1' -Wait
 # rollback: copy *.bak back (see 说明.md section 19)
 param([string]$Dir = 'C:\Program Files (x86)\vMix\GT')

@@ -1,4 +1,4 @@
-param([int]$x1,[int]$y1,[int]$x2,[int]$y2,[int]$steps=24,[int]$ms=20)
+﻿param([int]$x1,[int]$y1,[int]$x2,[int]$y2,[int]$steps=24,[int]$ms=20)
 Add-Type -Namespace W -Name U -MemberDefinition @'
 [DllImport("user32.dll")] public static extern bool SetCursorPos(int X, int Y);
 [DllImport("user32.dll")] public static extern void mouse_event(uint dwFlags, uint dx, uint dy, uint dwData, System.IntPtr dwExtraInfo);

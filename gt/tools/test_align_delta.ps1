@@ -1,4 +1,4 @@
-$ErrorActionPreference='Stop'
+﻿$ErrorActionPreference='Stop'
 $dir='C:\Program Files (x86)\vMix\GT'
 foreach($f in Get-ChildItem $dir -Filter *.dll){
   try { [void][System.Reflection.Assembly]::Load([System.IO.File]::ReadAllBytes($f.FullName)) } catch { }

@@ -1,4 +1,4 @@
-
+﻿
 param([string]$Asm,[string]$TypeName,[string]$Method)
 # 别用 C:\Windows\Temp 下的副本：提权会话里从任何可写目录加载 DLL 都是劫持面
 Add-Type -Path (Join-Path $PSScriptRoot 'lib\Mono.Cecil.dll')
