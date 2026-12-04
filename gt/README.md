@@ -1,5 +1,7 @@
 > **目录说明**：本目录是 GT 补丁工具（`GTZhPatch.exe`）的源码，改这里即可。
 >
+> **构建前先自备原版**：把安装目录的 `GTDesigner.exe`、`GraphicsUI.dll` 复制成 `GT\GTDesigner.exe.orig`、`GT\GraphicsUI.dll.orig`（`GT\` 目录不存在就先建），本仓库不含任何 vMix 二进制。
+>
 > 本文及 `docs/` 里出现的 `GITHUB版\...`、`default-workspace\gt-designer-zh` 是早期开发时的兄弟目录写法，现在对应本仓 `gt/` 与安装器侧的 `src/`、`pack/`，属历史记录，不再逐行改。
 
 # GT Designer 界面汉化（vMix）
@@ -23,13 +25,14 @@
 需要：Windows、Python 3.8+、`pythonnet`（`pip install pythonnet`）、.NET Framework 4.x、正版 vMix。
 
 ```powershell
-# 1. 自备原版文件（本仓库不包含 vMix 的任何二进制）
+# 1. 自备原版文件（本仓库不包含 vMix 的任何二进制；GT\ 不存在就先建）
+mkdir GT
 copy "C:\Program Files (x86)\vMix\GT\GTDesigner.exe" GT\GTDesigner.exe.orig
 copy "C:\Program Files (x86)\vMix\GT\GraphicsUI.dll" GT\GraphicsUI.dll.orig
 
 # 2. 生成汉化版 → GT\GTDesigner.exe、GT\GraphicsUI.dll
-python tools\patch_gt_il.py
-python tools\patch_gui.py
+python tools\build_zh.py        # 一条命令跑完全部步骤（对齐魔改 + 停靠魔改 + 汉化）
+# 也可以分步：python tools\patch_gt_il.py && python tools\patch_gui.py
 
 # 3. 自检（逐条比对 ldstr / 逐方法比对 IL 结构 / PE 头一致性）
 python tools\verify_zh.py
