@@ -6,6 +6,37 @@
 
 vMix 自带的机翻汉化翻得不全，GT 字幕设计器的个别功能用起来也不顺手。为了让 vMix 真正好用，做了这套汉化：主界面用插件方式加载中文，GT 字幕设计器单独汉化。两部分互不影响，也可以只装一部分。
 
+## 界面预览
+
+![vMix 插件式汉化](docs/images/01-cover.png)
+
+**主界面：官方机翻 vs 本汉化**
+
+![主界面对比](docs/images/02-main-ui.png)
+
+**GT 字幕设计器：全英文 → 中文**
+
+![GT 字幕设计器对比](docs/images/03-gt-designer.png)
+
+**推流质量**
+
+![推流质量对比](docs/images/04-stream.png)
+
+**数据源选择**
+
+![数据源选择对比](docs/images/05-datasource.png)
+
+**哪些英文是故意不翻的**
+
+![有意保留的英文](docs/images/06-kept-english.png)
+
+**原理与边界**
+
+![原理与边界](docs/images/07-how-it-works.png)
+
+**安装只要三步**
+
+![安装](docs/images/08-install.png)
 ## 支持版本
 
 | | |
