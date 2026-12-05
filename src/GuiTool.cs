@@ -18,6 +18,7 @@ internal static class Program
         string launcher = null;   // 提权前那一边的账户名，用来发现「提权到了别人的账户」
         string logPath = null;    // 提权子进程把日志写到这个文件，交回给父窗口
         bool quiet = false;       // 提权子进程办事时不开窗口
+        bool restoreZh = false;   // 提权子进程卸载完，要不要连 zh.txt 一起还原
         for (int i = 0; i < args.Length; i++)
         {
             string a = args[i].ToLowerInvariant();
@@ -27,6 +28,7 @@ internal static class Program
             else if ((a == "--user" || a == "/user") && i + 1 < args.Length) launcher = args[++i];
             else if ((a == "--log" || a == "/log") && i + 1 < args.Length) logPath = args[++i];
             else if (a == "--quiet" || a == "/quiet") quiet = true;
+            else if (a == "--restore-zh" || a == "/restore-zh") restoreZh = true;
             else if ((a == "--gt-src" || a == "/gt-src") && i + 1 < args.Length) SetupCore.SetGtSource(args[++i]);
             else if (a == "install" || a == "uninstall"
                 || a == "install-plugin" || a == "uninstall-plugin"
@@ -36,7 +38,7 @@ internal static class Program
         if (quiet && auto != null && !string.IsNullOrEmpty(logPath))
         {
             // 提权子进程：只干活，不开窗口
-            SetupCore.RunQuiet(auto, hint, launcher, logPath);
+            SetupCore.RunQuiet(auto, hint, launcher, logPath, restoreZh);
             return;
         }
         // 单实例锁只罩 GUI 主窗口：提权子进程走上面的 --quiet 分支，不能挡（挡了 UAC 流程就断）。
@@ -81,7 +83,7 @@ internal sealed class MainForm : Form
     private readonly TextBox _log = new TextBox();
     private string _vmix;
     private float _s = 1f;          // 本机 DPI 缩放系数（96 DPI = 1）
-    private bool _askRestoreZh;     // 刚卸完本体：结束后问一句 languages\zh.txt 要不要还原
+    private bool _restoreZh;        // 这次卸载要不要连 languages\zh.txt 一起还原（提权前问过用户）
     private bool _pluginInstalled;  // 这次跑的是「装本体」——结束时核对账户有没有串
     private string _childUser;      // 提权进程实际用的账户（提权一侧回报）
 
@@ -95,7 +97,7 @@ internal sealed class MainForm : Form
         _backup = backup;
         _fromUac = fromUac;
         _launcherUser = launcherUser;
-        Text = "vMix 插件式汉化 V2026-12-03.3 · deepseek / A Qiang";
+        Text = "vMix 插件式汉化 V2026-12-04.1 · deepseek / A Qiang";
         StartPosition = FormStartPosition.CenterScreen;
         MaximizeBox = false;
         Font = new Font("Microsoft YaHei UI", 10f);
@@ -532,6 +534,7 @@ internal sealed class MainForm : Form
     {
         if (_vmix == null) { RefreshState(); return; }
         if (!EnsureNoVmix()) return;
+        _restoreZh = false;
         string verb = parts == SetupCore.PartGt ? "install-gt" : parts == SetupCore.PartPlugin ? "install-plugin" : "install";
         if (!ConfirmGtVersion(parts)) { Log("已取消 GT 字幕汉化安装（GT 版本与本汉化的不一致）。"); return; }
         if (!IsAdmin() && !CanWrite()) { Elevate(verb, parts, true); return; }
@@ -565,6 +568,16 @@ internal sealed class MainForm : Form
             cap = "确认卸载";
         }
         if (MessageBox.Show(ask, cap, MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+        // 还原 zh.txt 要写 vMix 目录，必须让提权那一侧去做，所以先问清楚、把答案带过去
+        _restoreZh = false;
+        if (!leftover && (parts & SetupCore.PartPlugin) != 0 && SetupCore.IsVmixDir(_vmix)
+            && SetupCore.NewestZhBackup(_vmix) != null)
+        {
+            _restoreZh = MessageBox.Show("vMix 自带的 languages\\zh.txt 现在是精修中文版（比官方机翻好用，菜单和提示仍是中文）。\n"
+                + "这次卸载要连它一起还原成官方机翻原版吗？\n\n"
+                + "是 = 还原成官方机翻　　否 = 保留精修版（推荐）", "languages\\zh.txt 要一起还原吗",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes;
+        }
         string verb = leftover ? "uninstall"
             : parts == SetupCore.PartGt ? "uninstall-gt"
             : parts == SetupCore.PartPlugin ? "uninstall-plugin" : "uninstall";
@@ -680,6 +693,7 @@ internal sealed class MainForm : Form
             string me = CurrentUserName();
             if (!string.IsNullOrEmpty(me)) args += " --user \"" + me + "\"";   // 让提权后的进程知道自己装到谁头上
             if (SetupCore.GtSource() != null) args += " --gt-src \"" + SetupCore.GtSource() + "\"";
+            if (_restoreZh) args += " --restore-zh";
             _btnPluginOn.Enabled = false;
             _btnPluginOff.Enabled = false;
             _btnGtOn.Enabled = false;
@@ -756,8 +770,6 @@ internal sealed class MainForm : Form
         _btnGtOn.Enabled = true;
         _btnGtOff.Enabled = true;
         RefreshState();
-        if (!install && (parts & SetupCore.PartPlugin) != 0 && SetupCore.IsVmixDir(_vmix))
-            _askRestoreZh = SetupCore.NewestZhBackup(_vmix) != null;
         AfterOk(ok);
     }
 
@@ -776,25 +788,6 @@ internal sealed class MainForm : Form
                 _childUser = null;
             }
         }
-        if (ok && _askRestoreZh)
-        {
-            _askRestoreZh = false;
-            Log("");
-            if (MessageBox.Show("本体汉化插件已卸载。\r\n\r\n"
-                + "vMix 自带的 languages\\zh.txt 还是精修中文版（比官方机翻好用，vMix 的菜单和提示仍是中文）。\r\n"
-                + "要连它一起还原成官方机翻原版吗？\r\n\r\n"
-                + "是 = 还原成官方机翻　　否 = 保留精修版（推荐）", "languages\\zh.txt 要一起还原吗",
-                MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
-            {
-                SetupCore.RestoreOfficialZh(_vmix, Log);
-                RefreshState();
-            }
-            else
-            {
-                Log("（保留 languages\\zh.txt 的精修中文；想还原时把同目录最新的 zh.txt.bak-* 改回 zh.txt 即可）");
-            }
-        }
-        _askRestoreZh = false;
     }
 
     /// <summary>vMix 在跑就一律不往下走：本工具不替用户关 vMix（直播/录制中关掉就是断流）。</summary>
@@ -822,9 +815,6 @@ internal sealed class MainForm : Form
         _log.Clear();
         bool install = IsInstallVerb(verb);
         int parts = PartsOf(verb);
-        // 只在本体插件被真的卸掉、且目录里还有 vMix 时问还原 zh.txt（清残留时 vMix 都没了，不必问）
-        _askRestoreZh = !install && (parts & SetupCore.PartPlugin) != 0 && SetupCore.IsVmixDir(_vmix)
-            && SetupCore.NewestZhBackup(_vmix) != null;
         _pluginInstalled = install && (parts & SetupCore.PartPlugin) != 0;
         Log("=== 开始" + (install ? "安装" : "卸载") + "（" + NameOf(parts) + "） ===");
         Log("vMix 目录：" + _vmix);
@@ -848,6 +838,7 @@ internal sealed class MainForm : Form
                 ok = install
                     ? SetupCore.Install(_vmix, Log, _backup, parts)
                     : SetupCore.Uninstall(_vmix, Log, parts);
+                if (ok && !install && _restoreZh) SetupCore.RestoreOfficialZh(_vmix, Log);
             }
             catch (Exception ex)
             {

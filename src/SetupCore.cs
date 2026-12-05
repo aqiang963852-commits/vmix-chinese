@@ -942,11 +942,22 @@ internal static class SetupCore
         }
         DropGtMark();   // 已还原成英文原版，「已打补丁」的记录不再成立
         Log("GT 目录里的其它文件（Textures / Styles / x64 / .config）一律没动。");
+        // 单卸 GT 时也要把用户目录里 GT 的东西收走（缓存里的 GTZhPatch.exe 有 8 MB）
+        string gtUserDir = UserDir();
+        if (Directory.Exists(gtUserDir))
+        {
+            string[] left = CleanOwnedUserDir(gtUserDir, false, true, null, ref fail);
+            if (left.Length == 0)
+            {
+                try { if (Directory.GetFileSystemEntries(gtUserDir).Length == 0) Directory.Delete(gtUserDir); }
+                catch { }
+            }
+        }
     }
 
     /// <summary>提权子进程的「无窗口」执行：干完把日志写进 logPath，最后一行是 ##RESULT ok|fail。
     /// 这样用户点安装只看到 UAC 和本窗口的日志，不会再多弹一个程序界面。</summary>
-    internal static void RunQuiet(string verb, string hint, string launcherUser, string logPath)
+    internal static void RunQuiet(string verb, string hint, string launcherUser, string logPath, bool restoreZh)
     {
         StringBuilder sb = new StringBuilder();
         Action<string> log = delegate(string s) { sb.Append(s).Append("\r\n"); };
@@ -977,6 +988,8 @@ internal static class SetupCore
                 else
                 {
                     ok = install ? Install(dir, log, true, parts) : Uninstall(dir, log, parts);
+                    // 还原 zh.txt 也要管理员权限，趁这一趟提权顺手做掉
+                    if (!install && ok && restoreZh) RestoreOfficialZh(dir, log);
                 }
                 if (install && ok && (parts & PartPlugin) != 0)
                 {
@@ -1570,14 +1583,37 @@ internal static class SetupCore
         }
         try
         {
-            File.Copy(bak, Path.Combine(Path.Combine(vmix, "languages"), LangName), true);
+            string zh = Path.Combine(Path.Combine(vmix, "languages"), LangName);
+            File.Copy(bak, zh, true);
             Log("已用 " + Path.GetFileName(bak) + " 把 languages\\zh.txt 还原成官方机翻版。");
+            DropZhBackups(vmix, zh);   // 备份此刻和 zh.txt 一字不差，留着只是重复文件
             return true;
         }
         catch (Exception ex)
         {
             Log("! 还原 zh.txt 失败：" + ex.Message);
+            Log("  改 vMix 目录里的文件要管理员权限。可以右键本程序 →「以管理员身份运行」再试，"
+                + "或自己把 languages 里最新的 " + LangName + ".bak-* 复制成 " + LangName + "。");
             return false;
+        }
+    }
+
+    /// <summary>还原完 zh.txt 后，把它旁边内容已经一模一样的备份删掉，vMix 目录里不留重复文件。</summary>
+    private static void DropZhBackups(string vmix, string zhPath)
+    {
+        string dir = Path.Combine(vmix, "languages");
+        foreach (string pat in new string[] { LangName + ".bak-*", LangName + ".orig-*" })
+        {
+            foreach (string f in SafeFiles(dir, pat))
+            {
+                try
+                {
+                    if (!SameFile(f, zhPath)) continue;
+                    File.Delete(f);
+                    Log("已删掉重复的备份：" + Path.GetFileName(f));
+                }
+                catch (Exception ex) { Log("! 删不掉 " + Path.GetFileName(f) + "：" + ex.Message); }
+            }
         }
     }
 

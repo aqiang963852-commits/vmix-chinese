@@ -371,7 +371,7 @@ internal static class SelfTest
             Put(qdir, "datasources\\placeholder.txt", Bytes("keep"));
             Put(qdir, "languages\\zh.txt", Bytes("official"));
             string qlog = Path.Combine(baseDir, "_test\\quiet-install.log");
-            SetupCore.RunQuiet("install-plugin", qdir, null, qlog);
+            SetupCore.RunQuiet("install-plugin", qdir, null, qlog, false);
             string q1 = File.Exists(qlog) ? File.ReadAllText(qlog) : "";
             Check(q1.Contains("##RESULT "), "静默安装：日志文件最后给出 ##RESULT 结果行");
             if (SetupCore.ProcsRunning())
@@ -384,10 +384,20 @@ internal static class SelfTest
             }
             Check(q1.Contains("vMix 目录：" + qdir), "静默安装：日志里写清装了哪个目录");
             File.Delete(qlog);
-            SetupCore.RunQuiet("uninstall-plugin", qdir, null, qlog);
+            SetupCore.RunQuiet("uninstall-plugin", qdir, null, qlog, true);
             string q2 = File.Exists(qlog) ? File.ReadAllText(qlog) : "";
             Check(q2.Contains("##RESULT "), "静默卸载：日志文件最后给出 ##RESULT 结果行");
             Check(!File.Exists(Path.Combine(qdir, "datasources\\ZhUiDataSource.dll")), "静默卸载：dll 已删");
+            string ztxt = Path.Combine(qdir, "languages\\zh.txt");
+            Check(File.Exists(ztxt) && File.ReadAllText(ztxt) == "official", "静默卸载：--restore-zh 会把 zh.txt 换回官方机翻");
+            // 注意：Windows 的通配符 zh.txt.* 会把 zh.txt 自己也算进来，这里按名字前缀数
+            int zleft = 0;
+            foreach (string zf in Directory.GetFiles(Path.Combine(qdir, "languages")))
+            {
+                string zn = Path.GetFileName(zf);
+                if (zn.StartsWith("zh.txt.bak-") || zn.StartsWith("zh.txt.orig-")) zleft++;
+            }
+            Check(zleft == 0, "静默卸载：还原 zh.txt 后不留重复备份");
             Directory.Delete(qdir, true);
         }
 
@@ -418,7 +428,7 @@ internal static class SelfTest
                 foreach (string n2 in SetupCore.RunningNames()) if (n2 == "vMix64.exe") seen = true;
                 Check(seen, "能认出正在运行的 vMix64.exe");
                 string blog = Path.Combine(baseDir, "_test\\busy.log");
-                SetupCore.RunQuiet("install-plugin", vdir, null, blog);
+                SetupCore.RunQuiet("install-plugin", vdir, null, blog, false);
                 string bt = File.Exists(blog) ? File.ReadAllText(blog) : "";
                 Check(bt.Contains("正在运行"), "vMix 在跑时静默安装会停下并说明原因");
                 Check(bt.Contains("##RESULT fail"), "vMix 在跑时结果为失败（不改任何文件）");
