@@ -49,7 +49,7 @@ internal static class SelfTest
         }
     }
 
-    // 载荷清单由本体侧 tools\pack-collect.ps1 生成：仓库根 pack\vmix\manifest.txt
+    // 载荷清单由 tools\pack-collect.ps1 生成：仓库根 pack\vmix\manifest.txt
     private static string FindManifest(string baseDir)
     {
         string[] cand = new string[] {
@@ -212,7 +212,7 @@ internal static class SelfTest
         Check(!gt || Logs.Exists(delegate(string s) { return s.IndexOf("不是本工具装的", StringComparison.Ordinal) >= 0; }), "日志写明跳过原因");
         Check(IsSame(Path.Combine(split, "GT\\GraphicsUI.dll"), enUi), "同一次卸载里仍是载荷的那个照常还原");
 
-        // ---- 补丁版 GT：不内置二进制，用用户自己打好的目录（gt-designer-zh 的 GT 文件夹） ----
+        // ---- 补丁版 GT：不内置二进制，用用户自己打好的目录 ----
         string gtsrc = Path.Combine(baseDir, "_test\\gtsrc");
         if (Directory.Exists(gtsrc)) Directory.Delete(gtsrc, true);
         Put(gtsrc, "GTDesigner.exe", Bytes("PATCHED-GTDesigner"));
@@ -627,11 +627,11 @@ internal static class SelfTest
             Action<string> cl = delegate(string s) { clog.Add(s); };
             SetupCore.Install(cdir, cl, false, SetupCore.PartPlugin);
 
-            // 契约不写死在代码里：读本体侧 tools\pack-collect.ps1 生成的那份清单（唯一权威）
+            // 清单不写死在代码里：读 tools\pack-collect.ps1 生成的那份（唯一权威）
             string man = FindManifest(baseDir);
             if (man == null)
             {
-                Console.WriteLine("skip 找不到 pack\\vmix\\manifest.txt（本体侧生成的载荷清单），载荷契约比对跳过");
+                Console.WriteLine("skip 找不到 pack\\vmix\\manifest.txt（载荷清单），载荷比对跳过");
             }
             else
             {
@@ -651,7 +651,7 @@ internal static class SelfTest
                 Check(rows.Count >= 10 && shape,
                       "载荷清单形状正确（组 / 路径 / 字节 / 12 位十六进制），共 " + rows.Count + " 行");
 
-                // ① 仓库里的 pack\vmix 与清单一致（清单里 doc\readme.txt 是本体侧自己的说明，我们没有，缺了就跳过）
+                // ① 仓库里的 pack\vmix 与清单一致（清单里 doc\readme.txt 是说明文件，我们没有，缺了就跳过）
                 List<string> bad = new List<string>();
                 int seen = 0;
                 foreach (string[] f in rows)

@@ -489,7 +489,7 @@ internal static class SetupCore
     }
 
     // GT 两个文件来自 vMix 原厂文件修改，不能随安装包分发：内置没有时，由用户指定一个
-    // 自己用补丁工具生成的目录（gt-designer-zh 的 GT 文件夹），运行时从这里取。
+    // 自己用补丁工具生成的目录，运行时从这里取。
     private static string _gtSrc;
 
     internal static bool HasEmbeddedGt()

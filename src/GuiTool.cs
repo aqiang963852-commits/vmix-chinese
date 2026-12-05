@@ -665,7 +665,7 @@ internal sealed class MainForm : Form
     {
         using (FolderBrowserDialog d = new FolderBrowserDialog())
         {
-            d.Description = "选 gt-designer-zh 里的 GT 文件夹（里面要有 GTDesigner.exe 和 GraphicsUI.dll）";
+            d.Description = "选你打好的 GT 文件夹（里面要有 GTDesigner.exe 和 GraphicsUI.dll）";
             if (d.ShowDialog(this) != DialogResult.OK) return;
             if (!SetupCore.GtSrcOk(d.SelectedPath))
             {

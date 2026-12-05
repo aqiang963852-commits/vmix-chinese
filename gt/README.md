@@ -65,7 +65,6 @@ Copy-Item "C:\Program Files (x86)\vMix\GT\GraphicsUI.dll.bak"  "C:\Program Files
 - 只写 `vMix\GT\GTDesigner.exe` 与 `vMix\GT\GraphicsUI.dll` 两个文件，且目标必须本来就是 GT 的二进制（指纹不符直接退出 3）→ 不会覆盖无关文件；`vMix` 本体与 `vMix\GraphicsUI.dll` 不动。
 - 写文件是「留校验过的 `.bak` → 写 tmp → fsync → 原子替换」，断电或被占用不会留半截；半装状态可续装（旧版会永久锁死）。
 - `--log` 拒绝符号链接并原子写；日志里的本机路径脱敏（`~ `、`%TEMP%`）。
-- 完整审查（含级别、行号、处置状态）：`docs/审查报告-2026-12-02.md`。
 
 ## 常见问题
 
