@@ -3,9 +3,11 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Net;
 using System.Reflection;
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading;
 using Microsoft.Win32;
 
@@ -283,9 +285,12 @@ internal static class SetupCore
             bool uOk = BackupIfUserEdited(up, mine, stamp);
             if (lOk) Kill(lp, ref fail);
             if (uOk) Kill(up, ref fail);
-            // 卸载也会留 .bak-：反复装 / 卸不能无限堆文件（GT 侧安装时已有同样限额）
-            PruneBaks(langDir, n + ".bak-*", 3);
-            PruneBaks(userDir, n + ".bak-*", 3);
+            // 卸载之后 languages 里的 .bak- 全是本程序自己放过的旧词表（含旧版本的），一律清掉；
+            // 只留本次刚另存的那份「用户改过的词表」—— 那是用户的东西
+            foreach (string f in SafeFiles(langDir, n + ".bak-*"))
+                if (Path.GetFileName(f) != n + ".bak-" + stamp) Kill(f, ref fail);
+            foreach (string f in SafeFiles(userDir, n + ".bak-*"))
+                if (Path.GetFileName(f) != n + ".bak-" + stamp) Kill(f, ref fail);
         }
         Kill(Path.Combine(userDir, "zh-official.txt"), ref fail);
         // 按名单删本工具（含旧版本）放过的文件；名单外的一律不动
@@ -988,8 +993,10 @@ internal static class SetupCore
                 else
                 {
                     ok = install ? Install(dir, log, true, parts) : Uninstall(dir, log, parts);
-                    // 还原 zh.txt 也要管理员权限，趁这一趟提权顺手做掉
-                    if (!install && ok && restoreZh) RestoreOfficialZh(dir, log);
+                    // 还原 zh.txt 也要管理员权限，趁这一趟提权顺手做掉。
+                    // 不挂在 ok 上：数据源登记失败（比如配置只读）跟"要不要把界面换回英文"是两件事，
+                    // 前面某步失败不该让用户的界面永远停在中文。
+                    if (!install && restoreZh) RestoreOfficialZh(dir, log);
                 }
                 if (install && ok && (parts & PartPlugin) != 0)
                 {
@@ -1460,7 +1467,7 @@ internal static class SetupCore
         catch (Exception ex) { Log("! 删不掉 " + path + "：" + ex.Message); fail++; }
     }
 
-    /// <summary>登记/撤销数据源。返回 true 仅当配置工具以退出码 0 结束。</summary>
+    /// <summary>登记/撤销数据源。返回 true 当配置工具退出码为 0，或退出码 3 但回读确认已生效。</summary>
     private static bool RunConf(string verb)
     {
         return RunConfVerb(verb, true) != null;
@@ -1505,6 +1512,19 @@ internal static class SetupCore
                 }
                 if (pr.ExitCode != 0)
                 {
+                    // 本体插件侧已确认：conf 备份目录不可写时它会抛异常、退出码 3，
+                    // 但配置其实已经写进去了。所以 3 这个码不能直接当失败 ——
+                    // 回读一次实际状态：add 后查到条目、remove 后查不到，就算成功。
+                    if (pr.ExitCode == 3)
+                    {
+                        bool? now = ParseEntryPresent(RunConfVerb("status", false));
+                        if (now != null && now.Value == (verb == "add"))
+                        {
+                            if (verbose)
+                                Log(" 数据源登记工具收尾时报了异常（退出码 3），但配置已经写进去了 —— 按成功处理。");
+                            return o;
+                        }
+                    }
                     if (verbose)
                     {
                         Log("! 数据源登记工具报错（退出码 " + pr.ExitCode + "）—— 没登记成功。");
@@ -1630,5 +1650,86 @@ internal static class SetupCore
             Log("  后果：文件已删，但 vMix 配置里可能还留着一条失效的数据源条目。");
             Log("  补救：数据源管理器里删掉「vMix 中文界面（运行时注入）」。");
         }
+    }
+    // ---------- 检查更新：只在用户点按钮时联网，启动不联网 ----------
+
+    internal const string RepoApi = "https://api.github.com/repos/aqiang963852-commits/vmix-chinese/releases/latest";
+    internal const string HomePage = "https://github.com/aqiang963852-commits/vmix-chinese/releases";
+
+    /// <summary>本程序自己的版本号，形如 V2026-12-10.1。</summary>
+    internal static string ProductVersion()
+    {
+        try
+        {
+            AssemblyInformationalVersionAttribute a = (AssemblyInformationalVersionAttribute)
+                Attribute.GetCustomAttribute(Assembly.GetExecutingAssembly(), typeof(AssemblyInformationalVersionAttribute));
+            if (a != null && a.InformationalVersion.Length > 0) return a.InformationalVersion;
+        }
+        catch { }
+        return "V0";
+    }
+
+    /// <summary>查最新的正式版。查到返回 tag（如 V2026-12-10.1）；查不到返回 null，原因写在 err 里、下载页在 page 里。</summary>
+    internal static string LatestRelease(out string page, out string err)
+    {
+        page = HomePage; err = null;
+        try
+        {
+            // .NET 4.0 默认只到 TLS 1.0，GitHub 只收 1.2 —— 少了这一行会直接握手失败
+            try { ServicePointManager.SecurityProtocol = (SecurityProtocolType)3072; } catch { }
+            HttpWebRequest req = (HttpWebRequest)WebRequest.Create(RepoApi);
+            req.UserAgent = "vmix-chinese";              // GitHub API 不带 UA 会回 403
+            req.Timeout = 8000;                          // 默认 100 秒太长：连不上就别让按钮一直"检查中"
+            req.ReadWriteTimeout = 8000;
+            req.AutomaticDecompression = DecompressionMethods.GZip;
+            string json;
+            using (WebResponse resp = req.GetResponse())
+            using (Stream st = resp.GetResponseStream())
+            using (StreamReader sr = new StreamReader(st, Encoding.UTF8))
+                json = sr.ReadToEnd();
+            Match tag = Regex.Match(json, "\"tag_name\"\\s*:\\s*\"([^\"]+)\"");
+            if (!tag.Success) { err = "返回内容里没有版本号"; return null; }
+            Match url = Regex.Match(json, "\"html_url\"\\s*:\\s*\"([^\"]+)\"");
+            if (url.Success) page = url.Groups[1].Value.Replace("\\/", "/");
+            return tag.Groups[1].Value;
+        }
+        catch (WebException we)
+        {
+            HttpWebResponse r = we.Response as HttpWebResponse;
+            if (r != null && (int)r.StatusCode == 404) err = "线上还没有发布过版本";
+            else if (r != null) err = "GitHub 返回 " + (int)r.StatusCode + "（问得太频繁了，过一会儿再试）";
+            else if (we.Status == WebExceptionStatus.Timeout) err = "连不上 GitHub（超时），可能是网络被挡了";
+            else err = we.Message;
+            return null;
+        }
+        catch (Exception ex) { err = ex.Message; return null; }
+    }
+
+    /// <summary>比版本号：a 更新返回正数，一样 0，更旧负数。只按数字逐段比（9.10 比 10.1 旧，按字符串比会错）。</summary>
+    internal static int CompareVer(string a, string b)
+    {
+        int[] x = VerParts(a), y = VerParts(b);
+        int n = Math.Max(x.Length, y.Length);
+        for (int i = 0; i < n; i++)
+        {
+            int p = i < x.Length ? x[i] : 0, q = i < y.Length ? y[i] : 0;
+            if (p != q) return p > q ? 1 : -1;
+        }
+        return 0;
+    }
+
+    private static int[] VerParts(string v)
+    {
+        List<int> parts = new List<int>();
+        if (v == null) return parts.ToArray();
+        int cur = 0; bool has = false;
+        for (int i = 0; i < v.Length; i++)
+        {
+            char c = v[i];
+            if (c >= '0' && c <= '9') { cur = cur * 10 + (c - '0'); has = true; }
+            else if (has) { parts.Add(cur); cur = 0; has = false; }
+        }
+        if (has) parts.Add(cur);
+        return parts.ToArray();
     }
 }

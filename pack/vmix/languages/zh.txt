@@ -1,4 +1,4 @@
-﻿frmAudioEngine.frmAudioEngine	Audio Engine	音频引擎
+frmAudioEngine.frmAudioEngine	Audio Engine	音频引擎
 frmAudioEngine.lblBitRate	Bit Rate:	比特率：
 frmAudioEngine.lblSampleRate	Sample Rate:	采样率：
 frmAudioEngine.lblLastError	Last Error:	上次错误：
@@ -236,7 +236,7 @@ frmInput.tMenu.Image	Image	图片文件
 frmInput.tMenu.Photos	Photos	多图轮播
 frmInput.tMenu.PowerPoint	PowerPoint	PPT 文档
 frmInput.tMenu.Colour	Colour	颜色图层
-frmInput.tMenu.Audio	Audio	音频文件
+frmInput.tMenu.Audio	Audio	音频
 frmInput.tMenu.Audio Input	Audio Input	音频设备
 frmInput.tMenu.Title	Title	动态字幕
 frmInput.tMenu.Virtual Set	Virtual Set	虚拟场景

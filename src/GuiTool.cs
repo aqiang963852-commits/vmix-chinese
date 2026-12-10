@@ -80,6 +80,7 @@ internal sealed class MainForm : Form
     private readonly Button _btnGtSrc = new Button();   // 没内置 GT 载荷时：让用户指一个自己打好的 GT 目录
     private readonly Button _btnReadme = new Button();
     private readonly Button _btnSave = new Button();
+    private readonly Button _btnUpdate = new Button();   // 检查更新：点了才联网
     private readonly TextBox _log = new TextBox();
     private string _vmix;
     private float _s = 1f;          // 本机 DPI 缩放系数（96 DPI = 1）
@@ -97,7 +98,7 @@ internal sealed class MainForm : Form
         _backup = backup;
         _fromUac = fromUac;
         _launcherUser = launcherUser;
-        Text = "vMix 插件式汉化 V2026-12-04.1 · deepseek / A Qiang";
+        Text = "vMix 插件式汉化 V2026-12-10.1 · deepseek / A Qiang";
         StartPosition = FormStartPosition.CenterScreen;
         MaximizeBox = false;
         Font = new Font("Microsoft YaHei UI", 10f);
@@ -197,6 +198,10 @@ internal sealed class MainForm : Form
         _btnSave.SetBounds(pad + S(158), y, S(120), btnH);
         _btnSave.Click += delegate { SaveLog(); };
         Controls.Add(_btnSave);
+        _btnUpdate.Text = "检查更新";
+        _btnUpdate.SetBounds(pad + S(286), y, S(110), btnH);
+        _btnUpdate.Click += delegate { OnCheckUpdate(); };
+        Controls.Add(_btnUpdate);
         y += btnH + 12;
 
         Label tip = new Label();
@@ -637,6 +642,59 @@ internal sealed class MainForm : Form
             MessageBox.Show("保存失败：" + ex.Message, "另存日志", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
         finally { d.Dispose(); }
+    }
+    // 检查更新：只有点这个按钮才联网；查到新版只提示并打开下载页，不自动下载、不自动替换
+    private void OnCheckUpdate()
+    {
+        if (_btnUpdate.Tag != null) return;         // 上一次还没查完
+        _btnUpdate.Tag = "busy";
+        _btnUpdate.Enabled = false;
+        _btnUpdate.Text = "检查中…";
+        Log("检查更新：查询 GitHub 最新版本…");
+        string cur = SetupCore.ProductVersion();
+        ThreadPool.QueueUserWorkItem(delegate
+        {
+            string page, err;
+            string tag = SetupCore.LatestRelease(out page, out err);
+            try
+            {
+                BeginInvoke((MethodInvoker)delegate
+                {
+                    _btnUpdate.Tag = null;
+                    _btnUpdate.Enabled = true;
+                    _btnUpdate.Text = "检查更新";
+                    if (tag == null)
+                    {
+                        Log("! 检查更新失败：" + (err == null ? "未知原因" : err));
+                        MessageBox.Show(this, "没能查到最新版本：" + (err == null ? "未知原因" : err)
+                            + "\r\n\r\n不影响汉化。想手动看可以打开：\r\n" + SetupCore.HomePage,
+                            "检查更新", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+                    Log("检查更新：线上最新 " + tag + "，本机 " + cur);
+                    if (SetupCore.CompareVer(tag, cur) <= 0)
+                    {
+                        MessageBox.Show(this, "已经是最新版（" + cur + "）。", "检查更新",
+                            MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        return;
+                    }
+                    if (MessageBox.Show(this, "有新版本 " + tag + "，当前是 " + cur + "。\r\n\r\n"
+                            + "打开下载页自己下吗？下载后直接用它替换现在这个 exe 就行，\r\n"
+                            + "已经装过的汉化不用重装、也不用先卸载。", "发现新版本",
+                            MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
+                    {
+                        try { Process.Start(page); Log("已打开下载页：" + page); }
+                        catch (Exception ex)
+                        {
+                            Log("! 打不开浏览器：" + ex.Message);
+                            MessageBox.Show(this, "打不开浏览器，请自己复制这个地址：\r\n" + page,
+                                "检查更新", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        }
+                    }
+                });
+            }
+            catch (Exception) { }
+        });
     }
 
     private void OnReadme()

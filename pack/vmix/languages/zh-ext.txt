@@ -1625,3 +1625,9 @@ Font Style:	字形：
 Line Spacing:	行距：
 Underline	下划线
 Strikethrough	删除线
+
+# 信号源预览窗右键菜单（2026-12-10）
+Configure Source	配置信号源
+Low Bandwidth Mode	低带宽模式
+Audio Only	仅音频
+Properties	属性

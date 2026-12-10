@@ -401,6 +401,17 @@ internal static class SelfTest
             Directory.Delete(qdir, true);
         }
 
+        // ---- 检查更新：版本号比较（纯逻辑，不联网） ----
+        Check(SetupCore.CompareVer("V2026-12-10.1", "V2026-12-04.1") > 0
+              && SetupCore.CompareVer("V2026-12-10.1", "V2026-12-10.1") == 0
+              && SetupCore.CompareVer("V2026-11-24.1", "V2026-12-04.1") < 0
+              && SetupCore.CompareVer("V2026-12-10.2", "V2026-12-10.1") > 0
+              && SetupCore.CompareVer("V2026-12-9.10", "V2026-12-10.1") < 0
+              && SetupCore.CompareVer("V2026-12-10.1", "V2026-12-10.1-extra") == 0,
+              "版本号比较：按数字逐段比，不按字符串（9.10 比 10.1 旧）");
+        // 自检的程序本身没挂 InformationalVersion，只验它不会给空串（GUI 那版取的是自己的版本）
+        Check(!string.IsNullOrEmpty(SetupCore.ProductVersion()), "ProductVersion() 不会返回空");
+
         // ---- 使用说明：TextBox 只认 CRLF，LF 会让整篇挤成一行 ----
         {
             string rm = SetupCore.ReadmeText();
@@ -567,6 +578,26 @@ internal static class SelfTest
                 Check(Directory.GetFiles(Path.Combine(ldir, "GT")).Length == 2,
                       "旧版残留：GT 目录只剩两个程序文件（备份副本都清了）");
                 Directory.Delete(ldir, true);
+            }
+
+            // ---- 卸载插件：languages 里本程序堆下的旧 .bak-* 要清掉，用户改过的词表另存的留着 ----
+            {
+                string bdir = Path.Combine(baseDir, "_test\\fakevmix-dictbak");
+                if (Directory.Exists(bdir)) Directory.Delete(bdir, true);
+                Put(bdir, "vMix64.exe", Bytes("MZ"));
+                Put(bdir, "DataSourceAPI.dll", Bytes("api"));
+                Put(bdir, "languages\\zh.txt", Bytes("machine-official-zh"));
+                Put(bdir, "languages\\zh-ext.txt.bak-20200101-000000", Bytes("old-payload-ext"));
+                Put(bdir, "languages\\zh-msg.txt.bak-20200101-000000", Bytes("old-payload-msg"));
+                SetupCore.Install(bdir, sl, false, SetupCore.PartPlugin);
+                Put(bdir, "languages\\zh-ext.txt", Bytes("user-edited-terms"));   // 装完用户自己改过
+                SetupCore.Uninstall(bdir, sl, SetupCore.PartPlugin);
+                string[] extB = Directory.GetFiles(Path.Combine(bdir, "languages"), "zh-ext.txt.bak-*");
+                Check(extB.Length == 1 && IsSame(extB[0], Bytes("user-edited-terms")),
+                      "卸载插件：本程序堆下的旧 .bak-* 清掉，只留刚另存的用户改过的词表");
+                Check(Directory.GetFiles(Path.Combine(bdir, "languages"), "zh-msg.txt.bak-*").Length == 0,
+                      "卸载插件：卸载后 languages 里不留本程序的 .bak-*");
+                Directory.Delete(bdir, true);
             }
 
             // ---- 装 → 卸 → 再装：.bak 已经是同一份英文原版，不该再堆一份 .bak-时间戳 ----
