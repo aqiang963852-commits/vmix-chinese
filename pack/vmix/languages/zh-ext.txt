@@ -262,11 +262,24 @@ Codec Quality	编码质量
 Error	错误
 Select Function	选择功能
 Select Value	选择数值
-Production Clock Settings	生产时钟设置
+Production Clock Settings	制作时钟设置
 Create Input	创建输入
 Create Input at this Position	在此位置创建输入
 AM/PM	上午/下午
 Hour offset	小时偏移
+Precision	精度
+Inverted	反色
+End	结束
+Event	事件
+Fractions	小数秒
+Seconds	秒
+Clock	时钟
+Recording	录制
+TimeRemaining	剩余时间
+Channels	声道
+seconds	秒
+Time of Day	时刻
+Countdown	倒计时
 Show legacy devices	显示旧版设备
 Show All MF Devices	显示所有 MF 设备
 Activator Devices	激活器设备
@@ -1566,7 +1579,6 @@ Thickness	厚度
 ## ============================================================
 # vMix 汉化补充词典 ui7（快捷键/触发器表格表头与列名）
 Function	功能
-Event	事件
 Action	动作
 Shortcut	快捷键
 

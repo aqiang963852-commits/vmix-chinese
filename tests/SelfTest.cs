@@ -301,14 +301,6 @@ internal static class SelfTest
         Check(baks.Length >= 1 && IsSame(baks[baks.Length - 1], mine), "另存的内容就是用户改过的那份");
         Check(!File.Exists(edited), "词表本身仍被删掉（卸载的意义）");
 
-        // ---- 数据源登记状态：直接喂 status 的典型输出（真跑配置工具要写 %TEMP%，沙箱环境里写不进去） ----
-        string stYes = "CONFIG C:\\x\\user.config\r\n  DataSourcesGlobal = True\r\n  entry present     = True\r\nRESULT: OK\r\n";
-        string stNo = stYes.Replace("entry present     = True", "entry present     = False");
-        Check(SetupCore.ParseEntryPresent(stYes) == true, "status 说 entry present = True -> 认成已登记");
-        Check(SetupCore.ParseEntryPresent(stNo) == false, "status 说 entry present = False -> 认成没登记（界面该红字）");
-        Check(SetupCore.ParseEntryPresent("RESULT: NO_USER_CONFIG_FOUND\r\n") == null, "没有那一行 -> 状态未知，不瞎报");
-        Check(SetupCore.ParseEntryPresent(null) == null, "工具没跑起来 -> 状态未知");
-
         // ---- 数据源登记状态（端到端）：%LOCALAPPDATA% 指到假目录，看 status 认不认得 ----
         string fakeLocal = Path.Combine(baseDir, "_test\\fakelocal");
         if (Directory.Exists(fakeLocal)) Directory.Delete(fakeLocal, true);
@@ -332,6 +324,15 @@ internal static class SelfTest
                 Console.WriteLine("skip 端到端登记检查：" + e2e);
             else
                 Check(r1 == true, "user.config 里有本插件的数据源条目 -> 认成已登记");
+        }
+        finally { Environment.SetEnvironmentVariable("LOCALAPPDATA", oldLocal); }
+
+        // ---- 配置文件在、但没有本插件条目 -> 该是「没登记」，不是「未知」 ----
+        File.WriteAllText(cfg, withEntry.Replace(FriendlyProbe, "Excel/CSV"), new UTF8Encoding(false));
+        Environment.SetEnvironmentVariable("LOCALAPPDATA", fakeLocal);
+        try
+        {
+            Check(SetupCore.IsRegistered() == false, "user.config 里没有本插件条目 -> 认成没登记（界面该红字）");
         }
         finally { Environment.SetEnvironmentVariable("LOCALAPPDATA", oldLocal); }
 

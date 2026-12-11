@@ -1517,7 +1517,7 @@ internal static class SetupCore
                     // 回读一次实际状态：add 后查到条目、remove 后查不到，就算成功。
                     if (pr.ExitCode == 3)
                     {
-                        bool? now = ParseEntryPresent(RunConfVerb("status", false));
+                        bool? now = IsRegistered();
                         if (now != null && now.Value == (verb == "add"))
                         {
                             if (verbose)
@@ -1550,22 +1550,57 @@ internal static class SetupCore
         }
     }
 
-    /// <summary>查数据源有没有登记上：true 有 / false 没有 / null 查不出来（还没跑过 vMix、配置读不到）。</summary>
+    /// <summary>登记条目的显示名，跟配置工具里写进去的一致。</summary>
+    private const string ConfFriendlyName = "vMix \u4e2d\u6587\u754c\u9762\uff08\u8fd0\u884c\u65f6\u6ce8\u5165\uff09";
+
+    /// <summary>查数据源有没有登记上：true 有 / false 没有 / null 查不出来（还没跑过 vMix、配置读不到）。
+    /// 直接读 vMix 的 user.config —— 不再去 %TEMP% 放一个临时 exe 跑子进程（那一步被杀软拦或写不进 %TEMP% 时，
+    /// 界面就只能显示「登记状态未知」）。</summary>
     internal static bool? IsRegistered()
     {
-        return ParseEntryPresent(RunConfVerb("status", false));
+        string cfg = NewestUserConfig();
+        if (cfg == null) return null;
+        string text;
+        try
+        {
+            // vMix 正开着的时候会把这个文件握在手里：用 FileShare.ReadWrite 打开，别因为共享冲突就当「未知」
+            using (FileStream fs = new FileStream(cfg, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+            using (StreamReader sr = new StreamReader(fs, Encoding.UTF8))
+                text = sr.ReadToEnd();
+        }
+        catch { return null; }
+        return text.IndexOf(ConfFriendlyName, StringComparison.Ordinal) >= 0
+            || text.IndexOf("localhost/vmix-zh", StringComparison.OrdinalIgnoreCase) >= 0;
     }
 
-    /// <summary>从 status 的输出里读「entry present」那一行；输出为空/没这行返回 null（状态未知）。</summary>
-    internal static bool? ParseEntryPresent(string o)
+    /// <summary>vMix 最近写过的那个 user.config（%LOCALAPPDATA%\StudioCoast_Pty_Ltd\vMix*_Url_*\*\user.config）。找不到返回 null。</summary>
+    internal static string NewestUserConfig()
     {
-        if (o == null) return null;
-        foreach (string line in o.Split(new char[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries))
+        string local = Environment.GetEnvironmentVariable("LOCALAPPDATA");
+        if (string.IsNullOrEmpty(local)) local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        if (string.IsNullOrEmpty(local)) return null;
+        string root = Path.Combine(local, "StudioCoast_Pty_Ltd");
+        string best = null;
+        DateTime bestTime = DateTime.MinValue;
+        try
         {
-            if (line.IndexOf("entry present", StringComparison.Ordinal) >= 0)
-                return line.IndexOf("True", StringComparison.Ordinal) >= 0;
+            if (!Directory.Exists(root)) return null;
+            foreach (string sub in Directory.GetDirectories(root))
+            {
+                string name = Path.GetFileName(sub);
+                if (name.IndexOf("vMix", StringComparison.OrdinalIgnoreCase) != 0) continue;
+                if (name.IndexOf("_Url_", StringComparison.OrdinalIgnoreCase) < 0) continue;
+                foreach (string ver in Directory.GetDirectories(sub))
+                {
+                    string cfg = Path.Combine(ver, "user.config");
+                    if (!File.Exists(cfg)) continue;
+                    DateTime t = File.GetLastWriteTimeUtc(cfg);
+                    if (t > bestTime) { bestTime = t; best = cfg; }
+                }
+            }
         }
-        return null;
+        catch { return null; }
+        return best;
     }
 
     /// <summary>提权前后账户是否一致：不一致时词表落到了那个账户的 %APPDATA%，vMix 读不到。返回说明，一致 / 不知道返回 null。</summary>
